@@ -544,3 +544,4 @@ html.theme-anim, html.theme-anim * { transition: background-color .25s, color .2
 /* Only shown inside the Android app (html.is-app is set by the app's own script). */
 .app-only { display: none !important; }
 html.is-app .app-only { display: inline-flex !important; }
+html.is-app .drop-bar .hint { display: none; }

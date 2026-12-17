@@ -1,0 +1,12 @@
+{
+  "appId": "io.github.colorspicker.app",
+  "appName": "Colorpicker",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["colorspicker.github.io"]
+  },
+  "android": {
+    "backgroundColor": "#edeff3"
+  }
+}
