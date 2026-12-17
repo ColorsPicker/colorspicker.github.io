@@ -23,3 +23,4 @@ pnpm-debug.log*
 .idea/
 
 # leftover archive from setup, safe to delete
+app/
