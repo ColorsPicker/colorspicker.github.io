@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolContent from '../components/ToolContent.astro';
+import { faqLd } from '../lib/content';
+import { useT, pick, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const strings = JSON.stringify(pick(lang, ['common.', 'cp.']));
+const fields = ['hex', 'rgb', 'hsl', 'hsv', 'cmyk', 'oklch'];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t('cp.title'), applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0' }, description: t('cp.meta') });
+---
+<Base lang={lang} title={`${t('cp.title')} — ${t('site.name')}`} description={t('cp.meta')} route="color-picker/" jsonLd={[ld, faqLd(lang, 'colorpicker')]}>
+  <script id="t" type="application/json" set:html={strings} />
+  <div class="intro">
+    <h1>{t('cp.title')}</h1>
+    <p>{t('cp.lead')}</p>
+  </div>
+  <div class="cpk">
+    <section class="panel cpk-tool">
+      <div class="sv" id="cpk-sv" tabindex="0" role="slider" aria-label={t('cp.area')} aria-valuetext="">
+        <div class="sv-thumb" id="cpk-thumb"></div>
+      </div>
+      <div class="cpk-sliders">
+        <label class="vh" for="cpk-hue">{t('cp.hue')}</label>
+        <input class="range hue" id="cpk-hue" type="range" min="0" max="360" step="1" value="196" />
+        <label class="vh" for="cpk-alpha">{t('cp.alpha')}</label>
+        <input class="range alpha" id="cpk-alpha" type="range" min="0" max="100" step="1" value="100" />
+      </div>
+      <div class="row">
+        <button class="btn ghost" type="button" id="cpk-eye">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l3-1 9.5-9.5-2-2L4 18l-1 3zM13.5 8.5l2 2M15 7l2-2a1.4 1.4 0 0 1 2 2l-2 2"/></svg>
+          {t('cp.eyedropper')}
+        </button>
+        <span class="muted" id="cpk-eye-no" hidden style="font-size:.85rem">{t('cp.eyedropperNo')}</span>
+      </div>
+    </section>
+    <section class="panel cpk-info">
+      <div class="cpk-preview"><div class="cpk-swatch" id="cpk-swatch"></div><div><small class="muted">{t('cp.name')}</small><div class="cpk-name" id="cpk-name">—</div></div></div>
+      <div class="cpk-fields">
+        {fields.map((f) => (
+          <label class="cpk-field">
+            <span>{f.toUpperCase()}</span>
+            <input type="text" data-f={f} spellcheck="false" autocomplete="off" readonly={f === 'oklch'} />
+            <button class="copy" type="button" data-copyf={f}>{t('common.copy')}</button>
+          </label>
+        ))}
+      </div>
+      <div class="row">
+        <a class="btn ghost small" id="cpk-page" href="#">{t('common.colorPage')}</a>
+        <a class="btn ghost small" id="cpk-contrast" href="#">{t('common.checkContrast')}</a>
+        <a class="btn ghost small" id="cpk-gen" href="#">{t('common.openGenerator')}</a>
+      </div>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>{t('cp.scale')}</h2>
+    <div class="scale" id="cpk-scale"></div>
+    <h2>{t('cp.history')}</h2>
+    <div class="picks" id="cpk-history"></div>
+  </section>
+  <ToolContent lang={lang} tool="colorpicker" />
+  <script>
+    import { initColorPicker } from '../scripts/colorpicker';
+    initColorPicker();
+  </script>
+</Base>

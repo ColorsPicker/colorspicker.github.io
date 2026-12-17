@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { renderColorPage, colorPageTitle, colorPageDescription, faqJsonLd } from '../lib/colorpage';
+import { NAMES, NAME_MAP, pagesFor } from '../lib/names';
+import { useT, LANGS, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; hex: string }
+const { lang, hex } = Astro.props;
+const t = useT(lang) as any;
+const name = NAME_MAP.get(hex)!;
+const html = renderColorPage(t, lang, hex, NAMES, pagesFor(lang), NAME_MAP);
+---
+<Base lang={lang} title={colorPageTitle(t, '#' + hex, name)} description={colorPageDescription(t, '#' + hex, name)} route={`color/${hex}/`} langs={LANGS.filter((l) => pagesFor(l).has(hex))} jsonLd={faqJsonLd(t, lang, hex, name)}>
+  <form class="lookup" data-lookup>
+    <input type="text" placeholder={t('color.search')} aria-label={t('color.search')} />
+    <button class="btn ghost" type="submit">{t('color.open')}</button>
+  </form>
+  <Fragment set:html={html} />
+  <script>
+    import '../scripts/faq-panel.js';
+    import { initLookup } from '../scripts/colorpage';
+    initLookup();
+  </script>
+</Base>

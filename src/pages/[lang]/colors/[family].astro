@@ -1,0 +1,11 @@
+---
+import V from '../../../views/ColorFamily.astro';
+import { FAMILIES } from '../../../lib/families';
+import { LANGS } from '../../../lib/i18n-core';
+export function getStaticPaths() {
+  if (process.env.APP) return []; // the Android app opens these pages online
+  return LANGS.filter((l) => l !== 'en').flatMap((lang) => FAMILIES.map((family) => ({ params: { lang, family } })));
+}
+const { lang, family } = Astro.params as { lang: any; family: any };
+---
+<V lang={lang} family={family} />

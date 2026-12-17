@@ -1,0 +1,9 @@
+---
+import V from '../../../views/ColorPicker.astro';
+import { LANGS } from '../../../lib/i18n-core';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== 'en').map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: any };
+---
+<V lang={lang} />

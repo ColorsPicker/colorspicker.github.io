@@ -1,0 +1,583 @@
+{
+ "ui": {
+  "nav.picker": "Görselden renk",
+  "nav.colorpicker": "Renk seçici",
+  "cp.title": "Renk seçici",
+  "cp.meta": "Renk alanı, ton ve opaklık kaydırıcıları ya da tüm ekran için damlalıkla istediğiniz rengi seçin. HEX, RGB, HSL, HSV, CMYK ve OKLCH kodlarını alın.",
+  "cp.lead": "Alanda sürükleyin, ton ve opaklığı ayarlayın ya da ekranın herhangi bir yerinden renk alın.",
+  "cp.area": "Doygunluk ve parlaklık",
+  "cp.hue": "Ton",
+  "cp.alpha": "Opaklık",
+  "cp.eyedropper": "Ekrandan al",
+  "cp.eyedropperNo": "Ekrandan renk alma, bilgisayarda Chrome, Edge ve Opera'da çalışır.",
+  "cp.history": "Son renkler",
+  "cp.scale": "Daha açık ve daha koyu",
+  "cp.name": "En yakın ad",
+  "cp.invalid": "Geçersiz değer",
+  "nav.palette": "Palet oluşturucu",
+  "nav.contrast": "Kontrast",
+  "nav.convert": "Dönüştürücü",
+  "nav.blind": "Renk körlüğü",
+  "footer.privacy": "Görseller cihazınızdan asla çıkmaz: tüm araçlar tarayıcıda çalışır.",
+  "footer.names": "Renk adları: meodai'nin color-name-list'i (MIT).",
+  "common.copy": "Kopyala",
+  "common.copied": "Kopyalandı",
+  "common.colorPage": "Renk sayfası",
+  "common.checkContrast": "Kontrastı kontrol et",
+  "common.openGenerator": "Oluşturucuda aç",
+  "common.upload": "Görsel yükle",
+  "common.pasteHint": "ya da dosyayı buraya bırakın veya Ctrl+V ile yapıştırın",
+  "common.urlPlaceholder": "Görsel URL'si",
+  "common.load": "Aç",
+  "common.samples": "Ya da bir örnek deneyin",
+  "sample.feathers": "Papağan tüyleri",
+  "sample.coast": "Sahil kasabası",
+  "sample.aurora": "Kuzey ışıkları",
+  "sample.fruit": "Taze meyveler",
+  "sample.night-street": "Yağmurda gece sokağı",
+  "sample.studio": "Sanatçı atölyesi",
+  "sample.fluid": "Akışkan boya",
+  "common.urlError": "Bu site görselinin yüklenmesine izin vermiyor. Dosyayı kaydedip yükleyin.",
+  "common.fileError": "Bu tarayıcı dosyayı görsel olarak açamıyor.",
+  "common.skip": "İçeriğe geç",
+  "picker.title": "Görselden renk al",
+  "picker.meta": "Fotoğraf veya ekran görüntüsü yükleyin, HEX, RGB, HSL ve CMYK için bir piksele tıklayın, görselin paletini çıkarın. Ücretsiz ve gizli.",
+  "picker.lead": "Kodunu almak için herhangi bir piksele tıklayın. Ok tuşları imleci taşır, Shift daha hızlı, Enter seçer.",
+  "picker.fullscreen": "Tam ekran",
+  "picker.picked": "Seçilen renk",
+  "picker.hover": "İmlecin altında",
+  "picker.addPick": "Renklerime kaydet",
+  "picker.picks": "Renklerim",
+  "picker.picksEmpty": "Kaydettiğiniz renkler burada görünür ve sayfayı kapattıktan sonra da kalır.",
+  "picker.clear": "Temizle",
+  "picker.palette": "Bu görselin paleti",
+  "picker.count": "Renk",
+  "picker.copyHint": "HEX kodunu kopyalamak için bir renge tıklayın.",
+  "color.metaTitle": "{name} rengi {hex}: kodlar, paletler ve kontrast",
+  "color.meta": "{name} ({hex}) RGB, HSL, CMYK ve OKLCH olarak; tonlar, uyumlar, WCAG ve APCA kontrastı, renk körlüğü görünümü.",
+  "color.formats": "Renk kodları",
+  "color.tints": "Açık tonlar",
+  "color.shades": "Koyu tonlar",
+  "color.harmonies": "Uyumlar",
+  "color.contrast": "Metinle kontrast",
+  "color.blind": "Renk körlüğü olan kişiler nasıl görür",
+  "color.code": "Kodda kullanın",
+  "color.similar": "Benzer adlı renkler",
+  "color.about": "Bu renk hakkında",
+  "color.faq": "Sorular",
+  "color.anyTitle": "Renk kodu",
+  "color.anyLead": "Kodlarını, paletlerini ve kontrastını görmek için herhangi bir renk girin.",
+  "color.search": "HEX, rgb() veya hsl()",
+  "color.open": "Aç",
+  "color.onWhite": "Beyaz üzerinde metin",
+  "color.onBlack": "Siyah üzerinde metin",
+  "color.whiteOn": "Üzerinde beyaz metin",
+  "color.blackOn": "Üzerinde siyah metin",
+  "h.complementary": "Tamamlayıcı",
+  "h.split": "Bölünmüş tamamlayıcı",
+  "h.analogous": "Komşu",
+  "h.triadic": "Üçlü",
+  "h.tetradic": "Dörtlü",
+  "h.monochromatic": "Tek renkli",
+  "h.random": "Rastgele",
+  "fam.red": "kırmızı",
+  "fam.orange": "turuncu",
+  "fam.yellow": "sarı",
+  "fam.green": "yeşil",
+  "fam.cyan": "camgöbeği",
+  "fam.blue": "mavi",
+  "fam.purple": "mor",
+  "fam.pink": "pembe",
+  "fam.brown": "kahverengi",
+  "fam.white": "beyaz",
+  "fam.gray": "gri",
+  "fam.black": "siyah",
+  "desc.light.dark": "koyu",
+  "desc.light.mid": "orta açıklıkta",
+  "desc.light.light": "açık",
+  "desc.sat.muted": "soluk",
+  "desc.sat.mid": "orta doygunlukta",
+  "desc.sat.vivid": "canlı",
+  "desc.body": "{name}, hex kodu {hex} olan {light}, {sat} bir {family} tonudur. RGB'de {r} kırmızı, {g} yeşil ve {b} maviden oluşur; HSL'de tonu {h}°'dir. Bağıl parlaklığı {lum} olduğundan üzerinde en iyi {textTone} metin okunur.",
+  "desc.textWhite": "beyaz",
+  "desc.textBlack": "siyah",
+  "faq.q1": "{hex} renginin RGB değeri nedir?",
+  "faq.a1": "{hex}, {rgb} değerine karşılık gelir. HSL'de {hsl}, CMYK'de {cmyk}.",
+  "faq.q2": "{name} ile hangi renkler uyumludur?",
+  "faq.a2": "Tamamlayıcı rengi {comp}. Daha sakin bir şema için komşu renkler {an1} ve {an2} kullanılabilir.",
+  "faq.q3": "{name} metin rengi olarak erişilebilir mi?",
+  "faq.a3": "Beyaz üzerinde kontrast {cw}:1, siyah üzerinde {cb}:1. WCAG AA normal metin için 4,5:1 ister.",
+  "convert.title": "Renk dönüştürücü",
+  "convert.meta": "Renkleri HEX, RGB, HSL, HSV, CMYK, LAB ve OKLCH arasında anında dönüştürün. Herhangi bir biçim girin ve ihtiyacınız olanı kopyalayın.",
+  "convert.lead": "Herhangi bir biçimde renk girin. Diğerleri siz yazarken güncellenir.",
+  "convert.input": "Renk",
+  "convert.pairTitle": "{from} → {to} dönüştürücü",
+  "convert.pairMeta": "{from} değerini çevrimiçi {to} koduna dönüştürün: bir {from} değeri girin, {to} kodunu anında alın, formül açıklamasıyla birlikte.",
+  "convert.pairLead": "{to} kodunu almak için bir {from} değeri girin.",
+  "convert.formula": "Dönüştürme nasıl çalışır",
+  "convert.other": "Diğer dönüştürmeler",
+  "convert.invalid": "#2596be, rgb(37, 150, 190) veya hsl(196, 67%, 45%) gibi bir renk girin.",
+  "palette.title": "Renk paleti oluşturucu",
+  "palette.meta": "Boşluk tuşuyla renk paletleri oluşturun, beğendiğiniz renkleri kilitleyin, bir uyum seçin ve PNG, SVG, CSS veya JSON olarak dışa aktarın.",
+  "palette.lead": "Yeni renkler için Boşluk'a basın. Tutmak istediklerinizi kilitleyin.",
+  "palette.generate": "Oluştur",
+  "palette.mode": "Uyum",
+  "palette.add": "Renk ekle",
+  "palette.remove": "Kaldır",
+  "palette.lock": "Kilitle",
+  "palette.unlock": "Kilidi aç",
+  "palette.undo": "Geri al",
+  "palette.redo": "Yinele",
+  "palette.export": "Dışa aktar",
+  "palette.share": "Bağlantıyı kopyala",
+  "palette.edit": "Rengi düzenle",
+  "contrast.title": "Renk kontrastı denetleyicisi",
+  "contrast.meta": "Metin ile arka plan arasındaki kontrastı WCAG 2.2 AA ve AAA ile yeni APCA yöntemine göre kontrol edin ve renkleri tek tıkla düzeltin.",
+  "contrast.lead": "WCAG 2.2'ye ve WCAG 3 için planlanan APCA yöntemine göre kontrol eder.",
+  "contrast.text": "Metin",
+  "contrast.bg": "Arka plan",
+  "contrast.swap": "Renkleri değiştir",
+  "contrast.ratio": "Kontrast oranı",
+  "contrast.normal": "Normal metin",
+  "contrast.large": "Büyük metin",
+  "contrast.ui": "Simgeler ve kenarlıklar",
+  "contrast.pass": "Geçti",
+  "contrast.fail": "Kaldı",
+  "contrast.fixAA": "AA için düzelt",
+  "contrast.fixAAA": "AAA için düzelt",
+  "contrast.fixNone": "Bu tonun hiçbir varyasyonu bu arka planda o seviyeye ulaşmıyor.",
+  "contrast.apcaTitle": "APCA açıklık kontrastı",
+  "contrast.apcaNote": "APCA, metnin okunabilirliğini yazı boyutu ve kalınlığına göre değerlendirir. Yüksek olması daha iyidir; işaret polariteyi gösterir (negatif: koyu zeminde açık metin).",
+  "contrast.apca.90": "Gövde metni için ideal",
+  "contrast.apca.75": "Gövde metni için iyi",
+  "contrast.apca.60": "16px kalın veya 24px normal ve üzeri metin",
+  "contrast.apca.45": "Yalnızca başlıklar ve büyük metin",
+  "contrast.apca.30": "Yer tutucular, devre dışı metin, büyük simgeler",
+  "contrast.apca.15": "Yalnızca ayırıcılar ve metin dışı öğeler",
+  "contrast.apca.0": "Okunamaz",
+  "contrast.sampleLarge": "Büyük başlık",
+  "contrast.sample": "Metin, az gören kişiler dahil herkes için kolay okunmalıdır.",
+  "blind.title": "Renk körlüğü simülatörü",
+  "blind.meta": "Herhangi bir görseli veya rengi protanopi, döteranopi, tritanopi ve akromatopsisi olan kişilerin gördüğü gibi görün. Ücretsiz, gizli, tarayıcıda.",
+  "blind.lead": "Bir görsel yükleyin ve sekiz tür renk görme bozukluğuyla nasıl göründüğüne bakın.",
+  "blind.image": "Görsel",
+  "blind.color": "Tek renk",
+  "blind.original": "Normal görme",
+  "blind.similarity": "benzerlik",
+  "cvd.protanopia": "Protanopi",
+  "cvd.protanomaly": "Protanomali",
+  "cvd.deuteranopia": "Döteranopi",
+  "cvd.deuteranomaly": "Döteranomali",
+  "cvd.tritanopia": "Tritanopi",
+  "cvd.tritanomaly": "Tritanomali",
+  "cvd.achromatopsia": "Akromatopsi",
+  "cvd.achromatomaly": "Akromatomali",
+  "cvdnote.protanopia": "Kırmızı koni yok",
+  "cvdnote.protanomaly": "Zayıf kırmızı koniler",
+  "cvdnote.deuteranopia": "Yeşil koni yok",
+  "cvdnote.deuteranomaly": "Zayıf yeşil koniler",
+  "cvdnote.tritanopia": "Mavi koni yok",
+  "cvdnote.tritanomaly": "Zayıf mavi koniler",
+  "cvdnote.achromatopsia": "Renk görme yok",
+  "cvdnote.achromatomaly": "Zayıf renk görme",
+  "404.title": "Sayfa bulunamadı",
+  "404.lead": "Bu adres yok. Araçlardan birini deneyin.",
+  "theme.toDark": "Koyu temaya geç",
+  "theme.toLight": "Açık temaya geç",
+  "home.more": "Daha fazla ücretsiz renk aracı",
+  "home.moreLead": "Hepsi tarayıcıda çalışır; kayıt yok, dosya yükleme yok.",
+  "tile.cp": "Renk alanı, kaydırıcılar ve tüm ekran damlalığıyla istediğiniz rengi seçin.",
+  "tile.palette": "Boşluk ile uyumlu paletler, favorileri kilitleyin, CSS olarak dışa aktarın.",
+  "tile.contrast": "Tek tıkla düzeltmeli WCAG 2.2 ve APCA puanları.",
+  "tile.convert": "HEX, RGB, HSL, CMYK, LAB ve OKLCH tek yerde.",
+  "tile.blind": "Herhangi bir görseli sekiz tür renk körlüğüyle görün.",
+  "tile.names": "Kodları, tonları ve eşleşmeleriyle 5000'den fazla adlandırılmış renk.",
+  "nav.names": "Renk adları",
+  "footer.tagline": "Tasarımcılar ve geliştiriciler için ücretsiz renk araçları. Kayıt yok, hiçbir şey cihazınızdan çıkmaz.",
+  "footer.tools": "Araçlar",
+  "footer.popular": "Popüler renkler",
+  "footer.conversions": "Dönüştürmeler",
+  "footer.language": "Dil",
+  "home.aboutTitle": "Neden bu renk seçici",
+  "home.about1": "Çoğu renk seçici dosyanızı bir sunucuya gönderir ve bulanık bir önizleme gösterir. Bu araç pikselleri doğrudan tarayıcınızdaki orijinal dosyadan okur; kopyaladığınız HEX görselde kayıtlı değerle birebir aynıdır ve yayımlanmamış işlerin ekran görüntüleri bilgisayarınızdan çıkmaz.",
+  "home.about2": "Seçilen renk yalnızca başlangıç. Aynı panelden rengin açık-koyu tonlarını ve uyumlarını içeren sayfasını açabilir, beyaz veya siyah üzerinde metin olarak test edebilir ya da tüm paleti oluşturucuya gönderip orada düzenleyebilirsiniz.",
+  "home.about3": "Palet, insan algısına göre ayarlanmış OKLab renk uzayında k-means ile oluşturulur; bu yüzden renkler, en sık görülen piksellerle değil gözün ilk fark ettiği alanlarla eşleşir. Her renk fotoğraftaki gerçek bir renktir.",
+  "fam.h1": "{family} tonları",
+  "fam.title": "{h1}: HEX kodlu {n} adlandırılmış renk",
+  "fam.meta": "Açıktan koyuya {n} adlandırılmış {family} tonu ve HEX kodları. Her rengin RGB, HSL, palet ve kontrast bilgileri.",
+  "fam.lead": "Açıktan koyuya sıralanmış {n} adlandırılmış ton. Bir rengi açarak tüm formatlardaki kodlarını, uyumlu paletleri, metin kontrastını ve renk körlüğünde görünümünü inceleyin.",
+  "fam.browse": "Renk ailelerine göre renkler",
+  "fam.count": "{n} renk",
+  "fam.all": "Tüm renkler",
+  "fam.allTitle": "Tüm adlandırılmış renkler: renk ailesine göre {n} ton",
+  "fam.allMeta": "Tüm adlandırılmış renkler tek sayfada: 12 renk ailesinde {n} ton ve HEX kodları. Her rengin RGB, HSL, palet ve kontrast bilgileri.",
+  "fam.allLead": "12 aileye ayrılmış ve her birinde açıktan koyuya sıralanmış {n} adlandırılmış renk. Yukarıdan bir aile seçin veya tüm listeye göz atın.",
+  "common.camera": "Fotoğraf çek"
+ },
+ "content": {
+  "colorpicker": {
+   "stepsTitle": "Renk nasıl seçilir",
+   "steps": [
+    [
+     "Tonu seçin",
+     "Gökkuşağı kaydırıcısını istediğiniz renk ailesine getirin: kırmızı, turuncu, yeşil, mavi ve diğerleri."
+    ],
+    [
+     "Alanda ayarlayın",
+     "Sağa doğru daha doygun, yukarı doğru daha parlak. Klavyedeki ok tuşları noktayı hassasça taşır."
+    ],
+    [
+     "Opaklığı ayarlayın",
+     "Alttaki kaydırıcı saydamlığı belirler. HEX 8 haneli olur, RGB ve HSL alfa kanalı kazanır."
+    ],
+    [
+     "Kodu kopyalayın",
+     "Herhangi bir biçimi kopyalayın ya da elinizdeki bir renkten başlamak için bir alana değer yazın."
+    ]
+   ],
+   "featuresTitle": "Bir renk çarkından fazlası",
+   "features": [
+    [
+     "Tüm ekran için damlalık",
+     "Bilgisayarda Chrome, Edge ve Opera'da yalnızca bu sayfadan değil, herhangi bir uygulama veya pencereden renk alın."
+    ],
+    [
+     "Her alan düzenlenebilir",
+     "Bir HEX, RGB, HSL, HSV veya CMYK değerini alanına yapıştırın, seçici o renge atlar."
+    ],
+    [
+     "Opaklık desteği",
+     "Katmanlar ve gölgeler için #RRGGBBAA, rgba() ve hsla() biçiminde saydam renklerle çalışın."
+    ],
+    [
+     "Renklerinizi hatırlar",
+     "Son 16 renk, bir dahaki sefere bu cihazdaki geçmişte kalır."
+    ]
+   ],
+   "faq": [
+    [
+     "Ekrandan nasıl renk alırım?",
+     "\"Ekrandan al\"a tıklayın, sonra monitörde herhangi bir yere tıklayın. Tarayıcı tam rengi döndürür. Firefox ve Safari henüz desteklemiyor: ekran görüntüsü alıp görselden renk aracını kullanın."
+    ],
+    [
+     "HSL ile HSV arasındaki fark nedir?",
+     "İkisi de ton ve doygunluk kullanır. HSL'de %100 açıklık her zaman beyazdır. HSV'de %100 değer rengin en parlak hâlidir; buradaki alan böyle çalışır."
+    ],
+    [
+     "CSS'te saydam renk nasıl yazılır?",
+     "#RRGGBBAA kullanın, örneğin %50 opaklık için #2596be80, ya da rgb(37 150 190 / 0.5). İkisi de tüm modern tarayıcılarda çalışır."
+    ],
+    [
+     "Bir renk başka ekranda neden farklı görünür?",
+     "Ekranlar parlaklık ve kalibrasyon bakımından farklıdır. Kod aynı kalır, bu yüzden kalibre edilmiş ekranlarda tasarımlar eşleşir."
+    ]
+   ]
+  },
+  "picker": {
+   "stepsTitle": "Görselde renk nasıl bulunur",
+   "steps": [
+    [
+     "Görselinizi ekleyin",
+     "Bir fotoğraf ya da ekran görüntüsü yükleyin, sayfaya bırakın, Ctrl+V ile yapıştırın veya bağlantıdan açın. JPG, PNG, WebP, GIF, SVG ve AVIF desteklenir."
+    ],
+    [
+     "Renge nişan alın",
+     "İmleci görselin üzerinde gezdirin. Büyüteç 11 × 11 pikseli büyütür; ortadaki kare tam olarak alacağınız pikseldir."
+    ],
+    [
+     "Seçmek için tıklayın",
+     "Renk sağda HEX, RGB, HSL ve CMYK olarak, en yakın adıyla görünür. İhtiyacınız olan biçimin yanındaki Kopyala'ya tıklayın."
+    ],
+    [
+     "Tüm paleti alın",
+     "Görselin altında ana renkleri var. 5 ile 12 arası renk seçin ve PNG, SVG, CSS veya JSON olarak dışa aktarın."
+    ]
+   ],
+   "featuresTitle": "Neler elde edersiniz",
+   "features": [
+    [
+     "Piksel hassasiyeti",
+     "Renkler bulanık bir önizlemeden değil, orijinal piksellerden okunur; HEX kodu dosyayla birebir eşleşir."
+    ],
+    [
+     "Klavye kontrolü",
+     "Ok tuşları imleci bir piksel, Shift ile on piksel taşır, Enter seçer. İnce çizgiler ve küçük simgeler için kullanışlıdır."
+    ],
+    [
+     "Palette gerçek renkler",
+     "Her renk, görselde gerçekten bulunan bir pikseldir ve görselde kapladığı payla birlikte gösterilir."
+    ],
+    [
+     "Gizli",
+     "Görsel asla yüklenmez. Her şey tarayıcınızda çalışır, iş ekran görüntüleriniz bilgisayarınızda kalır."
+    ]
+   ],
+   "faq": [
+    [
+     "Bir fotoğraftaki rengin HEX kodunu nasıl alırım?",
+     "Fotoğrafı burada açın, imleci istediğiniz noktaya getirip tıklayın. HEX kodu sağ panelde görünür; Kopyala düğmesi panoya alır."
+    ],
+    [
+     "Gizli ekran görüntüleri için güvenli mi?",
+     "Evet. Dosya tarayıcıda bir canvas'a çizilir ve asla sunucuya gönderilmez. Kontrol edebilirsiniz: sayfa yüklendikten sonra araç çevrimdışı çalışır."
+    ],
+    [
+     "Renk neden başka bir uygulamadan biraz farklı?",
+     "Bazı uygulamalar renkleri ekranın renk yönetimi veya sıkıştırma sonrasında gösterir. Burada kayıtlı sRGB değerleri okunur; CSS ve tasarım için gereken de budur."
+    ],
+    [
+     "Palet nasıl seçilir?",
+     "Pikseller, farkları algılayışımızı yansıtan OKLab renk uzayında k-means ile gruplanır. Her grup bir renk verir ve kapladığı alana göre sıralanır."
+    ],
+    [
+     "Bir web sitesinden renk alabilir miyim?",
+     "Ekran görüntüsü alın (Windows'ta Win+Shift+S, Mac'te Cmd+Shift+4) ve buraya Ctrl+V veya Cmd+V ile yapıştırın."
+    ]
+   ]
+  },
+  "palette": {
+   "stepsTitle": "Palet nasıl oluşturulur",
+   "steps": [
+    [
+     "Oluşturun",
+     "Boşluk'a ya da Oluştur düğmesine basın. Her basışta yeni bir renk seti gelir."
+    ],
+    [
+     "Beğendiklerinizi kilitleyin",
+     "Bir rengin üzerine gelip kilide tıklayın. Kilitli renkler kalır, uyumlar ilk kilitli renkten kurulur."
+    ],
+    [
+     "İnce ayar yapın",
+     "Bir rengi elle ayarlamak için palet simgesine tıklayın, sütunları sürükleyerek sıralayın ve 10 renge kadar ekleyin."
+    ],
+    [
+     "Dışa aktarın veya paylaşın",
+     "PNG, SVG, CSS değişkenleri veya JSON indirin ya da bağlantıyı kopyalayın: palet adreste saklanır."
+    ]
+   ],
+   "featuresTitle": "Hızlı karar için",
+   "features": [
+    [
+     "Yedi uyum modu",
+     "Rastgele, komşu, tamamlayıcı, bölünmüş tamamlayıcı, üçlü, dörtlü ve tek renkli."
+    ],
+    [
+     "Korkusuzca geri alın",
+     "Ctrl+Z ve Ctrl+Y 100 adıma kadar gider; güzel bir palet fazladan bir tuşla kaybolmaz."
+    ],
+    [
+     "Her renge bir ad",
+     "Her sütun 5000 adlandırılmış renk arasından en yakınını gösterir, böylece palet hakkında konuşmak kolaylaşır."
+    ],
+    [
+     "Paleti saklayan bağlantılar",
+     "Renkler URL'de durur: paleti yer imlerine ekleyin veya bir iş arkadaşınıza gönderin."
+    ]
+   ],
+   "faq": [
+    [
+     "Diğerlerini oluştururken bir rengi nasıl tutarım?",
+     "Sütunundaki kilide tıklayın. Boşluk yalnızca kilitsiz renkleri değiştirir."
+    ],
+    [
+     "Tamamlayıcı palet nedir?",
+     "Renk çarkının karşı taraflarındaki, 180° aralıklı renkler. Güçlü kontrast verirler: birini ana, diğerini vurgu rengi olarak kullanın."
+    ],
+    [
+     "Bir palette kaç renk olmalı?",
+     "Çoğu arayüz 3 ila 5 renge ihtiyaç duyar: ana renk, vurgu, metin için bir nötr ve bir iki arka plan. Marka sistemleri genellikle 8–10'a çıkar."
+    ],
+    [
+     "Paleti CSS'te kullanabilir miyim?",
+     "Dışa aktar'ı, ardından CSS'i seçin. --color-1, --color-2 gibi değişkenlerle yapıştırmaya hazır bir :root bloğu alırsınız."
+    ],
+    [
+     "Ticari işlerde ücretsiz mi?",
+     "Evet. Renklerin sahibi yoktur, burada oluşturduğunuz paletleri her yerde kullanabilirsiniz."
+    ]
+   ]
+  },
+  "contrast": {
+   "stepsTitle": "Kontrast nasıl kontrol edilir",
+   "steps": [
+    [
+     "Metin rengini girin",
+     "Bir HEX, rgb() veya hsl() değeri yazın ya da renk seçiciyi kullanın."
+    ],
+    [
+     "Arka planı girin",
+     "Arka plan için de aynısını yapın. Önizleme, renklerinizle gerçek metin, bir düğme ve bir simge gösterir."
+    ],
+    [
+     "Sonucu okuyun",
+     "Oran ve geçti/kaldı işaretleri WCAG 2.2'ye uyar. Alttaki APCA değeri okunabilirliği yazı boyutuna göre değerlendirir."
+    ],
+    [
+     "Tek tıkla düzeltin",
+     "Bir seviye kalırsa, AA veya AAA için düzelt, metin renginizin o seviyeyi karşılayan en yakın varyasyonunu bulur."
+    ]
+   ],
+   "featuresTitle": "İki standart tek yerde",
+   "features": [
+    [
+     "WCAG 2.2",
+     "Normal ve büyük metin için AA ve AAA, ayrıca simgeler, kenarlıklar ve odak için 3:1; birçok ülkede yasal zorunluluk."
+    ],
+    [
+     "APCA",
+     "WCAG 3 için geliştirilen kontrast yöntemi. Açık zemindeki koyuyu ve koyu zemindeki açığı farklı ele alır, tıpkı gözlerimiz gibi."
+    ],
+    [
+     "Akıllı düzeltmeler",
+     "Düzeltme tonu ve doygunluğu korur, yalnızca açıklığı değiştirir; marka tanınır kalır."
+    ],
+    [
+     "Paylaşılabilir bağlantılar",
+     "Adres iki rengi de saklar, tam eşleşmeyi bir geliştiriciye veya tasarımcıya gönderebilirsiniz."
+    ]
+   ],
+   "faq": [
+    [
+     "Hangi kontrast oranına ihtiyacım var?",
+     "WCAG 2.2 AA seviyesi normal metin için 4,5:1, büyük metin için 3:1 ister. AAA seviyesi 7:1 ve 4,5:1 ister. Çoğu yasa ve kamu standardı AA'ya atıf yapar."
+    ],
+    [
+     "Büyük metin ne sayılır?",
+     "24 CSS pikselden itibaren ya da kalın 18,66 pikselden itibaren. Yaklaşık 18 pt normal veya 14 pt kalın."
+    ],
+    [
+     "APCA nedir, kullanmalı mıyım?",
+     "APCA (Accessible Perceptual Contrast Algorithm), WCAG 3 için planlanan yöntemdir. Koyu temalarda ve ince yazı tiplerinde daha isabetlidir. Bugünkü uyumluluk için WCAG 2.2'yi, ince ayar için APCA'yı kullanın."
+    ],
+    [
+     "Turuncu üzerinde beyaz iyi görünse de neden kalıyor?",
+     "WCAG parlaklığı ölçer; canlı turuncu ve sarılar çok açıktır. Az gören kişiler ya da güneşte telefon kullananlar bu metni ilk kaybeder."
+    ],
+    [
+     "Simge ve kenarlıklarda kontrast önemli mi?",
+     "Evet. WCAG 1.4.11 ölçütü alan kenarlıkları, anlam taşıyan simgeler ve odak göstergeleri için 3:1 ister."
+    ]
+   ]
+  },
+  "convert": {
+   "stepsTitle": "Renk nasıl dönüştürülür",
+   "steps": [
+    [
+     "Bir renk girin",
+     "Yaygın herhangi bir biçimde: #2596be, 2596be, rgb(37, 150, 190), hsl(196, 67%, 45%) veya cmyk(81%, 21%, 0%, 25%)."
+    ],
+    [
+     "Tüm biçimleri görün",
+     "HEX, RGB, HSL, HSV, HWB, CMYK, XYZ, LAB, LCH, LUV, OKLab ve OKLCH siz yazarken güncellenir."
+    ],
+    [
+     "İhtiyacınızı kopyalayın",
+     "Her satırda CSS'e veya bir tasarım aracına hazır değerle bir Kopyala düğmesi var."
+    ]
+   ],
+   "featuresTitle": "Biçimlerin açıklaması",
+   "features": [
+    [
+     "HEX ve RGB",
+     "Ekran biçimleri. HEX, 16 tabanında yazılmış RGB'dir; ikisi de kırmızı, yeşil ve mavi ışığın miktarını tanımlar."
+    ],
+    [
+     "HSL ve HSV",
+     "Ton, doygunluk ve açıklık ya da değer. Elle ayarlamak daha kolaydır: daha açık veya koyu sürüm için yalnızca L'yi değiştirin."
+    ],
+    [
+     "CMYK",
+     "Baskı için camgöbeği, macenta, sarı ve siyah mürekkepler. Bu değerler bir başlangıç noktasıdır; matbaalar ICC profilleri kullanır."
+    ],
+    [
+     "LAB ve OKLCH",
+     "Eşit adımların eşit göründüğü algısal uzaylar. OKLCH modern CSS'te çalışır ve renk ölçekleri için idealdir."
+    ]
+   ],
+   "faq": [
+    [
+     "HEX'i RGB'ye nasıl dönüştürürüm?",
+     "Kodu üç çifte bölün ve her birini 16 tabanından çevirin: #2596BE için 25 = 37, 96 = 150, BE = 190, yani rgb(37, 150, 190)."
+    ],
+    [
+     "CMYK neden araçlar arasında farklı?",
+     "Tek bir CMYK yoktur. Kesin değerler kâğıda ve matbaanın profiline bağlıdır. Bunun gibi basit formüller taslaklar için uygundur."
+    ],
+    [
+     "OKLCH nedir, CSS'te kullanabilir miyim?",
+     "OKLCH, OKLab uzayında açıklık, kroma ve tondur. Tüm modern tarayıcılar color: oklch(0.63 0.11 227) destekler."
+    ],
+    [
+     "HEX, HTML renk koduyla aynı mı?",
+     "Evet. HTML ve CSS renk kodları, #FF6347 gibi diyez işaretli HEX değerleridir."
+    ]
+   ]
+  },
+  "blind": {
+   "stepsTitle": "Görsel nasıl kontrol edilir",
+   "steps": [
+    [
+     "Bir görsel ekleyin",
+     "Bir tasarım, grafik, harita veya fotoğraf yükleyin ya da ekran görüntüsü yapıştırın."
+    ],
+    [
+     "Sekiz görünümü karşılaştırın",
+     "Her renk körlüğü türü normal görmenin yanında gösterilir."
+    ],
+    [
+     "Kaybolanı düzeltin",
+     "İki önemli renk birbirine karışıyorsa açıklığı değiştirin veya etiket, desen ya da simge ekleyin."
+    ]
+   ],
+   "featuresTitle": "Neden önemli",
+   "features": [
+    [
+     "300 milyon insan",
+     "Yaklaşık her 12 erkekten ve her 200 kadından biri renkleri farklı görür. Çoğu kırmızı ile yeşili karıştırır."
+    ],
+    [
+     "Tek renk değil, tüm görsel",
+     "Grafikler ve arayüzler renklerin yan yana olduğu yerde bozulur. Tüm görsele bakmak bu sorunları bir anda gösterir."
+    ],
+    [
+     "Bilimsel temel",
+     "Simülasyon, Chrome DevTools'ta ve çoğu araştırmada standart olan Machado (2009) modelini kullanır."
+    ],
+    [
+     "Gizli",
+     "Görseliniz tarayıcıda kalır ve asla yüklenmez."
+    ]
+   ],
+   "faq": [
+    [
+     "En yaygın renk körlüğü türü hangisi?",
+     "Döteranomali, yeşile zayıf tepki. Erkeklerin yaklaşık %5'ini etkiler. Kırmızı ve yeşil birbirine daha benzer ve soluk görünür."
+    ],
+    [
+     "Protanopi ile protanomali arasındaki fark nedir?",
+     "Protanopide kırmızı koniler yoktur; protanomalide çalışırlar ama kaymıştır. -anopi türleri daha belirgindir."
+    ],
+    [
+     "Renk körleri için okunabilir grafik nasıl yapılır?",
+     "Yalnızca tona güvenmeyin. Seriler arasında açıklığı değiştirin, çizgileri doğrudan etiketleyin ve renklere ek olarak desen veya şekil kullanın."
+    ],
+    [
+     "Kırmızı ve yeşil birlikte hiç güvenli değil mi?",
+     "Açıklıkları çok farklıysa işe yarayabilir, örneğin koyu kırmızı ve açık yeşil. Burada döteranopi görünümünde kontrol edin."
+    ]
+   ]
+  }
+ },
+ "toRgb": {
+  "hex": "HEX kodu üç çift onaltılık basamaktan oluşur. Her çift 00'dan FF'ye bir kanaldır, yani #2596BE: R = 0x25 = 37, G = 0x96 = 150, B = 0xBE = 190.",
+  "rgb": "RGB temel modeldir: 0'dan 255'e üç kanal.",
+  "hsl": "HSL'den: C = (1 − |2L − 1|) × S, X = C × (1 − |(H / 60°) mod 2 − 1|), m = L − C / 2. H'nin 60°'lik dilimine göre (R′, G′, B′) C, X ve 0'dan seçilir; sonra R = (R′ + m) × 255, diğerleri de aynı şekilde.",
+  "cmyk": "CMYK'den: R = 255 × (1 − C) × (1 − K), G = 255 × (1 − M) × (1 − K), B = 255 × (1 − Y) × (1 − K)."
+ },
+ "fromRgb": {
+  "hex": "HEX'e: her kanalı iki onaltılık basamakla yazıp birleştirin: 37 → 25, 150 → 96, 190 → BE, sonuç #2596BE.",
+  "rgb": "RGB değeri, üç kanalın olduğu gibi hâlidir.",
+  "hsl": "HSL'ye: kanalları 0–1'e ölçekleyin, en büyük ve en küçüğü alın. L = (maks + min) / 2, S = (maks − min) / (1 − |2L − 1|); H ise hangi kanalın en büyük olduğuna göre 60°'lik adımlarla belirlenir.",
+  "cmyk": "CMYK'ye: kanalları 0–1'e ölçekleyin. K = 1 − maks(R, G, B), sonra C = (1 − R − K) / (1 − K), M = (1 − G − K) / (1 − K), Y = (1 − B − K) / (1 − K). Bu, cihazdan bağımsız bir dönüşümdür; matbaalar kesin sonuç için FOGRA39 gibi ICC profilleri kullanır."
+ }
+}

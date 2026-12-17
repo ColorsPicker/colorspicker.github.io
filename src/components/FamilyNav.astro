@@ -1,0 +1,18 @@
+---
+import { FAMILIES, FAM_SWATCH, familiesFor, famHeading } from '../lib/families';
+import { useT, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; current?: string }
+const { lang, current } = Astro.props;
+const t = useT(lang) as any;
+const fams = familiesFor(lang);
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+---
+<nav class="famnav" aria-label={t('fam.browse')}>
+  {FAMILIES.map((f) => (
+    <a href={href(lang, `colors/${f}/`)} style={`--c:${FAM_SWATCH[f]}`} title={famHeading(t, lang, f)} aria-current={current === f ? 'page' : undefined}>
+      <span class="famnav-c"></span>
+      <span class="famnav-t">{lang === 'pl' ? famHeading(t, lang, f) : cap(t('fam.' + f))}</span>
+      <span class="famnav-n">{t('fam.count', { n: fams.get(f)!.length })}</span>
+    </a>
+  ))}
+</nav>

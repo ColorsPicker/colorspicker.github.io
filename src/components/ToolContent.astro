@@ -1,0 +1,42 @@
+---
+import { content, type Tool } from '../lib/content';
+import { useT, type Lang } from '../lib/i18n';
+import { faqHtml } from '../lib/faq';
+import Vignette from './Vignette.astro';
+import '../styles/vignettes.css';
+interface Props { lang: Lang; tool: Tool }
+const { lang, tool } = Astro.props;
+const c = content(lang, tool);
+const t = useT(lang);
+const VG: Record<string, string[]> = {
+  colorpicker: ['eyedrop', 'fields', 'opacity', 'history'],
+  picker: ['loupe', 'keys', 'shares', 'private'],
+  palette: ['wheel', 'undo', 'names', 'link'],
+  contrast: ['wcag', 'apca', 'fix', 'clink'],
+  convert: ['hexrgb', 'hsl', 'cmyk', 'oklch'],
+  blind: ['people', 'split', 'cones', 'private'],
+};
+---
+<div class="tc">
+  <section class="panel tc-steps" data-reveal>
+    <h2>{c.stepsTitle}</h2>
+    <ol class="steps" style={`--n:${c.steps.length}`}>
+      {c.steps.map(([h, p], i) => <li><span class="step-chip" style={`--i:${i}`} aria-hidden="true">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>{c.featuresTitle}</h2>
+    <div class="feats">
+      {c.features.map(([h, p], i) => <div class="feat">{VG[tool]?.[i] && <Vignette v={VG[tool][i]} />}<h3>{h}</h3><p>{p}</p></div>)}
+    </div>
+  </section>
+  <section class="panel faq">
+    <h2>{t('color.faq')}</h2>
+    <Fragment set:html={faqHtml(c.faq)} />
+  </section>
+</div>
+<script>
+  import '../scripts/faq-panel.js';
+  import { initReveal } from '../scripts/reveal';
+  initReveal();
+</script>

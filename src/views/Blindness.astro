@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import ImageDrop from '../components/ImageDrop.astro';
+import ToolContent from '../components/ToolContent.astro';
+import { faqLd } from '../lib/content';
+import { useT, pick, type Lang } from '../lib/i18n';
+import { CVDS } from '../lib/color';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const strings = JSON.stringify(pick(lang, ['common.', 'blind.', 'cvd.', 'cvdnote.']));
+---
+<Base lang={lang} title={`${t('blind.title')} — ${t('site.name')}`} description={t('blind.meta')} route="color-blindness-simulator/" jsonLd={faqLd(lang, 'blind')}>
+  <script id="t" type="application/json" set:html={strings} />
+  <div class="intro">
+    <h1>{t('blind.title')}</h1>
+    <p>{t('blind.lead')}</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <span class="pill" aria-hidden="true"></span>
+    <button type="button" role="tab" aria-selected="true" aria-controls="bl-img" id="tab-img">{t('blind.image')}</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bl-one" id="tab-one" tabindex="-1">{t('blind.color')}</button>
+  </div>
+  <div id="bl-img" role="tabpanel" aria-labelledby="tab-img" tabindex="0">
+    <ImageDrop lang={lang} id="bl-drop" first="fruit">
+      <div class="sims">
+        <figure class="sim"><canvas data-type="original"></canvas><figcaption><b>{t('blind.original')}</b></figcaption></figure>
+        {CVDS.map((k) => (
+          <figure class="sim"><canvas data-type={k}></canvas><figcaption><b>{t(('cvd.' + k) as any)}</b><span>{t(('cvdnote.' + k) as any)}</span></figcaption></figure>
+        ))}
+      </div>
+    </ImageDrop>
+  </div>
+  <div id="bl-one" role="tabpanel" aria-labelledby="tab-one" tabindex="0" hidden>
+    <section class="panel">
+      <div class="row">
+        <input type="color" id="bl-cp" value="#2596be" aria-label={t('blind.color')} />
+        <input type="text" id="bl-ct" value="#2596be" spellcheck="false" aria-label={t('blind.color')} />
+      </div>
+      <div class="one" id="bl-list"></div>
+    </section>
+  </div>
+  <ToolContent lang={lang} tool="blind" />
+  <script>
+    import { initBlindness } from '../scripts/blindness';
+    initBlindness();
+  </script>
+</Base>

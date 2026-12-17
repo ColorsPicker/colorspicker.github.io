@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import FamilyNav from '../components/FamilyNav.astro';
+import { FAMILIES, FAM_SWATCH, familiesFor, famHeading } from '../lib/families';
+import { useT, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang) as any;
+const fams = familiesFor(lang);
+const n = [...fams.values()].reduce((a, l) => a + l.length, 0);
+const route = 'colors/';
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: t('fam.all'),
+  url: new URL(href(lang, route), Astro.site).href,
+  hasPart: FAMILIES.map((f) => ({ '@type': 'CollectionPage', name: famHeading(t, lang, f), url: new URL(href(lang, `colors/${f}/`), Astro.site).href })),
+});
+---
+<Base lang={lang} title={`${t('fam.allTitle', { n })} — ${t('site.name')}`} description={t('fam.allMeta', { n })} route={route} jsonLd={ld}>
+  <div class="intro">
+    <h1>{t('fam.all')}</h1>
+    <p>{t('fam.allLead', { n })}</p>
+  </div>
+  <FamilyNav lang={lang} />
+  {FAMILIES.map((f) => (
+    <section class="allfam" id={f} style={`--c:${FAM_SWATCH[f]}`}>
+      <h2><a href={href(lang, `colors/${f}/`)}>{famHeading(t, lang, f)}</a> <small>{t('fam.count', { n: fams.get(f)!.length })}</small></h2>
+      <ul class="mini">
+        {fams.get(f)!.map(({ h, n: name }) => <li><a href={href(lang, `color/${h}/`)} style={`--c:#${h}`}><i></i><span>{name}</span></a></li>)}
+      </ul>
+    </section>
+  ))}
+</Base>

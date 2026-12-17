@@ -1,0 +1,136 @@
+/* FAQ panel, adapted from https://microinteractions.dev/faq-panel/ (colors and type only). */
+.fqp, .fqp * {
+  box-sizing: border-box;
+}
+
+.fqp {
+  --fqp-color: var(--ink);
+  --fqp-pad: 6px;
+  /* The panel sits 0.04 below the card in lightness and the hover 0.015, so the two never read as one state. */
+  --fqp-panel: var(--canvas);
+  --fqp-hover: color-mix(in srgb, var(--canvas) 45%, var(--paper));
+
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--fqp-pad);
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+/* One panel for every question. The script moves it with translateY and fits it with height. */
+.fqp-panel {
+  position: absolute;
+  top: 0;
+  right: var(--fqp-pad);
+  left: var(--fqp-pad);
+  height: 0;
+  border-radius: 8px;
+  background: var(--fqp-panel);
+  pointer-events: none;
+}
+
+/* Until the script measures the questions, the open one draws its own panel, so first paint is already right. */
+.fqp:not([data-ready]) .fqp-panel {
+  visibility: hidden;
+}
+
+.fqp:not([data-ready]) .fqp-item:has([aria-expanded='true']) {
+  border-radius: 8px;
+  background: var(--fqp-panel);
+}
+
+/* Positioned after the panel, so the questions paint above it. */
+.fqp-item {
+  position: relative;
+}
+
+.fqp-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.fqp-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fqp-color);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lighter than the panel, so a hovered question never reads as an open one. */
+@media (hover: hover) and (pointer: fine) {
+  .fqp-trigger[aria-expanded='false']:hover {
+    background: var(--fqp-hover);
+  }
+}
+
+/* A long URL in a question wraps instead of pushing the chevron out of the card. */
+.fqp-trigger > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fqp-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--fqp-color));
+  outline-offset: -2px;
+}
+
+.fqp-chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.fqp-trigger[aria-expanded='true'] .fqp-chevron {
+  rotate: 180deg;
+}
+
+/* --fqp-move and --fqp-ease come from the script, which owns the panel's timing. */
+.fqp[data-ready] .fqp-chevron {
+  transition: rotate var(--fqp-move) var(--fqp-ease);
+}
+
+/* Clips the text while the script animates the answer's height. */
+.fqp-answer {
+  overflow: hidden;
+}
+
+.fqp-text {
+  margin: 0;
+  padding: 0 12px 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 72ch;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.fqp-text strong {
+  color: var(--fqp-color);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fqp[data-ready] .fqp-chevron {
+    transition: none;
+  }
+}

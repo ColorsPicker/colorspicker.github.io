@@ -1,0 +1,593 @@
+{
+ "ui": {
+  "site.name": "Colorpicker",
+  "site.tagline": "Free color tools that run in your browser",
+  "nav.picker": "Image picker",
+  "nav.colorpicker": "Color picker",
+  "cp.title": "Color picker",
+  "cp.meta": "Pick any color with a color square, hue and opacity sliders or an eyedropper for your whole screen. Get HEX, RGB, HSL, HSV, CMYK and OKLCH codes.",
+  "cp.lead": "Drag in the square, set hue and opacity, or pick a color from anywhere on your screen.",
+  "cp.area": "Saturation and brightness",
+  "cp.hue": "Hue",
+  "cp.alpha": "Opacity",
+  "cp.eyedropper": "Pick from screen",
+  "cp.eyedropperNo": "Picking from the screen works in Chrome, Edge and Opera on a computer.",
+  "cp.history": "Recent colors",
+  "cp.scale": "Lighter and darker",
+  "cp.name": "Nearest name",
+  "cp.invalid": "Not a valid value",
+  "nav.palette": "Palette generator",
+  "nav.contrast": "Contrast",
+  "nav.convert": "Converter",
+  "nav.blind": "Color blindness",
+  "footer.privacy": "Images never leave your device: every tool runs locally in the browser.",
+  "footer.names": "Color names: color-name-list by meodai (MIT).",
+  "common.copy": "Copy",
+  "common.copied": "Copied",
+  "common.download": "Download",
+  "common.colorPage": "Color page",
+  "common.checkContrast": "Check contrast",
+  "common.openGenerator": "Open in generator",
+  "common.upload": "Upload image",
+  "common.pasteHint": "or drop a file here, or paste with Ctrl+V",
+  "common.urlPlaceholder": "Image URL",
+  "common.load": "Load",
+  "common.samples": "Or try an example",
+  "sample.feathers": "Parrot feathers",
+  "sample.coast": "Seaside town",
+  "sample.aurora": "Northern lights",
+  "sample.fruit": "Fresh fruit",
+  "sample.night-street": "Night street in the rain",
+  "sample.studio": "Artist studio",
+  "sample.fluid": "Fluid paint",
+  "common.urlError": "This site does not allow loading its image. Save the file and upload it instead.",
+  "common.fileError": "This file is not an image this browser can open.",
+  "picker.title": "Pick colors from an image",
+  "picker.meta": "Upload a photo or screenshot, click any pixel for its HEX, RGB, HSL and CMYK code, and extract the image palette. Free, private, nothing is uploaded.",
+  "picker.lead": "Click any pixel to get its code. Arrow keys move the cursor, Shift moves faster, Enter picks.",
+  "picker.fullscreen": "Fullscreen",
+  "picker.picked": "Picked color",
+  "picker.hover": "Under cursor",
+  "picker.addPick": "Save to my picks",
+  "picker.picks": "My picks",
+  "picker.picksEmpty": "Colors you save appear here and stay after you close the page.",
+  "picker.clear": "Clear",
+  "picker.palette": "Palette from this image",
+  "picker.count": "Colors",
+  "picker.copyHint": "Click a swatch to copy its HEX.",
+  "picker.howTitle": "How it works",
+  "picker.how": "The image is drawn into a canvas in your browser and the tool reads the exact pixel under the cursor. The palette is found with k-means clustering in the OKLab color space, and each swatch is a real pixel from the image, not an average. No file is sent anywhere.",
+  "color.metaTitle": "{name} {hex} color: codes, palettes and contrast",
+  "color.meta": "{name} ({hex}) in RGB, HSL, CMYK and OKLCH, with tints, shades, harmonies, WCAG and APCA contrast and a color blindness preview.",
+  "color.formats": "Color codes",
+  "color.tints": "Tints",
+  "color.shades": "Shades",
+  "color.harmonies": "Harmonies",
+  "color.contrast": "Contrast with text",
+  "color.blind": "How people with color blindness see it",
+  "color.code": "Use it in code",
+  "color.similar": "Similar named colors",
+  "color.about": "About this color",
+  "color.faq": "Questions",
+  "color.anyTitle": "Color code",
+  "color.anyLead": "Type any color to see its codes, palettes and contrast.",
+  "color.search": "HEX, rgb() or hsl()",
+  "color.open": "Open",
+  "color.onWhite": "Text on white",
+  "color.onBlack": "Text on black",
+  "color.whiteOn": "White text on it",
+  "color.blackOn": "Black text on it",
+  "color.sampleText": "Sample text",
+  "h.complementary": "Complementary",
+  "h.split": "Split complementary",
+  "h.analogous": "Analogous",
+  "h.triadic": "Triadic",
+  "h.tetradic": "Tetradic",
+  "h.monochromatic": "Monochromatic",
+  "h.random": "Random",
+  "fam.red": "red",
+  "fam.orange": "orange",
+  "fam.yellow": "yellow",
+  "fam.green": "green",
+  "fam.cyan": "cyan",
+  "fam.blue": "blue",
+  "fam.purple": "purple",
+  "fam.pink": "pink",
+  "fam.brown": "brown",
+  "fam.white": "white",
+  "fam.gray": "gray",
+  "fam.black": "black",
+  "desc.light.dark": "dark",
+  "desc.light.mid": "medium",
+  "desc.light.light": "light",
+  "desc.sat.muted": "muted",
+  "desc.sat.mid": "moderately saturated",
+  "desc.sat.vivid": "vivid",
+  "desc.body": "{name} is a {light}, {sat} {family} color with the hex code {hex}. In RGB it is made of {r} red, {g} green and {b} blue; in HSL its hue is {h}°. Its relative luminance is {lum}, so {textTone} text reads best on it.",
+  "desc.textWhite": "white",
+  "desc.textBlack": "black",
+  "faq.q1": "What is the RGB value of {hex}?",
+  "faq.a1": "{hex} is {rgb}. In HSL it is {hsl}, and in CMYK it is {cmyk}.",
+  "faq.q2": "What colors go well with {name}?",
+  "faq.a2": "Its complementary color is {comp}. For a calmer scheme, use the analogous colors {an1} and {an2}.",
+  "faq.q3": "Is {name} accessible as a text color?",
+  "faq.a3": "On white it has a contrast ratio of {cw}:1 and on black {cb}:1. WCAG AA needs 4.5:1 for normal text.",
+  "convert.title": "Color converter",
+  "convert.meta": "Convert colors between HEX, RGB, HSL, HSV, CMYK, LAB and OKLCH instantly. Type any format, copy the one you need.",
+  "convert.lead": "Type a color in any format. Every other format updates as you type.",
+  "convert.input": "Color",
+  "convert.pairTitle": "{from} to {to} converter",
+  "convert.pairMeta": "Convert {from} to {to} online: enter a {from} value and get the {to} code instantly, with the formula explained.",
+  "convert.pairLead": "Enter a {from} value to get its {to} code.",
+  "convert.formula": "How the conversion works",
+  "convert.other": "Other conversions",
+  "convert.invalid": "Enter a color such as #2596be, rgb(37, 150, 190) or hsl(196, 67%, 45%).",
+  "palette.title": "Palette generator",
+  "palette.meta": "Generate color palettes with the space bar, lock the colors you like, pick a harmony and export to PNG, SVG, CSS or JSON.",
+  "palette.lead": "Press Space for new colors. Lock the ones you want to keep.",
+  "palette.generate": "Generate",
+  "palette.mode": "Harmony",
+  "palette.add": "Add color",
+  "palette.remove": "Remove",
+  "palette.lock": "Lock",
+  "palette.unlock": "Unlock",
+  "palette.undo": "Undo",
+  "palette.redo": "Redo",
+  "palette.export": "Export",
+  "palette.share": "Copy link",
+  "palette.edit": "Edit color",
+  "contrast.title": "Color contrast checker",
+  "contrast.meta": "Check text and background contrast against WCAG 2.2 AA and AAA and the newer APCA method, then fix failing colors in one click.",
+  "contrast.lead": "Checks against WCAG 2.2 and APCA, the method planned for WCAG 3.",
+  "contrast.text": "Text",
+  "contrast.bg": "Background",
+  "contrast.swap": "Swap colors",
+  "contrast.ratio": "Contrast ratio",
+  "contrast.normal": "Normal text",
+  "contrast.large": "Large text",
+  "contrast.ui": "Icons and borders",
+  "contrast.pass": "Pass",
+  "contrast.fail": "Fail",
+  "contrast.fixAA": "Fix for AA",
+  "contrast.fixAAA": "Fix for AAA",
+  "contrast.fixNone": "No shade of this hue reaches that level on this background.",
+  "contrast.apcaTitle": "APCA lightness contrast",
+  "contrast.apcaNote": "APCA rates how readable text is, by font size and weight. Higher is better; the sign shows polarity (negative means light text on a dark background).",
+  "contrast.apca.90": "Best for body text",
+  "contrast.apca.75": "Fine for body text",
+  "contrast.apca.60": "Text of 16px bold or 24px regular and larger",
+  "contrast.apca.45": "Headlines and large text only",
+  "contrast.apca.30": "Placeholder and disabled text, large icons",
+  "contrast.apca.15": "Dividers and non-text elements only",
+  "contrast.apca.0": "Not readable",
+  "contrast.sampleLarge": "Large heading",
+  "contrast.sample": "Body text should be easy to read for everyone, including people with low vision.",
+  "contrast.howTitle": "What the levels mean",
+  "contrast.how": "WCAG 2.2 asks for 4.5:1 for normal text and 3:1 for large text (24px, or 18.66px bold) at level AA, and 7:1 and 4.5:1 at AAA. Icons, input borders and focus rings need 3:1. Fix buttons keep the hue and saturation of the text color and change only its lightness.",
+  "blind.title": "Color blindness simulator",
+  "blind.meta": "See any image or color the way people with protanopia, deuteranopia, tritanopia and achromatopsia see it. Free, private and in your browser.",
+  "blind.lead": "Upload an image to see it through eight types of color vision deficiency.",
+  "blind.image": "Image",
+  "blind.color": "Single color",
+  "blind.original": "Normal vision",
+  "blind.similarity": "similar",
+  "blind.howTitle": "About the simulation",
+  "blind.how": "Simulation uses the Machado, Oliveira and Fernandes (2009) model in linear RGB. Anomalous trichromacy is shown at severity 0.6. About 1 in 12 men and 1 in 200 women have some form of color blindness, most often deuteranomaly.",
+  "cvd.protanopia": "Protanopia",
+  "cvd.protanomaly": "Protanomaly",
+  "cvd.deuteranopia": "Deuteranopia",
+  "cvd.deuteranomaly": "Deuteranomaly",
+  "cvd.tritanopia": "Tritanopia",
+  "cvd.tritanomaly": "Tritanomaly",
+  "cvd.achromatopsia": "Achromatopsia",
+  "cvd.achromatomaly": "Achromatomaly",
+  "cvdnote.protanopia": "No red cones",
+  "cvdnote.protanomaly": "Weak red cones",
+  "cvdnote.deuteranopia": "No green cones",
+  "cvdnote.deuteranomaly": "Weak green cones",
+  "cvdnote.tritanopia": "No blue cones",
+  "cvdnote.tritanomaly": "Weak blue cones",
+  "cvdnote.achromatopsia": "No color vision",
+  "cvdnote.achromatomaly": "Weak color vision",
+  "404.title": "Page not found",
+  "404.lead": "This address does not exist. Try one of the tools instead.",
+  "common.skip": "Skip to content",
+  "theme.toDark": "Switch to dark theme",
+  "theme.toLight": "Switch to light theme",
+  "home.more": "More free color tools",
+  "home.moreLead": "Each one runs in your browser, with no sign-up and no uploads.",
+  "tile.cp": "Pick any color with a color square, sliders and a screen-wide eyedropper.",
+  "tile.palette": "Press Space for harmonious palettes, lock favourites, export to CSS.",
+  "tile.contrast": "WCAG 2.2 and APCA scores with one-click fixes.",
+  "tile.convert": "HEX, RGB, HSL, CMYK, LAB and OKLCH in one place.",
+  "tile.blind": "See any image through eight types of color blindness.",
+  "tile.names": "Over 5,000 named colors with codes, shades and pairings.",
+  "nav.names": "Color names",
+  "footer.tagline": "Free color tools for designers and developers. No sign-up, nothing leaves your device.",
+  "footer.tools": "Tools",
+  "footer.popular": "Popular colors",
+  "footer.conversions": "Conversions",
+  "footer.language": "Language",
+  "home.aboutTitle": "Why this color picker",
+  "home.about1": "Most image color pickers send your file to a server and show a blurry preview. This one reads pixels straight from the original file inside your browser, so the HEX code you copy is exactly what is stored in the image, and screenshots of unreleased work never leave your computer.",
+  "home.about2": "A picked color is only the start. From the same panel you can open its color page with tints, shades and harmonies, check it as text against white or black, or send the whole extracted palette to the generator and keep refining it there.",
+  "home.about3": "The palette is built with k-means clustering in OKLab, a color space tuned to human perception, so the swatches match the areas your eye notices first rather than the most frequent pixel values. Every swatch is a real color from the photo.",
+  "fam.h1": "{family} colors",
+  "fam.title": "{h1}: {n} named shades with HEX codes",
+  "fam.meta": "{n} named {family} shades sorted from light to dark, with HEX codes. Open any color for RGB, HSL, palettes and contrast checks.",
+  "fam.lead": "{n} named shades, sorted from light to dark. Open any color to see its codes in every format, matching palettes, contrast with text and how it looks with color blindness.",
+  "fam.browse": "Browse colors by family",
+  "fam.count": "{n} colors",
+  "fam.all": "All colors",
+  "fam.allTitle": "All named colors: {n} shades by color family",
+  "fam.allMeta": "Every named color on one page: {n} shades grouped into 12 color families, with HEX codes. Open any one for RGB, HSL, palettes and contrast.",
+  "fam.allLead": "Named colors: {n}, grouped into 12 families and sorted from light to dark inside each. Pick a family above or scroll the full list.",
+  "common.camera": "Take a photo"
+ },
+ "content": {
+  "colorpicker": {
+   "stepsTitle": "How to pick a color",
+   "steps": [
+    [
+     "Choose the hue",
+     "Move the rainbow slider to the color family you want: red, orange, green, blue and so on."
+    ],
+    [
+     "Set shade in the square",
+     "Drag right for a more saturated color and up for a brighter one. Arrow keys move the point precisely."
+    ],
+    [
+     "Adjust opacity",
+     "The lower slider sets transparency. HEX becomes 8 digits and RGB and HSL get an alpha value."
+    ],
+    [
+     "Copy the code",
+     "Copy any format, or type a value into a field to start from a color you already have."
+    ]
+   ],
+   "featuresTitle": "More than a color wheel",
+   "features": [
+    [
+     "Eyedropper for the whole screen",
+     "In Chrome, Edge and Opera on a computer, pick a color from any app or window, not only this page."
+    ],
+    [
+     "Every field is editable",
+     "Paste a HEX, RGB, HSL, HSV or CMYK value into its field and the picker jumps to it."
+    ],
+    [
+     "Opacity included",
+     "Work with transparent colors in #RRGGBBAA, rgba() and hsla() for overlays and shadows."
+    ],
+    [
+     "Remembers your colors",
+     "The last 16 colors stay in the history on this device, ready for the next session."
+    ]
+   ],
+   "faq": [
+    [
+     "How do I pick a color from my screen?",
+     "Click Pick from screen, then click anywhere on your display. The browser asks for nothing else and returns the exact color. Firefox and Safari do not support this yet; take a screenshot and use the image picker instead."
+    ],
+    [
+     "What is the difference between HSL and HSV?",
+     "Both use hue and saturation. In HSL, lightness 100% is always white. In HSV, value 100% is the brightest version of the color, which is how the square here works."
+    ],
+    [
+     "How do I write a transparent color in CSS?",
+     "Use #RRGGBBAA, for example #2596be80 for 50% opacity, or rgb(37 150 190 / 0.5). Both work in all modern browsers."
+    ],
+    [
+     "Why do some colors look different on another screen?",
+     "Screens differ in brightness and color calibration. The code stays the same, so designs match wherever the screen is calibrated."
+    ]
+   ]
+  },
+  "picker": {
+   "stepsTitle": "How to find a color in an image",
+   "steps": [
+    [
+     "Add your image",
+     "Upload a photo or screenshot, drop it on the page, paste it with Ctrl+V or load it by link. JPG, PNG, WebP, GIF, SVG and AVIF all work."
+    ],
+    [
+     "Point at the color",
+     "Move over the image. The loupe magnifies 11 by 11 pixels, and the square in its center is the exact pixel you will get."
+    ],
+    [
+     "Click to pick it",
+     "The color appears on the right in HEX, RGB, HSL and CMYK with the nearest color name. Click Copy next to the format you need."
+    ],
+    [
+     "Take the whole palette",
+     "Below the image you get the main colors of the picture. Choose 5 to 12 swatches and export them as PNG, SVG, CSS or JSON."
+    ]
+   ],
+   "featuresTitle": "What you get",
+   "features": [
+    [
+     "Pixel-exact picking",
+     "Colors are read from the original pixels, not from a blurred preview, so the HEX code matches the file."
+    ],
+    [
+     "Keyboard control",
+     "Arrow keys move the cursor one pixel, Shift moves ten, Enter picks. Handy for thin lines and small icons."
+    ],
+    [
+     "Real palette colors",
+     "Every swatch is a pixel that exists in the image, with the share of the picture it covers."
+    ],
+    [
+     "Private by design",
+     "The image is never uploaded. Everything runs in your browser, so screenshots of work stay on your computer."
+    ]
+   ],
+   "faq": [
+    [
+     "How do I get the HEX code of a color in a photo?",
+     "Open the photo here, hover the spot you need and click. The HEX code shows in the panel on the right; the Copy button puts it on your clipboard."
+    ],
+    [
+     "Is it safe to use with confidential screenshots?",
+     "Yes. The file is drawn on a canvas in your browser and never sent to a server. You can check it: the tool keeps working with the internet turned off after the page loads."
+    ],
+    [
+     "Why is the color slightly different from what I see in another app?",
+     "Some apps show colors after display color management or compression. This tool reads the stored pixel values in sRGB, which is what you need for CSS and design files."
+    ],
+    [
+     "How is the palette chosen?",
+     "Pixels are grouped by k-means clustering in OKLab, a color space that matches how people see differences. Each group gives one swatch, sorted by how much of the image it covers."
+    ],
+    [
+     "Can I pick a color from a website?",
+     "Take a screenshot (Win+Shift+S on Windows, Cmd+Shift+4 on Mac) and paste it here with Ctrl+V or Cmd+V."
+    ]
+   ]
+  },
+  "palette": {
+   "stepsTitle": "How to make a palette",
+   "steps": [
+    [
+     "Generate",
+     "Press Space or the Generate button. Each press gives a new set of colors."
+    ],
+    [
+     "Lock what you like",
+     "Hover a color and click the lock. Locked colors stay, and harmony modes build around the first locked one."
+    ],
+    [
+     "Fine-tune",
+     "Click the palette icon to set any color by hand, drag columns to reorder, add up to 10 colors."
+    ],
+    [
+     "Export or share",
+     "Download PNG, SVG, CSS variables or JSON, or copy the link: the palette is saved in the address."
+    ]
+   ],
+   "featuresTitle": "Built for quick decisions",
+   "features": [
+    [
+     "Seven harmony modes",
+     "Random, analogous, complementary, split complementary, triadic, tetradic and monochromatic."
+    ],
+    [
+     "Undo without fear",
+     "Ctrl+Z and Ctrl+Y step through up to 100 changes, so a good palette is never lost to one extra press."
+    ],
+    [
+     "Names for every color",
+     "Each column shows the closest of 5,000 named colors, which makes palettes easier to discuss."
+    ],
+    [
+     "Links that keep the palette",
+     "The colors live in the URL, so you can bookmark a palette or send it to a colleague."
+    ]
+   ],
+   "faq": [
+    [
+     "How do I keep a color while generating new ones?",
+     "Click the lock on its column. Space then changes only the unlocked colors."
+    ],
+    [
+     "What is a complementary palette?",
+     "Colors from opposite sides of the color wheel, 180° apart. They give strong contrast; use one as the main color and the other for accents."
+    ],
+    [
+     "How many colors should a palette have?",
+     "Most interfaces need 3 to 5: a main color, an accent, a neutral for text and one or two backgrounds. Brand systems often grow to 8 to 10."
+    ],
+    [
+     "Can I use the palette in CSS?",
+     "Choose Export, then CSS. You get a :root block with --color-1, --color-2 and so on, ready to paste into a stylesheet."
+    ],
+    [
+     "Is the generator free for commercial work?",
+     "Yes. Colors cannot be owned, and the palettes you make here are yours to use anywhere."
+    ]
+   ]
+  },
+  "contrast": {
+   "stepsTitle": "How to check contrast",
+   "steps": [
+    [
+     "Set the text color",
+     "Type a HEX, rgb() or hsl() value or use the color picker."
+    ],
+    [
+     "Set the background",
+     "Do the same for the background. The preview shows real text, a button and an icon in your colors."
+    ],
+    [
+     "Read the result",
+     "The ratio and the pass or fail marks follow WCAG 2.2. The APCA value below rates readability by font size."
+    ],
+    [
+     "Fix in one click",
+     "If a level fails, Fix for AA or Fix for AAA finds the closest shade of your text color that passes."
+    ]
+   ],
+   "featuresTitle": "Two standards in one place",
+   "features": [
+    [
+     "WCAG 2.2",
+     "AA and AAA for normal and large text, plus 3:1 for icons, borders and focus rings, as required by law in many countries."
+    ],
+    [
+     "APCA",
+     "The contrast method developed for WCAG 3. It treats dark-on-light and light-on-dark differently, as eyes do."
+    ],
+    [
+     "Smart fixes",
+     "The fix keeps the hue and saturation of your color and changes only lightness, so the brand still feels the same."
+    ],
+    [
+     "Shareable links",
+     "The address stores both colors, so you can send the exact pair to a developer or designer."
+    ]
+   ],
+   "faq": [
+    [
+     "What contrast ratio do I need?",
+     "WCAG 2.2 level AA needs 4.5:1 for normal text and 3:1 for large text. Level AAA needs 7:1 and 4.5:1. Most laws and public sector rules refer to AA."
+    ],
+    [
+     "What counts as large text?",
+     "24 CSS pixels and above, or 18.66 pixels and above in bold. That is about 18pt regular or 14pt bold."
+    ],
+    [
+     "What is APCA and should I use it?",
+     "APCA (Accessible Perceptual Contrast Algorithm) is the method planned for WCAG 3. It is more accurate for dark themes and thin fonts. Use WCAG 2.2 to meet current rules and APCA to fine-tune."
+    ],
+    [
+     "Why does white on orange fail when it looks fine?",
+     "WCAG measures luminance, and bright oranges and yellows are very light. People with low vision or on a phone in sunlight lose that text first."
+    ],
+    [
+     "Does contrast matter for icons and borders?",
+     "Yes. WCAG 1.4.11 asks for 3:1 for input borders, icons that carry meaning and focus indicators."
+    ]
+   ]
+  },
+  "convert": {
+   "stepsTitle": "How to convert a color",
+   "steps": [
+    [
+     "Enter a color",
+     "Type it in any common format: #2596be, 2596be, rgb(37, 150, 190), hsl(196, 67%, 45%) or cmyk(81%, 21%, 0%, 25%)."
+    ],
+    [
+     "See every format",
+     "HEX, RGB, HSL, HSV, HWB, CMYK, XYZ, LAB, LCH, LUV, OKLab and OKLCH update as you type."
+    ],
+    [
+     "Copy the one you need",
+     "Each line has a Copy button with a value ready to paste into CSS or a design tool."
+    ]
+   ],
+   "featuresTitle": "Formats explained",
+   "features": [
+    [
+     "HEX and RGB",
+     "The screen formats. HEX is RGB written in base 16; both describe the amount of red, green and blue light."
+    ],
+    [
+     "HSL and HSV",
+     "Hue, saturation and lightness or value. Easier to adjust by hand: change only L to get lighter or darker versions."
+    ],
+    [
+     "CMYK",
+     "Cyan, magenta, yellow and key (black) ink for print. The values here are a starting point; printers use ICC profiles."
+    ],
+    [
+     "LAB and OKLCH",
+     "Perceptual spaces where equal steps look equal. OKLCH works in modern CSS and is great for building color scales."
+    ]
+   ],
+   "faq": [
+    [
+     "How do I convert HEX to RGB?",
+     "Split the code into three pairs and convert each from base 16: #2596BE gives 25 = 37, 96 = 150, BE = 190, so rgb(37, 150, 190)."
+    ],
+    [
+     "Why does CMYK from different tools differ?",
+     "There is no single CMYK. Exact values depend on the paper and press profile. Simple formulas, like this one, are fine for drafts."
+    ],
+    [
+     "What is OKLCH and can I use it in CSS?",
+     "OKLCH is lightness, chroma and hue in the OKLab space. All modern browsers support color: oklch(0.63 0.11 227)."
+    ],
+    [
+     "Is HEX the same as HTML color code?",
+     "Yes. HTML and CSS color codes are HEX values with a # sign, like #FF6347."
+    ]
+   ]
+  },
+  "blind": {
+   "stepsTitle": "How to test an image",
+   "steps": [
+    [
+     "Add an image",
+     "Upload a design, chart, map or photo, or paste a screenshot."
+    ],
+    [
+     "Compare the eight views",
+     "Every type of color blindness is shown side by side with normal vision."
+    ],
+    [
+     "Fix what gets lost",
+     "If two important colors merge in a view, change lightness, add labels, patterns or icons."
+    ]
+   ],
+   "featuresTitle": "Why it matters",
+   "features": [
+    [
+     "300 million people",
+     "About 1 in 12 men and 1 in 200 women see colors differently. Most of them confuse reds and greens."
+    ],
+    [
+     "Whole images, not one color",
+     "Charts and interfaces fail when colors are side by side. Seeing the full picture shows those problems at once."
+    ],
+    [
+     "Science based",
+     "The simulation uses the Machado model (2009), the standard used by Chrome DevTools and most research."
+    ],
+    [
+     "Private",
+     "Your image stays in the browser and is never uploaded."
+    ]
+   ],
+   "faq": [
+    [
+     "What is the most common type of color blindness?",
+     "Deuteranomaly, a weak green response. It affects about 5% of men. Red and green look closer to each other and duller."
+    ],
+    [
+     "What is the difference between protanopia and protanomaly?",
+     "Protanopia means the red cones are missing; protanomaly means they work but are shifted. The -anopia types are stronger."
+    ],
+    [
+     "How do I make a chart readable for color blind people?",
+     "Do not rely on hue alone. Vary lightness between series, label lines directly, and use patterns or shapes as well as colors."
+    ],
+    [
+     "Are red and green never safe together?",
+     "They can work if they differ strongly in lightness, such as dark red and light green. Check them here in the deuteranopia view."
+    ]
+   ]
+  }
+ },
+ "toRgb": {
+  "hex": "A HEX code is three pairs of hexadecimal digits. Each pair is one channel from 00 to FF, so #2596BE is R = 0x25 = 37, G = 0x96 = 150, B = 0xBE = 190.",
+  "rgb": "RGB is the base model: three channels from 0 to 255.",
+  "hsl": "From HSL: C = (1 − |2L − 1|) × S, X = C × (1 − |(H / 60°) mod 2 − 1|), m = L − C / 2. Pick (R′, G′, B′) from C, X and 0 by the 60° sector of H, then R = (R′ + m) × 255 and so on.",
+  "cmyk": "From CMYK: R = 255 × (1 − C) × (1 − K), G = 255 × (1 − M) × (1 − K), B = 255 × (1 − Y) × (1 − K)."
+ },
+ "fromRgb": {
+  "hex": "To HEX: write each channel as two hexadecimal digits and join them: 37 → 25, 150 → 96, 190 → BE, giving #2596BE.",
+  "rgb": "The RGB value is the three channels as they are.",
+  "hsl": "To HSL: scale channels to 0–1, take max and min. L = (max + min) / 2, S = (max − min) / (1 − |2L − 1|), and H depends on which channel is the largest, in 60° steps.",
+  "cmyk": "To CMYK: scale channels to 0–1. K = 1 − max(R, G, B), then C = (1 − R − K) / (1 − K), M = (1 − G − K) / (1 − K), Y = (1 − B − K) / (1 − K). This is a device independent conversion; print shops use ICC profiles such as FOGRA39 for exact results."
+ }
+}

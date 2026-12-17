@@ -1,0 +1,12 @@
+---
+import V from '../../../views/Converter.astro';
+import { PAIRS } from '../../../lib/convert';
+import { LANGS } from '../../../lib/i18n-core';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== 'en').flatMap((lang) =>
+    PAIRS.map(([from, to]) => ({ params: { lang, pair: `${from}-to-${to}` }, props: { from, to } })));
+}
+const { lang } = Astro.params as { lang: any };
+const { from, to } = Astro.props;
+---
+<V lang={lang} from={from} to={to} />

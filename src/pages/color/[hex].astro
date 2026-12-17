@@ -1,0 +1,10 @@
+---
+import V from '../../views/ColorPage.astro';
+import { NAMES } from '../../lib/names';
+export function getStaticPaths() {
+  if (process.env.APP) return []; // the Android app opens these pages online
+  return NAMES.map(([hex]) => ({ params: { hex } }));
+}
+const { hex } = Astro.params;
+---
+<V lang="en" hex={hex!} />

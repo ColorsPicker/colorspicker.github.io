@@ -1,0 +1,583 @@
+{
+ "ui": {
+  "nav.picker": "图片取色",
+  "nav.colorpicker": "取色器",
+  "cp.title": "取色器",
+  "cp.meta": "用颜色区域、色相和不透明度滑块或全屏吸管选择任意颜色，获取 HEX、RGB、HSL、HSV、CMYK 和 OKLCH 色值。",
+  "cp.lead": "在区域内拖动，调整色相和不透明度，或从屏幕任意位置吸取颜色。",
+  "cp.area": "饱和度和亮度",
+  "cp.hue": "色相",
+  "cp.alpha": "不透明度",
+  "cp.eyedropper": "从屏幕取色",
+  "cp.eyedropperNo": "从屏幕取色适用于电脑版 Chrome、Edge 和 Opera。",
+  "cp.history": "最近使用的颜色",
+  "cp.scale": "更亮与更暗",
+  "cp.name": "最接近的名称",
+  "cp.invalid": "无效的值",
+  "nav.palette": "配色生成器",
+  "nav.contrast": "对比度",
+  "nav.convert": "转换器",
+  "nav.blind": "色盲模拟",
+  "footer.privacy": "图片永远不会离开你的设备：所有工具都在浏览器中运行。",
+  "footer.names": "颜色名称：meodai 的 color-name-list（MIT）。",
+  "common.copy": "复制",
+  "common.copied": "已复制",
+  "common.colorPage": "颜色页面",
+  "common.checkContrast": "检查对比度",
+  "common.openGenerator": "在配色生成器中打开",
+  "common.upload": "上传图片",
+  "common.pasteHint": "或将文件拖到这里，或用 Ctrl+V 粘贴",
+  "common.urlPlaceholder": "图片网址",
+  "common.load": "打开",
+  "common.samples": "或试试示例",
+  "sample.feathers": "鹦鹉羽毛",
+  "sample.coast": "海边小镇",
+  "sample.aurora": "极光",
+  "sample.fruit": "新鲜水果",
+  "sample.night-street": "雨夜街道",
+  "sample.studio": "艺术家工作室",
+  "sample.fluid": "流动颜料",
+  "common.urlError": "该网站不允许加载其图片。请保存文件后再上传。",
+  "common.fileError": "此浏览器无法将该文件作为图片打开。",
+  "common.skip": "跳到正文",
+  "picker.title": "从图片中取色",
+  "picker.meta": "上传照片或截图，点击任意像素即可获取 HEX、RGB、HSL 和 CMYK 色值，并从整张图片提取配色。免费且私密：不会上传任何内容。",
+  "picker.lead": "点击任意像素获取色值。方向键移动光标，按住 Shift 更快，回车确认。",
+  "picker.fullscreen": "全屏",
+  "picker.picked": "已选颜色",
+  "picker.hover": "光标下",
+  "picker.addPick": "保存到我的颜色",
+  "picker.picks": "我的颜色",
+  "picker.picksEmpty": "保存的颜色会显示在这里，关闭页面后仍会保留。",
+  "picker.clear": "清空",
+  "picker.palette": "这张图片的配色",
+  "picker.count": "颜色数",
+  "picker.copyHint": "点击色块即可复制其 HEX 值。",
+  "color.metaTitle": "{name} {hex} 颜色：色值、配色和对比度",
+  "color.meta": "{name}（{hex}）的 RGB、HSL、CMYK、LAB 和 OKLCH 色值，附带浅色、深色、配色方案、WCAG 与 APCA 对比度、色盲视角和代码片段。",
+  "color.formats": "颜色代码",
+  "color.tints": "浅色调",
+  "color.shades": "深色调",
+  "color.harmonies": "配色方案",
+  "color.contrast": "与文字的对比度",
+  "color.blind": "色盲人群看到的样子",
+  "color.code": "在代码中使用",
+  "color.similar": "相似的命名颜色",
+  "color.about": "关于这个颜色",
+  "color.faq": "常见问题",
+  "color.anyTitle": "颜色代码",
+  "color.anyLead": "输入任意颜色，查看其色值、配色和对比度。",
+  "color.search": "HEX、rgb() 或 hsl()",
+  "color.open": "打开",
+  "color.onWhite": "白底文字",
+  "color.onBlack": "黑底文字",
+  "color.whiteOn": "其上的白色文字",
+  "color.blackOn": "其上的黑色文字",
+  "h.complementary": "互补色",
+  "h.split": "分裂互补色",
+  "h.analogous": "类似色",
+  "h.triadic": "三角色",
+  "h.tetradic": "四角色",
+  "h.monochromatic": "单色",
+  "h.random": "随机",
+  "fam.red": "红",
+  "fam.orange": "橙",
+  "fam.yellow": "黄",
+  "fam.green": "绿",
+  "fam.cyan": "青",
+  "fam.blue": "蓝",
+  "fam.purple": "紫",
+  "fam.pink": "粉",
+  "fam.brown": "棕",
+  "fam.white": "白",
+  "fam.gray": "灰",
+  "fam.black": "黑",
+  "desc.light.dark": "偏暗",
+  "desc.light.mid": "中等明度",
+  "desc.light.light": "偏亮",
+  "desc.sat.muted": "柔和",
+  "desc.sat.mid": "中等饱和",
+  "desc.sat.vivid": "鲜艳",
+  "desc.body": "{name} 是一种{light}、{sat}的{family}色系颜色，十六进制代码为 {hex}。在 RGB 中由红 {r}、绿 {g}、蓝 {b} 组成；在 HSL 中色相为 {h}°。其相对亮度为 {lum}，因此在它上面使用{textTone}色文字最易阅读。",
+  "desc.textWhite": "白",
+  "desc.textBlack": "黑",
+  "faq.q1": "{hex} 的 RGB 值是多少？",
+  "faq.a1": "{hex} 即 {rgb}。HSL 为 {hsl}，CMYK 为 {cmyk}。",
+  "faq.q2": "哪些颜色和 {name} 搭配？",
+  "faq.a2": "它的互补色是 {comp}。想要更柔和的搭配，可使用类似色 {an1} 和 {an2}。",
+  "faq.q3": "{name} 作为文字颜色是否无障碍？",
+  "faq.a3": "在白色上对比度为 {cw}:1，在黑色上为 {cb}:1。WCAG AA 要求普通文字达到 4.5:1。",
+  "convert.title": "颜色转换器",
+  "convert.meta": "在 HEX、RGB、HSL、HSV、CMYK、LAB 和 OKLCH 之间即时转换颜色。输入任意格式，复制你需要的格式。",
+  "convert.lead": "以任意格式输入颜色，其他格式会随输入实时更新。",
+  "convert.input": "颜色",
+  "convert.pairTitle": "{from} 转 {to} 转换器",
+  "convert.pairMeta": "在线将 {from} 转为 {to}：输入 {from} 值即可立即得到 {to} 代码，并附公式说明。",
+  "convert.pairLead": "输入 {from} 值，获取对应的 {to} 代码。",
+  "convert.formula": "转换原理",
+  "convert.other": "其他转换",
+  "convert.invalid": "请输入颜色，例如 #2596be、rgb(37, 150, 190) 或 hsl(196, 67%, 45%)。",
+  "palette.title": "配色方案生成器",
+  "palette.meta": "按空格键生成配色，锁定喜欢的颜色，选择配色规则，并导出为 PNG、SVG、CSS 或 JSON。",
+  "palette.lead": "按空格键生成新颜色，锁定想保留的颜色。",
+  "palette.generate": "生成",
+  "palette.mode": "配色规则",
+  "palette.add": "添加颜色",
+  "palette.remove": "移除",
+  "palette.lock": "锁定",
+  "palette.unlock": "解锁",
+  "palette.undo": "撤销",
+  "palette.redo": "重做",
+  "palette.export": "导出",
+  "palette.share": "复制链接",
+  "palette.edit": "编辑颜色",
+  "contrast.title": "颜色对比度检查器",
+  "contrast.meta": "按照 WCAG 2.2 AA、AAA 和新的 APCA 方法检查文字与背景的对比度，一键修正颜色。",
+  "contrast.lead": "依据 WCAG 2.2 以及计划用于 WCAG 3 的 APCA 方法进行检查。",
+  "contrast.text": "文字",
+  "contrast.bg": "背景",
+  "contrast.swap": "交换颜色",
+  "contrast.ratio": "对比度",
+  "contrast.normal": "普通文字",
+  "contrast.large": "大号文字",
+  "contrast.ui": "图标和边框",
+  "contrast.pass": "通过",
+  "contrast.fail": "未通过",
+  "contrast.fixAA": "修正到 AA",
+  "contrast.fixAAA": "修正到 AAA",
+  "contrast.fixNone": "此色相在该背景上没有能达到该级别的变体。",
+  "contrast.apcaTitle": "APCA 亮度对比",
+  "contrast.apcaNote": "APCA 根据字号和字重评估文字可读性。数值越高越好；正负号表示极性（负值：深色背景上的浅色文字）。",
+  "contrast.apca.90": "非常适合正文",
+  "contrast.apca.75": "适合正文",
+  "contrast.apca.60": "16px 粗体或 24px 常规及以上文字",
+  "contrast.apca.45": "仅限标题和大号文字",
+  "contrast.apca.30": "占位符、禁用文字、大图标",
+  "contrast.apca.15": "仅限分隔线和非文字元素",
+  "contrast.apca.0": "无法阅读",
+  "contrast.sampleLarge": "大号标题",
+  "contrast.sample": "文字应当让每个人都能轻松阅读，包括视力较弱的人。",
+  "blind.title": "色盲模拟器",
+  "blind.meta": "以红色盲、绿色盲、蓝色盲和全色盲人群的视角查看任意图片或颜色。免费、私密，在浏览器中运行。",
+  "blind.lead": "上传图片，通过八种色觉缺陷类型查看它的样子。",
+  "blind.image": "图片",
+  "blind.color": "单个颜色",
+  "blind.original": "正常视觉",
+  "blind.similarity": "相似度",
+  "cvd.protanopia": "红色盲",
+  "cvd.protanomaly": "红色弱",
+  "cvd.deuteranopia": "绿色盲",
+  "cvd.deuteranomaly": "绿色弱",
+  "cvd.tritanopia": "蓝色盲",
+  "cvd.tritanomaly": "蓝色弱",
+  "cvd.achromatopsia": "全色盲",
+  "cvd.achromatomaly": "全色弱",
+  "cvdnote.protanopia": "缺少红色视锥细胞",
+  "cvdnote.protanomaly": "红色视锥细胞较弱",
+  "cvdnote.deuteranopia": "缺少绿色视锥细胞",
+  "cvdnote.deuteranomaly": "绿色视锥细胞较弱",
+  "cvdnote.tritanopia": "缺少蓝色视锥细胞",
+  "cvdnote.tritanomaly": "蓝色视锥细胞较弱",
+  "cvdnote.achromatopsia": "无法分辨颜色",
+  "cvdnote.achromatomaly": "辨色能力弱",
+  "404.title": "页面未找到",
+  "404.lead": "此地址不存在。试试其中一个工具吧。",
+  "theme.toDark": "切换到深色主题",
+  "theme.toLight": "切换到浅色主题",
+  "home.more": "更多免费颜色工具",
+  "home.moreLead": "全部在浏览器中运行，无需注册，也不上传文件。",
+  "tile.cp": "用颜色区域、滑块和全屏吸管选择任意颜色。",
+  "tile.palette": "按空格生成和谐配色，锁定喜欢的颜色，导出为 CSS。",
+  "tile.contrast": "WCAG 2.2 与 APCA 评分，一键修正。",
+  "tile.convert": "HEX、RGB、HSL、CMYK、LAB 和 OKLCH 一站搞定。",
+  "tile.blind": "以八种色盲类型查看任意图片。",
+  "tile.names": "5000 多种命名颜色，附色值、深浅色调和搭配。",
+  "nav.names": "颜色名称",
+  "footer.tagline": "面向设计师和开发者的免费颜色工具。无需注册，数据不离开你的设备。",
+  "footer.tools": "工具",
+  "footer.popular": "热门颜色",
+  "footer.conversions": "格式转换",
+  "footer.language": "语言",
+  "home.aboutTitle": "为什么选择这个取色器",
+  "home.about1": "大多数取色器会把文件发送到服务器，并显示模糊的预览。这个工具在浏览器中直接读取原始文件的像素，因此你复制的 HEX 与图片中保存的值完全一致，未发布作品的截图也不会离开你的电脑。",
+  "home.about2": "选出颜色只是开始。在同一面板中，你可以打开它的颜色页面查看深浅色调与配色，检查它在白底或黑底上作为文字的效果，或把提取出的整套配色发送到配色生成器继续调整。",
+  "home.about3": "配色在贴合人眼感知的 OKLab 色彩空间中用 k-means 生成，因此色块对应的是眼睛最先注意到的区域，而不是出现最多的像素。每个色块都是照片中真实存在的颜色。",
+  "fam.h1": "{family}色系",
+  "fam.title": "{h1}：{n}种带名称和HEX代码的颜色",
+  "fam.meta": "按从浅到深排列的{n}种{family}色系颜色及其HEX代码。每种颜色都有RGB、HSL、配色和对比度。",
+  "fam.lead": "{n}种带名称的颜色，按从浅到深排列。打开任意颜色即可查看各种格式的代码、配色方案、与文字的对比度以及色盲用户看到的效果。",
+  "fam.browse": "按色系浏览颜色",
+  "fam.count": "{n}种颜色",
+  "fam.all": "所有颜色",
+  "fam.allTitle": "所有带名称的颜色：按色系分类的{n}种",
+  "fam.allMeta": "一页查看所有带名称的颜色：按12个色系分类的{n}种颜色及HEX代码。每种颜色都有RGB、HSL、配色和对比度。",
+  "fam.allLead": "{n}种带名称的颜色，分为12个色系，每个色系内从浅到深排列。在上方选择色系，或滚动浏览完整列表。",
+  "common.camera": "拍照"
+ },
+ "content": {
+  "colorpicker": {
+   "stepsTitle": "如何选择颜色",
+   "steps": [
+    [
+     "选择色相",
+     "将彩虹滑块移到想要的色系：红、橙、绿、蓝等。"
+    ],
+    [
+     "在区域中微调",
+     "越往右越饱和，越往上越亮。用方向键可以精确移动选点。"
+    ],
+    [
+     "调整不透明度",
+     "下方滑块设置透明度。HEX 会变为 8 位，RGB 和 HSL 会加上 alpha 通道。"
+    ],
+    [
+     "复制代码",
+     "复制任意格式，或在输入框中输入色值，从已有颜色开始。"
+    ]
+   ],
+   "featuresTitle": "不只是色轮",
+   "features": [
+    [
+     "全屏吸管",
+     "在电脑版 Chrome、Edge 和 Opera 中，可以从任何应用或窗口取色，而不只是本页面。"
+    ],
+    [
+     "每个输入框都可编辑",
+     "把 HEX、RGB、HSL、HSV 或 CMYK 值粘贴到对应输入框，取色器就会跳到该颜色。"
+    ],
+    [
+     "支持不透明度",
+     "用 #RRGGBBAA、rgba() 和 hsla() 处理叠加层和阴影所需的半透明颜色。"
+    ],
+    [
+     "记住你的颜色",
+     "最近 16 个颜色保存在本设备的历史记录中，下次还能使用。"
+    ]
+   ],
+   "faq": [
+    [
+     "如何从屏幕上取色？",
+     "点击“从屏幕取色”，然后点击显示器上的任意位置，浏览器会返回精确的颜色。Firefox 和 Safari 暂不支持：请截图后使用图片取色。"
+    ],
+    [
+     "HSL 和 HSV 有什么区别？",
+     "两者都使用色相和饱和度。在 HSL 中，亮度 100% 总是白色；在 HSV 中，明度 100% 是该颜色最亮的状态，这里的颜色区域就是这样工作的。"
+    ],
+    [
+     "CSS 中如何写半透明颜色？",
+     "使用 #RRGGBBAA，例如 50% 不透明度为 #2596be80，或写成 rgb(37 150 190 / 0.5)。所有现代浏览器都支持。"
+    ],
+    [
+     "为什么颜色在另一块屏幕上看起来不同？",
+     "屏幕的亮度和校准各不相同。色值本身不变，因此在校准过的屏幕上设计效果一致。"
+    ]
+   ]
+  },
+  "picker": {
+   "stepsTitle": "如何从图片中找到颜色",
+   "steps": [
+    [
+     "添加图片",
+     "上传照片或截图，拖到页面上，用 Ctrl+V 粘贴，或通过链接加载。支持 JPG、PNG、WebP、GIF、SVG 和 AVIF。"
+    ],
+    [
+     "对准颜色",
+     "在图片上移动光标。放大镜放大 11 × 11 像素，中间的方块就是你将获取的像素。"
+    ],
+    [
+     "点击选取",
+     "颜色会以 HEX、RGB、HSL 和 CMYK 显示在右侧，并附上最接近的颜色名称。点击所需格式旁的复制即可。"
+    ],
+    [
+     "带走整套配色",
+     "图片下方是它的主要颜色。选择 5 到 12 个色块，导出为 PNG、SVG、CSS 或 JSON。"
+    ]
+   ],
+   "featuresTitle": "你将获得",
+   "features": [
+    [
+     "像素级精确",
+     "颜色读取自原始像素而不是模糊的预览，因此 HEX 值与文件完全一致。"
+    ],
+    [
+     "键盘操作",
+     "方向键每次移动 1 像素，按住 Shift 移动 10 像素，回车确认。适合细线和小图标。"
+    ],
+    [
+     "配色中的真实颜色",
+     "每个色块都是图片中真实存在的像素，并显示其在图片中所占的比例。"
+    ],
+    [
+     "私密",
+     "图片绝不会被上传。一切都在浏览器中完成，你的工作截图只留在你的电脑上。"
+    ]
+   ],
+   "faq": [
+    [
+     "如何获取照片中某个颜色的 HEX 代码？",
+     "在这里打开照片，将光标移到需要的位置并点击。HEX 代码会显示在右侧面板中，点击复制按钮即可放入剪贴板。"
+    ],
+    [
+     "处理机密截图安全吗？",
+     "安全。文件只会在浏览器的 canvas 中绘制，从不发送到服务器。你可以验证：页面加载后，工具在离线状态下也能使用。"
+    ],
+    [
+     "为什么颜色和其他应用略有不同？",
+     "有些应用显示的是经过屏幕色彩管理或压缩后的颜色。这里读取的是文件中保存的 sRGB 值，正是 CSS 和设计所需要的。"
+    ],
+    [
+     "配色是如何选出的？",
+     "在符合人眼色差感知的 OKLab 色彩空间中用 k-means 对像素聚类。每个簇生成一个色块，并按面积排序。"
+    ],
+    [
+     "可以从网站上取色吗？",
+     "截图（Windows 按 Win+Shift+S，Mac 按 Cmd+Shift+4），然后在这里用 Ctrl+V 或 Cmd+V 粘贴。"
+    ]
+   ]
+  },
+  "palette": {
+   "stepsTitle": "如何创建配色",
+   "steps": [
+    [
+     "生成",
+     "按空格键或点击生成按钮，每次都会得到一组新颜色。"
+    ],
+    [
+     "锁定喜欢的颜色",
+     "将鼠标移到颜色上并点击锁形图标。锁定的颜色会保留，配色规则会以第一个锁定的颜色为基准。"
+    ],
+    [
+     "微调",
+     "点击调色板图标手动设置颜色，拖动列调整顺序，最多可添加 10 个颜色。"
+    ],
+    [
+     "导出或分享",
+     "下载 PNG、SVG、CSS 变量或 JSON，或复制链接：配色保存在网址中。"
+    ]
+   ],
+   "featuresTitle": "帮你快速决定",
+   "features": [
+    [
+     "七种配色规则",
+     "随机、类似色、互补色、分裂互补色、三角色、四角色和单色。"
+    ],
+    [
+     "放心撤销",
+     "Ctrl+Z 和 Ctrl+Y 可在最多 100 步之间来回，好看的配色不会因为多按一下而丢失。"
+    ],
+    [
+     "每个颜色都有名字",
+     "每一列显示 5000 种命名颜色中最接近的名称，讨论配色更方便。"
+    ],
+    [
+     "链接保存配色",
+     "颜色存放在网址里：可以收藏配色或发给同事。"
+    ]
+   ],
+   "faq": [
+    [
+     "生成其他颜色时如何保留某个颜色？",
+     "点击该列的锁形图标。空格键只会改变未锁定的颜色。"
+    ],
+    [
+     "什么是互补配色？",
+     "色轮上相对的两种颜色，相距 180°。它们对比强烈：一种作主色，另一种作点缀色。"
+    ],
+    [
+     "配色应该有几种颜色？",
+     "大多数界面需要 3 到 5 种：主色、强调色、用于文字的中性色以及一两种背景色。品牌系统通常有 8 到 10 种。"
+    ],
+    [
+     "可以在 CSS 中使用配色吗？",
+     "选择导出，再选 CSS，即可得到包含 --color-1、--color-2 等变量的 :root 代码块，直接粘贴使用。"
+    ],
+    [
+     "商业项目可以免费使用吗？",
+     "可以。颜色不属于任何人，在这里创建的配色可以用在任何地方。"
+    ]
+   ]
+  },
+  "contrast": {
+   "stepsTitle": "如何检查对比度",
+   "steps": [
+    [
+     "设置文字颜色",
+     "输入 HEX、rgb() 或 hsl() 值，或使用取色器。"
+    ],
+    [
+     "设置背景颜色",
+     "背景同理。预览会用你的颜色显示真实的文字、按钮和图标。"
+    ],
+    [
+     "查看结果",
+     "对比度和通过/未通过标记遵循 WCAG 2.2。下方的 APCA 值根据字号评估可读性。"
+    ],
+    [
+     "一键修正",
+     "若某个级别未通过，“修正到 AA”或“修正到 AAA”会找到满足要求且最接近的文字颜色。"
+    ]
+   ],
+   "featuresTitle": "两套标准，一处搞定",
+   "features": [
+    [
+     "WCAG 2.2",
+     "普通和大号文字的 AA 与 AAA，以及图标、边框和焦点的 3:1，许多国家的法律都有此要求。"
+    ],
+    [
+     "APCA",
+     "为 WCAG 3 开发的对比度方法。它像人眼一样，区别对待浅底深字和深底浅字。"
+    ],
+    [
+     "智能修正",
+     "修正时保留色相和饱和度，只改变明度，让品牌依然可辨。"
+    ],
+    [
+     "可分享的链接",
+     "网址保存了两种颜色，可以把精确的配色组合发给开发者或设计师。"
+    ]
+   ],
+   "faq": [
+    [
+     "我需要多高的对比度？",
+     "WCAG 2.2 AA 级要求普通文字 4.5:1，大号文字 3:1；AAA 级要求 7:1 和 4.5:1。大多数法律和公共标准参照 AA 级。"
+    ],
+    [
+     "什么算大号文字？",
+     "24 CSS 像素及以上，或 18.66 像素及以上的粗体，约相当于常规 18pt 或粗体 14pt。"
+    ],
+    [
+     "什么是 APCA，我应该用吗？",
+     "APCA（Accessible Perceptual Contrast Algorithm）是计划用于 WCAG 3 的方法，对深色主题和细字体更准确。用 WCAG 2.2 满足当前合规要求，用 APCA 进一步微调。"
+    ],
+    [
+     "橙底白字看着清楚，为什么不通过？",
+     "WCAG 衡量的是亮度，而鲜艳的橙色和黄色非常亮。视力较弱的人或在阳光下看手机的人最先看不清这样的文字。"
+    ],
+    [
+     "图标和边框也需要对比度吗？",
+     "需要。WCAG 1.4.11 要求输入框边框、有含义的图标和焦点指示达到 3:1。"
+    ]
+   ]
+  },
+  "convert": {
+   "stepsTitle": "如何转换颜色",
+   "steps": [
+    [
+     "输入颜色",
+     "任意常用格式均可：#2596be、2596be、rgb(37, 150, 190)、hsl(196, 67%, 45%) 或 cmyk(81%, 21%, 0%, 25%)。"
+    ],
+    [
+     "查看所有格式",
+     "HEX、RGB、HSL、HSV、HWB、CMYK、XYZ、LAB、LCH、LUV、OKLab 和 OKLCH 会随输入实时更新。"
+    ],
+    [
+     "复制所需格式",
+     "每行都有复制按钮，值可直接用于 CSS 或设计工具。"
+    ]
+   ],
+   "featuresTitle": "格式说明",
+   "features": [
+    [
+     "HEX 和 RGB",
+     "屏幕显示用的格式。HEX 是用十六进制书写的 RGB，两者都描述红、绿、蓝三种光的多少。"
+    ],
+    [
+     "HSL 和 HSV",
+     "色相、饱和度以及亮度或明度。便于手动调整：只改 L 就能得到更亮或更暗的版本。"
+    ],
+    [
+     "CMYK",
+     "印刷用的青、品红、黄、黑四色油墨。这些数值只是起点，印刷厂会使用 ICC 配置文件。"
+    ],
+    [
+     "LAB 和 OKLCH",
+     "感知均匀的色彩空间，相同步长看起来变化相同。OKLCH 可用于现代 CSS，非常适合制作色阶。"
+    ]
+   ],
+   "faq": [
+    [
+     "如何把 HEX 转为 RGB？",
+     "把代码分成三组，每组从十六进制换算：#2596BE 得到 25 = 37、96 = 150、BE = 190，即 rgb(37, 150, 190)。"
+    ],
+    [
+     "为什么不同工具的 CMYK 不一样？",
+     "CMYK 并不唯一。精确数值取决于纸张和印刷厂的配置文件。像这样的简单公式适合草稿使用。"
+    ],
+    [
+     "什么是 OKLCH，可以在 CSS 中使用吗？",
+     "OKLCH 是 OKLab 空间中的明度、彩度和色相。所有现代浏览器都支持 color: oklch(0.63 0.11 227)。"
+    ],
+    [
+     "HEX 和 HTML 颜色代码一样吗？",
+     "一样。HTML 和 CSS 的颜色代码就是带井号的 HEX 值，例如 #FF6347。"
+    ]
+   ]
+  },
+  "blind": {
+   "stepsTitle": "如何检查图片",
+   "steps": [
+    [
+     "添加图片",
+     "上传设计稿、图表、地图或照片，或粘贴截图。"
+    ],
+    [
+     "对比八种视图",
+     "每种色盲类型都与正常视觉并排显示。"
+    ],
+    [
+     "修复丢失的信息",
+     "如果两种重要颜色难以区分，请调整明度，或添加标签、图案或图标。"
+    ]
+   ],
+   "featuresTitle": "为什么重要",
+   "features": [
+    [
+     "3 亿人",
+     "大约每 12 名男性和每 200 名女性中就有 1 人辨色方式不同，多数难以区分红色和绿色。"
+    ],
+    [
+     "整张图片，而非单一颜色",
+     "图表和界面的问题往往出在颜色相邻的地方。查看整张图片能一次发现这些问题。"
+    ],
+    [
+     "科学依据",
+     "模拟采用 Machado（2009）模型，这是 Chrome DevTools 和大多数研究使用的标准。"
+    ],
+    [
+     "私密",
+     "你的图片留在浏览器中，绝不会被上传。"
+    ]
+   ],
+   "faq": [
+    [
+     "最常见的色盲类型是哪种？",
+     "绿色弱，即对绿色反应较弱，约 5% 的男性有此情况。红色和绿色看起来更相近、更暗淡。"
+    ],
+    [
+     "红色盲和红色弱有什么区别？",
+     "红色盲缺少红色视锥细胞；红色弱的红色视锥细胞能工作但感光偏移。色盲比色弱影响更大。"
+    ],
+    [
+     "如何让图表对色盲人群友好？",
+     "不要只依赖色相。拉开各系列的明度差异，直接给线条加标签，并在颜色之外使用图案或形状。"
+    ],
+    [
+     "红绿搭配一定不安全吗？",
+     "如果明度差异很大就可以，比如深红配浅绿。可以在这里用绿色盲视图检查一下。"
+    ]
+   ]
+  }
+ },
+ "toRgb": {
+  "hex": "HEX 代码由三组两位十六进制数组成。每组是 00 到 FF 的一个通道，所以 #2596BE 是 R = 0x25 = 37、G = 0x96 = 150、B = 0xBE = 190。",
+  "rgb": "RGB 是基础模型：三个 0 到 255 的通道。",
+  "hsl": "从 HSL：C = (1 − |2L − 1|) × S，X = C × (1 − |(H / 60°) mod 2 − 1|)，m = L − C / 2。根据 H 所在的 60° 区间，从 C、X 和 0 中选出 (R′, G′, B′)；然后 R = (R′ + m) × 255，其余同理。",
+  "cmyk": "从 CMYK：R = 255 × (1 − C) × (1 − K)，G = 255 × (1 − M) × (1 − K)，B = 255 × (1 − Y) × (1 − K)。"
+ },
+ "fromRgb": {
+  "hex": "转为 HEX：把每个通道写成两位十六进制数再拼接：37 → 25，150 → 96，190 → BE，结果为 #2596BE。",
+  "rgb": "RGB 值就是三个通道的原始数值。",
+  "hsl": "转为 HSL：把通道换算到 0–1，取最大值和最小值。L = (最大 + 最小) / 2，S = (最大 − 最小) / (1 − |2L − 1|)，H 取决于哪个通道最大，以 60° 为步长。",
+  "cmyk": "转为 CMYK：把通道换算到 0–1。K = 1 − max(R, G, B)，然后 C = (1 − R − K) / (1 − K)，M = (1 − G − K) / (1 − K)，Y = (1 − B − K) / (1 − K)。这是与设备无关的换算；印刷厂会使用 FOGRA39 等 ICC 配置文件获得精确结果。"
+ }
+}

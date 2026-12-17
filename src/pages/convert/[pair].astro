@@ -1,0 +1,9 @@
+---
+import V from '../../views/Converter.astro';
+import { PAIRS } from '../../lib/convert';
+export function getStaticPaths() {
+  return PAIRS.map(([from, to]) => ({ params: { pair: `${from}-to-${to}` }, props: { from, to } }));
+}
+const { from, to } = Astro.props;
+---
+<V lang="en" from={from} to={to} />

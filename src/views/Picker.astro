@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import ImageDrop from '../components/ImageDrop.astro';
+import Vignette from '../components/Vignette.astro';
+import ToolContent from '../components/ToolContent.astro';
+import ToolsGrid from '../components/ToolsGrid.astro';
+import { faqLd } from '../lib/content';
+import { useT, pick, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const strings = JSON.stringify(pick(lang, ['common.', 'picker.']));
+const site = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: t('site.name'), url: new URL(href(lang), Astro.site).href, inLanguage: lang, description: t('footer.tagline') });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t('picker.title'), applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0' }, description: t('picker.meta') });
+---
+<Base lang={lang} title={`${t('picker.title')} — ${t('site.name')}`} description={t('picker.meta')} route="" jsonLd={[ld, site, faqLd(lang, 'picker')]}>
+  <script id="t" type="application/json" set:html={strings} />
+  <div class="intro">
+    <h1>{t('picker.title')}</h1>
+    <p>{t('picker.lead')}</p>
+  </div>
+  <div class="picker">
+    <ImageDrop lang={lang} id="pk-drop" fullscreen>
+      <div class="stage" id="pk-stage">
+        <canvas class="img" id="pk-canvas" tabindex="0" aria-label={t('picker.lead')}></canvas>
+        <canvas class="loupe" id="pk-loupe" width="132" height="132"></canvas>
+      </div>
+    </ImageDrop>
+    <aside class="inspector panel">
+      <div class="slab" id="pk-slab">
+        <span class="wash" aria-hidden="true"></span>
+        <small>{t('picker.picked')}</small>
+        <strong id="pk-hex">#2F5BEA</strong>
+        <span class="nm" id="pk-name">&nbsp;</span>
+      </div>
+      <div class="hover-row" id="pk-hover"><i></i><span>{t('picker.hover')}: <b>—</b></span></div>
+      <table class="vals" id="pk-vals"></table>
+      <div class="stack">
+        <button class="btn" type="button" id="pk-save">{t('picker.addPick')}</button>
+        <div class="row">
+          <a class="btn ghost small" id="pk-page" href="#">{t('common.colorPage')}</a>
+          <a class="btn ghost small" id="pk-contrast" href="#">{t('common.checkContrast')}</a>
+        </div>
+      </div>
+      <div class="palette-head" style="margin-top:1.25rem">
+        <h2>{t('picker.picks')}</h2>
+        <button class="copy" type="button" id="pk-clear">{t('picker.clear')}</button>
+      </div>
+      <p class="muted" id="pk-picks-empty" style="font-size:.88rem;margin:.5rem 0 0">{t('picker.picksEmpty')}</p>
+      <div class="picks" id="pk-picks" style="margin-top:.6rem"></div>
+    </aside>
+  </div>
+
+  <section class="panel" style="margin-top:1.25rem">
+    <div class="palette-head">
+      <h2>{t('picker.palette')}</h2>
+      <div class="row">
+        <label class="row" style="gap:.4rem">{t('picker.count')}
+          <select id="pk-k">{[5,6,7,8,9,10,11,12].map((n) => <option value={n} selected={n === 8}>{n}</option>)}</select>
+        </label>
+        <div class="menu" id="pk-export">
+          <button class="btn ghost small" type="button" aria-haspopup="true">{t('palette.export')}</button>
+          <div class="menu-list">
+            <button type="button" data-ex="png">PNG</button>
+            <button type="button" data-ex="svg">SVG</button>
+            <button type="button" data-ex="css">CSS</button>
+            <button type="button" data-ex="json">JSON</button>
+          </div>
+        </div>
+        <a class="btn small" id="pk-gen" href="#">{t('common.openGenerator')}</a>
+      </div>
+    </div>
+    <div class="palette-row" id="pk-palette"></div>
+    <p class="muted" style="font-size:.88rem;margin:0">{t('picker.copyHint')}</p>
+  </section>
+
+  <ToolsGrid lang={lang} />
+  <section class="about">
+    <h2>{t('home.aboutTitle')}</h2>
+    <div class="about-cols">
+      <div class="about-card"><Vignette v="exact" /><p>{t('home.about1')}</p></div>
+      <div class="about-card"><Vignette v="branch" /><p>{t('home.about2')}</p></div>
+      <div class="about-card"><Vignette v="cluster" /><p>{t('home.about3')}</p></div>
+    </div>
+  </section>
+  <ToolContent lang={lang} tool="picker" />
+  <script>
+    import { initPicker } from '../scripts/picker';
+    initPicker();
+  </script>
+</Base>

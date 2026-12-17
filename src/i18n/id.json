@@ -1,0 +1,583 @@
+{
+ "ui": {
+  "nav.picker": "Ambil dari gambar",
+  "nav.colorpicker": "Pemilih warna",
+  "cp.title": "Pemilih warna",
+  "cp.meta": "Pilih warna apa pun dengan kotak warna, penggeser rona dan opasitas, atau pipet untuk seluruh layar. Dapatkan kode HEX, RGB, HSL, HSV, CMYK, dan OKLCH.",
+  "cp.lead": "Seret di kotak, atur rona dan opasitas, atau ambil warna dari mana saja di layar.",
+  "cp.area": "Saturasi dan kecerahan",
+  "cp.hue": "Rona",
+  "cp.alpha": "Opasitas",
+  "cp.eyedropper": "Ambil dari layar",
+  "cp.eyedropperNo": "Mengambil warna dari layar berfungsi di Chrome, Edge, dan Opera di komputer.",
+  "cp.history": "Warna terakhir",
+  "cp.scale": "Lebih terang dan lebih gelap",
+  "cp.name": "Nama terdekat",
+  "cp.invalid": "Nilai tidak valid",
+  "nav.palette": "Pembuat palet",
+  "nav.contrast": "Kontras",
+  "nav.convert": "Konverter",
+  "nav.blind": "Buta warna",
+  "footer.privacy": "Gambar tidak pernah meninggalkan perangkat Anda: semua alat berjalan di browser.",
+  "footer.names": "Nama warna: color-name-list oleh meodai (MIT).",
+  "common.copy": "Salin",
+  "common.copied": "Disalin",
+  "common.colorPage": "Halaman warna",
+  "common.checkContrast": "Periksa kontras",
+  "common.openGenerator": "Buka di pembuat palet",
+  "common.upload": "Unggah gambar",
+  "common.pasteHint": "atau letakkan file di sini, atau tempel dengan Ctrl+V",
+  "common.urlPlaceholder": "URL gambar",
+  "common.load": "Buka",
+  "common.samples": "Atau coba contoh",
+  "sample.feathers": "Bulu burung beo",
+  "sample.coast": "Desa pesisir",
+  "sample.aurora": "Aurora",
+  "sample.fruit": "Buah segar",
+  "sample.night-street": "Jalan malam saat hujan",
+  "sample.studio": "Studio seniman",
+  "sample.fluid": "Cat cair",
+  "common.urlError": "Situs ini tidak mengizinkan gambarnya dimuat. Simpan file lalu unggah.",
+  "common.fileError": "Browser ini tidak dapat membuka file ini sebagai gambar.",
+  "common.skip": "Lompat ke konten",
+  "picker.title": "Ambil warna dari gambar",
+  "picker.meta": "Unggah foto atau tangkapan layar, klik piksel untuk HEX, RGB, HSL, dan CMYK, lalu ambil palet gambar. Gratis dan privat.",
+  "picker.lead": "Klik piksel mana pun untuk mendapatkan kodenya. Tombol panah menggerakkan kursor, Shift lebih cepat, Enter memilih.",
+  "picker.fullscreen": "Layar penuh",
+  "picker.picked": "Warna terpilih",
+  "picker.hover": "Di bawah kursor",
+  "picker.addPick": "Simpan ke warna saya",
+  "picker.picks": "Warna saya",
+  "picker.picksEmpty": "Warna yang Anda simpan muncul di sini dan tetap ada setelah halaman ditutup.",
+  "picker.clear": "Hapus",
+  "picker.palette": "Palet dari gambar ini",
+  "picker.count": "Warna",
+  "picker.copyHint": "Klik contoh warna untuk menyalin HEX-nya.",
+  "color.metaTitle": "Warna {name} {hex}: kode, palet, dan kontras",
+  "color.meta": "{name} ({hex}) dalam RGB, HSL, CMYK, LAB, dan OKLCH, dengan tint, shade, harmoni, kontras WCAG dan APCA, tampilan buta warna, dan potongan kode.",
+  "color.formats": "Kode warna",
+  "color.tints": "Tint (lebih terang)",
+  "color.shades": "Shade (lebih gelap)",
+  "color.harmonies": "Harmoni",
+  "color.contrast": "Kontras dengan teks",
+  "color.blind": "Bagaimana penyandang buta warna melihatnya",
+  "color.code": "Gunakan dalam kode",
+  "color.similar": "Warna bernama yang mirip",
+  "color.about": "Tentang warna ini",
+  "color.faq": "Pertanyaan",
+  "color.anyTitle": "Kode warna",
+  "color.anyLead": "Masukkan warna apa pun untuk melihat kode, palet, dan kontrasnya.",
+  "color.search": "HEX, rgb(), atau hsl()",
+  "color.open": "Buka",
+  "color.onWhite": "Teks di atas putih",
+  "color.onBlack": "Teks di atas hitam",
+  "color.whiteOn": "Teks putih di atasnya",
+  "color.blackOn": "Teks hitam di atasnya",
+  "h.complementary": "Komplementer",
+  "h.split": "Komplementer terbagi",
+  "h.analogous": "Analog",
+  "h.triadic": "Triadik",
+  "h.tetradic": "Tetradik",
+  "h.monochromatic": "Monokromatik",
+  "h.random": "Acak",
+  "fam.red": "merah",
+  "fam.orange": "oranye",
+  "fam.yellow": "kuning",
+  "fam.green": "hijau",
+  "fam.cyan": "sian",
+  "fam.blue": "biru",
+  "fam.purple": "ungu",
+  "fam.pink": "merah muda",
+  "fam.brown": "cokelat",
+  "fam.white": "putih",
+  "fam.gray": "abu-abu",
+  "fam.black": "hitam",
+  "desc.light.dark": "gelap",
+  "desc.light.mid": "dengan kecerahan sedang",
+  "desc.light.light": "terang",
+  "desc.sat.muted": "kalem",
+  "desc.sat.mid": "cukup jenuh",
+  "desc.sat.vivid": "cerah",
+  "desc.body": "{name} adalah warna {family} yang {light} dan {sat} dengan kode hex {hex}. Dalam RGB, warna ini terdiri dari {r} merah, {g} hijau, dan {b} biru; dalam HSL ronanya {h}°. Luminansi relatifnya {lum}, sehingga teks {textTone} paling mudah dibaca di atasnya.",
+  "desc.textWhite": "putih",
+  "desc.textBlack": "hitam",
+  "faq.q1": "Berapa nilai RGB dari {hex}?",
+  "faq.a1": "{hex} adalah {rgb}. Dalam HSL {hsl}, dan dalam CMYK {cmyk}.",
+  "faq.q2": "Warna apa yang cocok dengan {name}?",
+  "faq.a2": "Warna komplementernya adalah {comp}. Untuk skema yang lebih tenang, gunakan warna analog {an1} dan {an2}.",
+  "faq.q3": "Apakah {name} aksesibel sebagai warna teks?",
+  "faq.a3": "Di atas putih kontrasnya {cw}:1, di atas hitam {cb}:1. WCAG AA meminta 4,5:1 untuk teks normal.",
+  "convert.title": "Konverter warna",
+  "convert.meta": "Konversi warna antara HEX, RGB, HSL, HSV, CMYK, LAB, dan OKLCH secara instan. Ketik format apa pun dan salin yang Anda butuhkan.",
+  "convert.lead": "Ketik warna dalam format apa pun. Format lain diperbarui saat Anda mengetik.",
+  "convert.input": "Warna",
+  "convert.pairTitle": "Konverter {from} ke {to}",
+  "convert.pairMeta": "Konversi {from} ke {to} secara online: masukkan nilai {from} dan langsung dapatkan kode {to}, lengkap dengan penjelasan rumusnya.",
+  "convert.pairLead": "Masukkan nilai {from} untuk mendapatkan kode {to}.",
+  "convert.formula": "Cara kerja konversi",
+  "convert.other": "Konversi lain",
+  "convert.invalid": "Masukkan warna seperti #2596be, rgb(37, 150, 190), atau hsl(196, 67%, 45%).",
+  "palette.title": "Pembuat palet warna",
+  "palette.meta": "Buat palet warna dengan tombol spasi, kunci warna yang Anda suka, pilih harmoni, dan ekspor ke PNG, SVG, CSS, atau JSON.",
+  "palette.lead": "Tekan Spasi untuk warna baru. Kunci warna yang ingin dipertahankan.",
+  "palette.generate": "Buat",
+  "palette.mode": "Harmoni",
+  "palette.add": "Tambah warna",
+  "palette.remove": "Hapus",
+  "palette.lock": "Kunci",
+  "palette.unlock": "Buka kunci",
+  "palette.undo": "Urungkan",
+  "palette.redo": "Ulangi",
+  "palette.export": "Ekspor",
+  "palette.share": "Salin tautan",
+  "palette.edit": "Ubah warna",
+  "contrast.title": "Pemeriksa kontras warna",
+  "contrast.meta": "Periksa kontras antara teks dan latar menurut WCAG 2.2 AA dan AAA serta metode APCA terbaru, dan perbaiki warna dengan satu klik.",
+  "contrast.lead": "Memeriksa menurut WCAG 2.2 dan APCA, metode yang direncanakan untuk WCAG 3.",
+  "contrast.text": "Teks",
+  "contrast.bg": "Latar",
+  "contrast.swap": "Tukar warna",
+  "contrast.ratio": "Rasio kontras",
+  "contrast.normal": "Teks normal",
+  "contrast.large": "Teks besar",
+  "contrast.ui": "Ikon dan garis tepi",
+  "contrast.pass": "Lolos",
+  "contrast.fail": "Gagal",
+  "contrast.fixAA": "Perbaiki ke AA",
+  "contrast.fixAAA": "Perbaiki ke AAA",
+  "contrast.fixNone": "Tidak ada varian rona ini yang mencapai tingkat itu di latar ini.",
+  "contrast.apcaTitle": "Kontras kecerahan APCA",
+  "contrast.apcaNote": "APCA menilai keterbacaan teks berdasarkan ukuran dan ketebalan huruf. Semakin tinggi semakin baik; tanda menunjukkan polaritas (negatif: teks terang di latar gelap).",
+  "contrast.apca.90": "Ideal untuk teks isi",
+  "contrast.apca.75": "Baik untuk teks isi",
+  "contrast.apca.60": "Teks mulai 16px tebal atau 24px normal",
+  "contrast.apca.45": "Hanya judul dan teks besar",
+  "contrast.apca.30": "Placeholder, teks nonaktif, ikon besar",
+  "contrast.apca.15": "Hanya pemisah dan elemen non-teks",
+  "contrast.apca.0": "Tidak terbaca",
+  "contrast.sampleLarge": "Judul besar",
+  "contrast.sample": "Teks harus mudah dibaca semua orang, termasuk orang dengan penglihatan lemah.",
+  "blind.title": "Simulator buta warna",
+  "blind.meta": "Lihat gambar atau warna apa pun seperti yang dilihat penyandang protanopia, deuteranopia, tritanopia, dan akromatopsia. Gratis, privat, di browser.",
+  "blind.lead": "Unggah gambar untuk melihatnya melalui delapan jenis gangguan penglihatan warna.",
+  "blind.image": "Gambar",
+  "blind.color": "Satu warna",
+  "blind.original": "Penglihatan normal",
+  "blind.similarity": "kemiripan",
+  "cvd.protanopia": "Protanopia",
+  "cvd.protanomaly": "Protanomali",
+  "cvd.deuteranopia": "Deuteranopia",
+  "cvd.deuteranomaly": "Deuteranomali",
+  "cvd.tritanopia": "Tritanopia",
+  "cvd.tritanomaly": "Tritanomali",
+  "cvd.achromatopsia": "Akromatopsia",
+  "cvd.achromatomaly": "Akromatomali",
+  "cvdnote.protanopia": "Tanpa kerucut merah",
+  "cvdnote.protanomaly": "Kerucut merah lemah",
+  "cvdnote.deuteranopia": "Tanpa kerucut hijau",
+  "cvdnote.deuteranomaly": "Kerucut hijau lemah",
+  "cvdnote.tritanopia": "Tanpa kerucut biru",
+  "cvdnote.tritanomaly": "Kerucut biru lemah",
+  "cvdnote.achromatopsia": "Tanpa penglihatan warna",
+  "cvdnote.achromatomaly": "Penglihatan warna lemah",
+  "404.title": "Halaman tidak ditemukan",
+  "404.lead": "Alamat ini tidak ada. Coba salah satu alat.",
+  "theme.toDark": "Beralih ke tema gelap",
+  "theme.toLight": "Beralih ke tema terang",
+  "home.more": "Alat warna gratis lainnya",
+  "home.moreLead": "Semuanya berjalan di browser, tanpa daftar dan tanpa unggah file.",
+  "tile.cp": "Pilih warna apa pun dengan kotak warna, penggeser, dan pipet untuk seluruh layar.",
+  "tile.palette": "Tekan Spasi untuk palet serasi, kunci favorit, ekspor ke CSS.",
+  "tile.contrast": "Skor WCAG 2.2 dan APCA dengan perbaikan satu klik.",
+  "tile.convert": "HEX, RGB, HSL, CMYK, LAB, dan OKLCH di satu tempat.",
+  "tile.blind": "Lihat gambar apa pun melalui delapan jenis buta warna.",
+  "tile.names": "Lebih dari 5000 warna bernama dengan kode, nuansa, dan padanan.",
+  "nav.names": "Nama warna",
+  "footer.tagline": "Alat warna gratis untuk desainer dan pengembang. Tanpa daftar, tidak ada yang keluar dari perangkat Anda.",
+  "footer.tools": "Alat",
+  "footer.popular": "Warna populer",
+  "footer.conversions": "Konversi",
+  "footer.language": "Bahasa",
+  "home.aboutTitle": "Mengapa pemilih warna ini",
+  "home.about1": "Kebanyakan pemilih warna mengirim file ke server dan menampilkan pratinjau buram. Alat ini membaca piksel langsung dari file asli di browser, jadi HEX yang Anda salin persis sama dengan yang tersimpan di gambar, dan tangkapan layar karya yang belum dirilis tidak pernah meninggalkan komputer Anda.",
+  "home.about2": "Warna yang dipilih hanyalah awal. Dari panel yang sama Anda bisa membuka halamannya dengan tint, shade, dan harmoni, mengujinya sebagai teks di atas putih atau hitam, atau mengirim seluruh palet ke pembuat palet dan menyempurnakannya di sana.",
+  "home.about3": "Palet dibuat dengan k-means di OKLab, ruang warna yang disesuaikan dengan persepsi manusia, sehingga contoh warna cocok dengan area yang pertama kali diperhatikan mata, bukan piksel yang paling sering muncul. Setiap contoh adalah warna nyata dari foto.",
+  "fam.h1": "Nuansa {family}",
+  "fam.title": "{h1}: {n} warna bernama dengan kode HEX",
+  "fam.meta": "{n} nuansa {family} bernama dari terang ke gelap, lengkap dengan kode HEX. Buka warna untuk RGB, HSL, palet, dan kontras.",
+  "fam.lead": "{n} nuansa bernama, diurutkan dari terang ke gelap. Buka warna mana pun untuk melihat kode di semua format, palet yang cocok, kontras dengan teks, dan tampilannya bagi penderita buta warna.",
+  "fam.browse": "Warna menurut keluarga",
+  "fam.count": "{n} warna",
+  "fam.all": "Semua warna",
+  "fam.allTitle": "Semua warna bernama: {n} nuansa per keluarga warna",
+  "fam.allMeta": "Semua warna bernama dalam satu halaman: {n} nuansa dalam 12 keluarga, dengan kode HEX. Buka warna untuk RGB, HSL, palet, dan kontras.",
+  "fam.allLead": "{n} warna bernama, dikelompokkan ke 12 keluarga dan diurutkan dari terang ke gelap. Pilih keluarga di atas atau telusuri seluruh daftar.",
+  "common.camera": "Ambil foto"
+ },
+ "content": {
+  "colorpicker": {
+   "stepsTitle": "Cara memilih warna",
+   "steps": [
+    [
+     "Pilih rona",
+     "Geser penggeser pelangi ke keluarga warna yang Anda inginkan: merah, oranye, hijau, biru, dan seterusnya."
+    ],
+    [
+     "Atur nuansa di kotak",
+     "Ke kanan lebih jenuh, ke atas lebih terang. Tombol panah menggerakkan titik dengan presisi."
+    ],
+    [
+     "Atur opasitas",
+     "Penggeser bawah mengatur transparansi. HEX menjadi 8 digit, RGB dan HSL mendapat kanal alfa."
+    ],
+    [
+     "Salin kode",
+     "Salin format apa pun, atau ketik nilai di kolom untuk mulai dari warna yang sudah Anda punya."
+    ]
+   ],
+   "featuresTitle": "Lebih dari roda warna",
+   "features": [
+    [
+     "Pipet untuk seluruh layar",
+     "Di Chrome, Edge, dan Opera di komputer, ambil warna dari aplikasi atau jendela apa pun, bukan hanya halaman ini."
+    ],
+    [
+     "Semua kolom bisa diubah",
+     "Tempel nilai HEX, RGB, HSL, HSV, atau CMYK ke kolomnya dan pemilih langsung melompat ke warna itu."
+    ],
+    [
+     "Dengan opasitas",
+     "Gunakan warna transparan sebagai #RRGGBBAA, rgba(), dan hsla() untuk overlay dan bayangan."
+    ],
+    [
+     "Mengingat warna Anda",
+     "16 warna terakhir tersimpan di riwayat perangkat ini untuk lain kali."
+    ]
+   ],
+   "faq": [
+    [
+     "Bagaimana cara mengambil warna dari layar?",
+     "Klik \"Ambil dari layar\", lalu klik di mana saja pada monitor. Browser mengembalikan warna yang tepat. Firefox dan Safari belum mendukungnya: ambil tangkapan layar dan gunakan alat ambil dari gambar."
+    ],
+    [
+     "Apa beda HSL dan HSV?",
+     "Keduanya memakai rona dan saturasi. Di HSL, kecerahan 100% selalu putih. Di HSV, nilai 100% adalah versi paling terang dari warna itu; begitulah kotak di sini bekerja."
+    ],
+    [
+     "Bagaimana menulis warna transparan di CSS?",
+     "Gunakan #RRGGBBAA, misalnya #2596be80 untuk opasitas 50%, atau rgb(37 150 190 / 0.5). Keduanya berfungsi di semua browser modern."
+    ],
+    [
+     "Mengapa warna terlihat berbeda di layar lain?",
+     "Layar berbeda dalam kecerahan dan kalibrasi. Kodenya tetap sama, jadi di layar yang terkalibrasi desain akan cocok."
+    ]
+   ]
+  },
+  "picker": {
+   "stepsTitle": "Cara menemukan warna dalam gambar",
+   "steps": [
+    [
+     "Tambahkan gambar",
+     "Unggah foto atau tangkapan layar, letakkan di halaman, tempel dengan Ctrl+V, atau muat dari tautan. JPG, PNG, WebP, GIF, SVG, dan AVIF didukung."
+    ],
+    [
+     "Arahkan ke warna",
+     "Gerakkan kursor di atas gambar. Kaca pembesar memperbesar 11 × 11 piksel; kotak tengah adalah piksel persis yang akan Anda dapatkan."
+    ],
+    [
+     "Klik untuk memilih",
+     "Warna muncul di kanan dalam HEX, RGB, HSL, dan CMYK dengan nama terdekat. Klik Salin di samping format yang Anda perlukan."
+    ],
+    [
+     "Bawa seluruh palet",
+     "Di bawah gambar ada warna-warna utamanya. Pilih 5 sampai 12 warna dan ekspor sebagai PNG, SVG, CSS, atau JSON."
+    ]
+   ],
+   "featuresTitle": "Yang Anda dapatkan",
+   "features": [
+    [
+     "Akurat per piksel",
+     "Warna dibaca dari piksel asli, bukan pratinjau buram, jadi HEX-nya sama dengan file."
+    ],
+    [
+     "Kontrol keyboard",
+     "Tombol panah menggerakkan kursor satu piksel, dengan Shift sepuluh, dan Enter memilih. Berguna untuk garis tipis dan ikon kecil."
+    ],
+    [
+     "Warna asli di palet",
+     "Setiap warna adalah piksel yang benar-benar ada di gambar, beserta porsinya dalam gambar."
+    ],
+    [
+     "Privat",
+     "Gambar tidak pernah diunggah. Semuanya berjalan di browser, jadi tangkapan layar kerja tetap di komputer Anda."
+    ]
+   ],
+   "faq": [
+    [
+     "Bagaimana mendapatkan kode HEX warna dari foto?",
+     "Buka foto di sini, arahkan kursor ke titik yang Anda perlukan, lalu klik. Kode HEX muncul di panel kanan; tombol Salin menyalinnya ke papan klip."
+    ],
+    [
+     "Apakah aman untuk tangkapan layar rahasia?",
+     "Ya. File digambar ke canvas di browser dan tidak pernah dikirim ke server. Anda bisa memeriksanya: setelah halaman dimuat, alat ini bekerja tanpa internet."
+    ],
+    [
+     "Mengapa warnanya sedikit berbeda dari aplikasi lain?",
+     "Beberapa aplikasi menampilkan warna setelah manajemen warna layar atau kompresi. Di sini yang dibaca adalah nilai sRGB yang tersimpan, yang Anda perlukan untuk CSS dan desain."
+    ],
+    [
+     "Bagaimana palet dipilih?",
+     "Piksel dikelompokkan dengan k-means di OKLab, ruang warna yang mencerminkan cara kita melihat perbedaan. Setiap kelompok menjadi satu warna, diurutkan menurut luasnya."
+    ],
+    [
+     "Bisakah saya mengambil warna dari situs web?",
+     "Ambil tangkapan layar (Win+Shift+S di Windows, Cmd+Shift+4 di Mac) lalu tempel di sini dengan Ctrl+V atau Cmd+V."
+    ]
+   ]
+  },
+  "palette": {
+   "stepsTitle": "Cara membuat palet",
+   "steps": [
+    [
+     "Buat",
+     "Tekan Spasi atau tombol Buat. Setiap tekanan memberi set warna baru."
+    ],
+    [
+     "Kunci yang Anda suka",
+     "Arahkan ke warna dan klik gembok. Warna terkunci tetap ada, dan harmoni dibangun dari warna pertama."
+    ],
+    [
+     "Sempurnakan",
+     "Klik ikon palet untuk mengatur warna secara manual, seret kolom untuk mengubah urutan, dan tambahkan hingga 10 warna."
+    ],
+    [
+     "Ekspor atau bagikan",
+     "Unduh PNG, SVG, variabel CSS, atau JSON, atau salin tautan: palet tersimpan di alamat."
+    ]
+   ],
+   "featuresTitle": "Untuk memutuskan dengan cepat",
+   "features": [
+    [
+     "Tujuh mode harmoni",
+     "Acak, analog, komplementer, komplementer terbagi, triadik, tetradik, dan monokromatik."
+    ],
+    [
+     "Urungkan tanpa khawatir",
+     "Ctrl+Z dan Ctrl+Y menelusuri hingga 100 langkah, jadi palet bagus tidak hilang karena satu tekanan berlebih."
+    ],
+    [
+     "Nama untuk setiap warna",
+     "Setiap kolom menampilkan nama terdekat dari 5000 warna bernama, sehingga palet lebih mudah dibicarakan."
+    ],
+    [
+     "Tautan yang menyimpan palet",
+     "Warna tersimpan di URL: tandai palet atau kirimkan ke rekan kerja."
+    ]
+   ],
+   "faq": [
+    [
+     "Bagaimana mempertahankan satu warna saat membuat yang lain?",
+     "Klik gembok di kolomnya. Spasi hanya akan mengubah warna yang tidak terkunci."
+    ],
+    [
+     "Apa itu palet komplementer?",
+     "Warna dari sisi berlawanan roda warna, berjarak 180°. Kontrasnya kuat: gunakan satu sebagai warna utama dan satunya sebagai aksen."
+    ],
+    [
+     "Berapa banyak warna dalam palet?",
+     "Kebanyakan antarmuka butuh 3 sampai 5: utama, aksen, netral untuk teks, dan satu atau dua latar. Sistem merek sering mencapai 8–10."
+    ],
+    [
+     "Bisakah palet dipakai di CSS?",
+     "Pilih Ekspor lalu CSS. Anda mendapat blok :root dengan --color-1, --color-2, dst., siap ditempel."
+    ],
+    [
+     "Apakah gratis untuk proyek komersial?",
+     "Ya. Warna tidak dimiliki siapa pun, dan palet yang Anda buat di sini bebas dipakai di mana saja."
+    ]
+   ]
+  },
+  "contrast": {
+   "stepsTitle": "Cara memeriksa kontras",
+   "steps": [
+    [
+     "Masukkan warna teks",
+     "Ketik nilai HEX, rgb(), atau hsl(), atau gunakan pemilih warna."
+    ],
+    [
+     "Masukkan latar",
+     "Lakukan hal yang sama untuk latar. Pratinjau menampilkan teks asli, tombol, dan ikon dengan warna Anda."
+    ],
+    [
+     "Baca hasilnya",
+     "Rasio dan tanda lolos/gagal mengikuti WCAG 2.2. Nilai APCA di bawahnya menilai keterbacaan menurut ukuran huruf."
+    ],
+    [
+     "Perbaiki dengan satu klik",
+     "Jika suatu tingkat gagal, Perbaiki ke AA atau AAA mencari varian terdekat dari warna teks yang memenuhinya."
+    ]
+   ],
+   "featuresTitle": "Dua standar di satu tempat",
+   "features": [
+    [
+     "WCAG 2.2",
+     "AA dan AAA untuk teks normal dan besar, plus 3:1 untuk ikon, garis tepi, dan fokus, seperti yang diwajibkan hukum di banyak negara."
+    ],
+    [
+     "APCA",
+     "Metode kontras yang dikembangkan untuk WCAG 3. Memperlakukan gelap di atas terang dan terang di atas gelap secara berbeda, seperti mata kita."
+    ],
+    [
+     "Perbaikan cerdas",
+     "Perbaikan mempertahankan rona dan saturasi, hanya mengubah kecerahan, agar merek tetap dikenali."
+    ],
+    [
+     "Tautan yang bisa dibagikan",
+     "Alamat menyimpan kedua warna, sehingga Anda bisa mengirim pasangan yang tepat ke pengembang atau desainer."
+    ]
+   ],
+   "faq": [
+    [
+     "Rasio kontras berapa yang saya perlukan?",
+     "WCAG 2.2 tingkat AA meminta 4,5:1 untuk teks normal dan 3:1 untuk teks besar. Tingkat AAA meminta 7:1 dan 4,5:1. Sebagian besar hukum dan standar publik merujuk ke AA."
+    ],
+    [
+     "Apa yang dianggap teks besar?",
+     "Mulai 24 piksel CSS, atau 18,66 piksel tebal. Sekitar 18 pt normal atau 14 pt tebal."
+    ],
+    [
+     "Apa itu APCA dan perlukah saya memakainya?",
+     "APCA (Accessible Perceptual Contrast Algorithm) adalah metode yang direncanakan untuk WCAG 3. Lebih akurat untuk tema gelap dan huruf tipis. Gunakan WCAG 2.2 untuk kepatuhan saat ini dan APCA untuk penyempurnaan."
+    ],
+    [
+     "Mengapa putih di atas oranye gagal padahal terlihat baik?",
+     "WCAG mengukur luminansi, dan oranye serta kuning cerah sangat terang. Orang dengan penglihatan lemah atau yang memakai ponsel di bawah matahari kehilangan teks itu lebih dulu."
+    ],
+    [
+     "Apakah kontras penting untuk ikon dan garis tepi?",
+     "Ya. Kriteria WCAG 1.4.11 meminta 3:1 untuk garis tepi kolom, ikon yang bermakna, dan indikator fokus."
+    ]
+   ]
+  },
+  "convert": {
+   "stepsTitle": "Cara mengonversi warna",
+   "steps": [
+    [
+     "Masukkan warna",
+     "Dalam format umum apa pun: #2596be, 2596be, rgb(37, 150, 190), hsl(196, 67%, 45%), atau cmyk(81%, 21%, 0%, 25%)."
+    ],
+    [
+     "Lihat semua format",
+     "HEX, RGB, HSL, HSV, HWB, CMYK, XYZ, LAB, LCH, LUV, OKLab, dan OKLCH diperbarui saat Anda mengetik."
+    ],
+    [
+     "Salin yang Anda perlukan",
+     "Setiap baris punya tombol Salin dengan nilai siap pakai untuk CSS atau alat desain."
+    ]
+   ],
+   "featuresTitle": "Penjelasan format",
+   "features": [
+    [
+     "HEX dan RGB",
+     "Format layar. HEX adalah RGB yang ditulis dalam basis 16; keduanya menggambarkan jumlah cahaya merah, hijau, dan biru."
+    ],
+    [
+     "HSL dan HSV",
+     "Rona, saturasi, dan kecerahan atau nilai. Lebih mudah diatur manual: ubah L saja untuk versi lebih terang atau gelap."
+    ],
+    [
+     "CMYK",
+     "Tinta sian, magenta, kuning, dan hitam untuk cetak. Nilai ini hanya titik awal; percetakan memakai profil ICC."
+    ],
+    [
+     "LAB dan OKLCH",
+     "Ruang perseptual tempat langkah yang sama terlihat sama. OKLCH berfungsi di CSS modern dan cocok untuk skala warna."
+    ]
+   ],
+   "faq": [
+    [
+     "Bagaimana mengonversi HEX ke RGB?",
+     "Bagi kode menjadi tiga pasang dan konversi masing-masing dari basis 16: #2596BE menjadi 25 = 37, 96 = 150, BE = 190, yaitu rgb(37, 150, 190)."
+    ],
+    [
+     "Mengapa CMYK berbeda di tiap alat?",
+     "Tidak ada satu CMYK. Nilai pastinya bergantung pada kertas dan profil percetakan. Rumus sederhana seperti ini cocok untuk draf."
+    ],
+    [
+     "Apa itu OKLCH dan bisakah dipakai di CSS?",
+     "OKLCH adalah kecerahan, kroma, dan rona dalam ruang OKLab. Semua browser modern mendukung color: oklch(0.63 0.11 227)."
+    ],
+    [
+     "Apakah HEX sama dengan kode warna HTML?",
+     "Ya. Kode warna HTML dan CSS adalah nilai HEX dengan tanda pagar, seperti #FF6347."
+    ]
+   ]
+  },
+  "blind": {
+   "stepsTitle": "Cara memeriksa gambar",
+   "steps": [
+    [
+     "Tambahkan gambar",
+     "Unggah desain, grafik, peta, atau foto, atau tempel tangkapan layar."
+    ],
+    [
+     "Bandingkan delapan tampilan",
+     "Setiap jenis buta warna ditampilkan di samping penglihatan normal."
+    ],
+    [
+     "Perbaiki yang hilang",
+     "Jika dua warna penting menyatu, ubah kecerahannya atau tambahkan label, pola, atau ikon."
+    ]
+   ],
+   "featuresTitle": "Mengapa ini penting",
+   "features": [
+    [
+     "300 juta orang",
+     "Sekitar 1 dari 12 pria dan 1 dari 200 wanita melihat warna secara berbeda. Kebanyakan sulit membedakan merah dan hijau."
+    ],
+    [
+     "Seluruh gambar, bukan satu warna",
+     "Grafik dan antarmuka gagal di tempat warna berdampingan. Melihat seluruh gambar menunjukkan masalah itu sekaligus."
+    ],
+    [
+     "Dasar ilmiah",
+     "Simulasi memakai model Machado (2009), standar di Chrome DevTools dan sebagian besar penelitian."
+    ],
+    [
+     "Privat",
+     "Gambar Anda tetap di browser dan tidak pernah diunggah."
+    ]
+   ],
+   "faq": [
+    [
+     "Jenis buta warna apa yang paling umum?",
+     "Deuteranomali, respons lemah terhadap hijau. Dialami sekitar 5% pria. Merah dan hijau tampak lebih mirip dan pudar."
+    ],
+    [
+     "Apa beda protanopia dan protanomali?",
+     "Pada protanopia kerucut merah tidak ada; pada protanomali kerucut itu bekerja tetapi bergeser. Jenis -anopia lebih kuat."
+    ],
+    [
+     "Bagaimana membuat grafik yang terbaca oleh penyandang buta warna?",
+     "Jangan hanya mengandalkan rona. Variasikan kecerahan antarseri, beri label langsung pada garis, dan gunakan pola atau bentuk selain warna."
+    ],
+    [
+     "Apakah merah dan hijau bersama tidak pernah aman?",
+     "Bisa berhasil jika kecerahannya sangat berbeda, seperti merah tua dan hijau muda. Periksa di sini dengan tampilan deuteranopia."
+    ]
+   ]
+  }
+ },
+ "toRgb": {
+  "hex": "Kode HEX adalah tiga pasang digit heksadesimal. Setiap pasang adalah kanal dari 00 sampai FF, jadi #2596BE adalah R = 0x25 = 37, G = 0x96 = 150, B = 0xBE = 190.",
+  "rgb": "RGB adalah model dasar: tiga kanal dari 0 sampai 255.",
+  "hsl": "Dari HSL: C = (1 − |2L − 1|) × S, X = C × (1 − |(H / 60°) mod 2 − 1|), m = L − C / 2. Sesuai sektor 60° dari H, (R′, G′, B′) dipilih dari C, X, dan 0; lalu R = (R′ + m) × 255, begitu pula yang lain.",
+  "cmyk": "Dari CMYK: R = 255 × (1 − C) × (1 − K), G = 255 × (1 − M) × (1 − K), B = 255 × (1 − Y) × (1 − K)."
+ },
+ "fromRgb": {
+  "hex": "Ke HEX: tulis setiap kanal sebagai dua digit heksadesimal lalu gabungkan: 37 → 25, 150 → 96, 190 → BE, hasilnya #2596BE.",
+  "rgb": "Nilai RGB adalah ketiga kanal apa adanya.",
+  "hsl": "Ke HSL: skalakan kanal ke 0–1 dan ambil nilai maksimum dan minimum. L = (maks + min) / 2, S = (maks − min) / (1 − |2L − 1|), dan H bergantung pada kanal mana yang terbesar, dengan langkah 60°.",
+  "cmyk": "Ke CMYK: skalakan kanal ke 0–1. K = 1 − maks(R, G, B), lalu C = (1 − R − K) / (1 − K), M = (1 − G − K) / (1 − K), Y = (1 − B − K) / (1 − K). Ini konversi yang tidak bergantung perangkat; percetakan memakai profil ICC seperti FOGRA39 untuk hasil tepat."
+ }
+}

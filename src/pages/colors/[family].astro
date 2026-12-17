@@ -1,0 +1,10 @@
+---
+import V from '../../views/ColorFamily.astro';
+import { FAMILIES } from '../../lib/families';
+export function getStaticPaths() {
+  if (process.env.APP) return []; // the Android app opens these pages online
+  return FAMILIES.map((family) => ({ params: { family } }));
+}
+const { family } = Astro.params as { family: any };
+---
+<V lang="en" family={family} />

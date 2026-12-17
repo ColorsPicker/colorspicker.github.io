@@ -1,0 +1,11 @@
+---
+import V from '../../../views/ColorPage.astro';
+import { LANGS } from '../../../lib/i18n-core';
+import { pagesFor } from '../../../lib/names';
+export function getStaticPaths() {
+  if (process.env.APP) return []; // the Android app opens these pages online
+  return LANGS.filter((l) => l !== 'en').flatMap((lang) => [...pagesFor(lang)].map((hex) => ({ params: { lang, hex } })));
+}
+const { lang, hex } = Astro.params as { lang: any; hex: string };
+---
+<V lang={lang} hex={hex} />

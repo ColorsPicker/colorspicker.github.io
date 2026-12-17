@@ -1,0 +1,56 @@
+---
+import { useT, href, type Lang } from '../lib/i18n';
+import { parseHex, simulate, toHex, contrastRatio, formats } from '../lib/color';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+const pal = ['#264653', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51'];
+const blindRow = ['#d62828', '#f77f00', '#fcbf49', '#43aa8b', '#277da1', '#9b5de5'];
+const deut = blindRow.map((h) => toHex(simulate(parseHex(h)!, 'deuteranopia')));
+const fg = parseHex('#1c2230')!, bg = parseHex('#ffd166')!;
+const ratio = contrastRatio(fg, bg).toFixed(1);
+const tomato = formats(parseHex('#ff6347')!);
+const named: [string, string][] = [['ff6347', 'Tomato'], ['ffd700', 'Gold'], ['008080', 'Teal'], ['e6e6fa', 'Lavender'], ['dc143c', 'Crimson'], ['000080', 'Navy']];
+---
+<section class="bento-wrap" aria-labelledby="bento-h">
+  <div class="bento-head">
+    <h2 id="bento-h">{t('home.more')}</h2>
+    <p class="muted">{t('home.moreLead')}</p>
+  </div>
+  <div class="bento">
+    <a class="tile t-cp" href={href(lang, 'color-picker/')}>
+      <div class="tv cpv" aria-hidden="true"><span class="sv"><i></i></span><span class="hue"></span></div>
+      <h3>{t('nav.colorpicker')}</h3>
+      <p>{t('tile.cp')}</p>
+    </a>
+    <a class="tile t-pal" href={href(lang, 'palette-generator/')}>
+      <div class="tv palv" aria-hidden="true">{pal.map((c, i) => <i style={`--c:${c};--i:${i}`}></i>)}</div>
+      <h3>{t('nav.palette')}</h3>
+      <p>{t('tile.palette')}</p>
+    </a>
+    <a class="tile t-con" href={href(lang, 'contrast-checker/')}>
+      <div class="tv conv" aria-hidden="true"><b>Aa</b><span>{ratio}:1</span></div>
+      <h3>{t('nav.contrast')}</h3>
+      <p>{t('tile.contrast')}</p>
+    </a>
+    <a class="tile t-cv" href={href(lang, 'convert/')}>
+      <div class="tv cvv" aria-hidden="true"><code>{tomato.hex}</code><code>{tomato.rgb}</code><code>{tomato.oklch}</code></div>
+      <h3>{t('nav.convert')}</h3>
+      <p>{t('tile.convert')}</p>
+    </a>
+    <a class="tile t-bl" href={href(lang, 'color-blindness-simulator/')}>
+      <div class="tv blv" aria-hidden="true">
+        <span>{blindRow.map((c) => <i style={`--c:${c}`}></i>)}</span>
+        <span>{deut.map((c) => <i style={`--c:${c}`}></i>)}</span>
+      </div>
+      <h3>{t('nav.blind')}</h3>
+      <p>{t('tile.blind')}</p>
+    </a>
+    <a class="tile t-nm" href={href(lang, 'color/')}>
+      <div class="tv nmv" aria-hidden="true">{named.map(([h, n]) => <span style={`--c:#${h}`}><i></i>{n}</span>)}</div>
+      <h3>{t('nav.names')}</h3>
+      <p>{t('tile.names')}</p>
+    </a>
+  </div>
+</section>

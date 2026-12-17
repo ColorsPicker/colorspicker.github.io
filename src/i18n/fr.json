@@ -1,0 +1,583 @@
+{
+ "ui": {
+  "nav.picker": "Pipette d'image",
+  "nav.colorpicker": "Sélecteur de couleur",
+  "cp.title": "Sélecteur de couleur",
+  "cp.meta": "Choisissez une couleur avec le carré, les curseurs de teinte et d'opacité ou la pipette d'écran. Codes HEX, RGB, HSL, HSV, CMJN et OKLCH.",
+  "cp.lead": "Faites glisser dans le carré, réglez teinte et opacité ou prélevez une couleur n'importe où à l'écran.",
+  "cp.area": "Saturation et luminosité",
+  "cp.hue": "Teinte",
+  "cp.alpha": "Opacité",
+  "cp.eyedropper": "Prélever à l'écran",
+  "cp.eyedropperNo": "Le prélèvement à l'écran fonctionne dans Chrome, Edge et Opera sur ordinateur.",
+  "cp.history": "Couleurs récentes",
+  "cp.scale": "Plus clair et plus foncé",
+  "cp.name": "Nom le plus proche",
+  "cp.invalid": "Valeur non valide",
+  "nav.palette": "Générateur de palettes",
+  "nav.contrast": "Contraste",
+  "nav.convert": "Convertisseur",
+  "nav.blind": "Daltonisme",
+  "footer.privacy": "Les images ne quittent jamais votre appareil : tous les outils fonctionnent dans le navigateur.",
+  "footer.names": "Noms de couleurs : color-name-list de meodai (MIT).",
+  "common.copy": "Copier",
+  "common.copied": "Copié",
+  "common.colorPage": "Page de la couleur",
+  "common.checkContrast": "Vérifier le contraste",
+  "common.openGenerator": "Ouvrir dans le générateur",
+  "common.upload": "Importer une image",
+  "common.pasteHint": "ou déposez un fichier ici, ou collez-le avec Ctrl+V",
+  "common.urlPlaceholder": "URL de l'image",
+  "common.load": "Ouvrir",
+  "common.samples": "Ou essayez un exemple",
+  "sample.feathers": "Plumes de perroquet",
+  "sample.coast": "Village côtier",
+  "sample.aurora": "Aurore boréale",
+  "sample.fruit": "Fruits frais",
+  "sample.night-street": "Rue de nuit sous la pluie",
+  "sample.studio": "Atelier d'artiste",
+  "sample.fluid": "Peinture fluide",
+  "common.urlError": "Ce site ne permet pas de charger son image. Enregistrez le fichier puis importez-le.",
+  "common.fileError": "Ce navigateur ne peut pas ouvrir ce fichier comme image.",
+  "common.skip": "Aller au contenu",
+  "picker.title": "Obtenir les couleurs d'une image",
+  "picker.meta": "Importez une photo ou une capture, cliquez sur un pixel pour ses codes HEX, RGB, HSL et CMJN, et extrayez la palette. Gratuit et privé.",
+  "picker.lead": "Cliquez sur un pixel pour obtenir son code. Les flèches déplacent le curseur, Maj plus vite, Entrée valide.",
+  "picker.fullscreen": "Plein écran",
+  "picker.picked": "Couleur choisie",
+  "picker.hover": "Sous le curseur",
+  "picker.addPick": "Enregistrer dans mes couleurs",
+  "picker.picks": "Mes couleurs",
+  "picker.picksEmpty": "Les couleurs enregistrées apparaissent ici et restent après la fermeture de la page.",
+  "picker.clear": "Effacer",
+  "picker.palette": "Palette de cette image",
+  "picker.count": "Couleurs",
+  "picker.copyHint": "Cliquez sur une pastille pour copier son code HEX.",
+  "color.metaTitle": "Couleur {name} {hex} : codes, palettes et contraste",
+  "color.meta": "{name} ({hex}) en RGB, HSL, CMJN et OKLCH : nuances, harmonies, contraste WCAG et APCA, vue daltonisme.",
+  "color.formats": "Codes couleur",
+  "color.tints": "Teintes claires",
+  "color.shades": "Teintes foncées",
+  "color.harmonies": "Harmonies",
+  "color.contrast": "Contraste avec le texte",
+  "color.blind": "Vue par les personnes daltoniennes",
+  "color.code": "Utiliser dans le code",
+  "color.similar": "Couleurs nommées proches",
+  "color.about": "À propos de cette couleur",
+  "color.faq": "Questions",
+  "color.anyTitle": "Code couleur",
+  "color.anyLead": "Saisissez une couleur pour voir ses codes, palettes et contraste.",
+  "color.search": "HEX, rgb() ou hsl()",
+  "color.open": "Ouvrir",
+  "color.onWhite": "Texte sur blanc",
+  "color.onBlack": "Texte sur noir",
+  "color.whiteOn": "Texte blanc dessus",
+  "color.blackOn": "Texte noir dessus",
+  "h.complementary": "Complémentaire",
+  "h.split": "Complémentaire adjacente",
+  "h.analogous": "Analogue",
+  "h.triadic": "Triadique",
+  "h.tetradic": "Tétradique",
+  "h.monochromatic": "Monochrome",
+  "h.random": "Aléatoire",
+  "fam.red": "rouge",
+  "fam.orange": "orange",
+  "fam.yellow": "jaune",
+  "fam.green": "vert",
+  "fam.cyan": "cyan",
+  "fam.blue": "bleu",
+  "fam.purple": "violet",
+  "fam.pink": "rose",
+  "fam.brown": "brun",
+  "fam.white": "blanc",
+  "fam.gray": "gris",
+  "fam.black": "noir",
+  "desc.light.dark": "foncé",
+  "desc.light.mid": "de luminosité moyenne",
+  "desc.light.light": "clair",
+  "desc.sat.muted": "sourd",
+  "desc.sat.mid": "moyennement saturé",
+  "desc.sat.vivid": "vif",
+  "desc.body": "{name} est un {family} {light} et {sat}, de code hexadécimal {hex}. En RGB, il se compose de {r} de rouge, {g} de vert et {b} de bleu ; en HSL, sa teinte est de {h}°. Sa luminance relative est de {lum}, le texte {textTone} y est donc le plus lisible.",
+  "desc.textWhite": "blanc",
+  "desc.textBlack": "noir",
+  "faq.q1": "Quelle est la valeur RGB de {hex} ?",
+  "faq.a1": "{hex} correspond à {rgb}. En HSL : {hsl}, en CMJN : {cmyk}.",
+  "faq.q2": "Quelles couleurs vont avec {name} ?",
+  "faq.a2": "Sa complémentaire est {comp}. Pour un ensemble plus calme, utilisez les analogues {an1} et {an2}.",
+  "faq.q3": "{name} est-elle accessible comme couleur de texte ?",
+  "faq.a3": "Sur blanc, le contraste est de {cw}:1 et sur noir de {cb}:1. WCAG AA exige 4,5:1 pour le texte normal.",
+  "convert.title": "Convertisseur de couleurs",
+  "convert.meta": "Convertissez instantanément des couleurs entre HEX, RGB, HSL, HSV, CMJN, LAB et OKLCH. Saisissez n'importe quel format et copiez celui qu'il vous faut.",
+  "convert.lead": "Saisissez une couleur dans n'importe quel format. Les autres se mettent à jour pendant la frappe.",
+  "convert.input": "Couleur",
+  "convert.pairTitle": "Convertisseur {from} vers {to}",
+  "convert.pairMeta": "Convertir {from} en {to} en ligne : saisissez une valeur {from} et obtenez aussitôt le code {to}, avec la formule expliquée.",
+  "convert.pairLead": "Saisissez une valeur {from} pour obtenir son code {to}.",
+  "convert.formula": "Comment fonctionne la conversion",
+  "convert.other": "Autres conversions",
+  "convert.invalid": "Saisissez une couleur comme #2596be, rgb(37, 150, 190) ou hsl(196, 67%, 45%).",
+  "palette.title": "Générateur de palettes de couleurs",
+  "palette.meta": "Générez des palettes avec la barre d'espace, verrouillez les couleurs qui vous plaisent, choisissez une harmonie et exportez en PNG, SVG, CSS ou JSON.",
+  "palette.lead": "Appuyez sur Espace pour de nouvelles couleurs. Verrouillez celles à garder.",
+  "palette.generate": "Générer",
+  "palette.mode": "Harmonie",
+  "palette.add": "Ajouter une couleur",
+  "palette.remove": "Retirer",
+  "palette.lock": "Verrouiller",
+  "palette.unlock": "Déverrouiller",
+  "palette.undo": "Annuler",
+  "palette.redo": "Rétablir",
+  "palette.export": "Exporter",
+  "palette.share": "Copier le lien",
+  "palette.edit": "Modifier la couleur",
+  "contrast.title": "Vérificateur de contraste",
+  "contrast.meta": "Vérifiez le contraste entre texte et fond selon WCAG 2.2 AA et AAA et la nouvelle méthode APCA, et corrigez les couleurs en un clic.",
+  "contrast.lead": "Vérifie selon WCAG 2.2 et APCA, la méthode prévue pour WCAG 3.",
+  "contrast.text": "Texte",
+  "contrast.bg": "Fond",
+  "contrast.swap": "Inverser les couleurs",
+  "contrast.ratio": "Rapport de contraste",
+  "contrast.normal": "Texte normal",
+  "contrast.large": "Grand texte",
+  "contrast.ui": "Icônes et bordures",
+  "contrast.pass": "Réussi",
+  "contrast.fail": "Échec",
+  "contrast.fixAA": "Corriger pour AA",
+  "contrast.fixAAA": "Corriger pour AAA",
+  "contrast.fixNone": "Aucune nuance de cette teinte n'atteint ce niveau sur ce fond.",
+  "contrast.apcaTitle": "Contraste de luminosité APCA",
+  "contrast.apcaNote": "APCA évalue la lisibilité selon la taille et la graisse de la police. Plus c'est élevé, mieux c'est ; le signe indique la polarité (négatif : texte clair sur fond sombre).",
+  "contrast.apca.90": "Idéal pour le texte courant",
+  "contrast.apca.75": "Bien pour le texte courant",
+  "contrast.apca.60": "Texte à partir de 16px gras ou 24px normal",
+  "contrast.apca.45": "Titres et grand texte uniquement",
+  "contrast.apca.30": "Textes indicatifs, texte désactivé, grandes icônes",
+  "contrast.apca.15": "Séparateurs et éléments non textuels uniquement",
+  "contrast.apca.0": "Illisible",
+  "contrast.sampleLarge": "Grand titre",
+  "contrast.sample": "Le texte doit être facile à lire pour tous, y compris les personnes malvoyantes.",
+  "blind.title": "Simulateur de daltonisme",
+  "blind.meta": "Voyez une image ou une couleur comme les personnes atteintes de protanopie, deutéranopie, tritanopie et achromatopsie. Gratuit, privé, dans le navigateur.",
+  "blind.lead": "Importez une image pour la voir à travers huit types de déficience de la vision des couleurs.",
+  "blind.image": "Image",
+  "blind.color": "Une couleur",
+  "blind.original": "Vision normale",
+  "blind.similarity": "de similarité",
+  "cvd.protanopia": "Protanopie",
+  "cvd.protanomaly": "Protanomalie",
+  "cvd.deuteranopia": "Deutéranopie",
+  "cvd.deuteranomaly": "Deutéranomalie",
+  "cvd.tritanopia": "Tritanopie",
+  "cvd.tritanomaly": "Tritanomalie",
+  "cvd.achromatopsia": "Achromatopsie",
+  "cvd.achromatomaly": "Achromatomalie",
+  "cvdnote.protanopia": "Pas de cônes rouges",
+  "cvdnote.protanomaly": "Cônes rouges faibles",
+  "cvdnote.deuteranopia": "Pas de cônes verts",
+  "cvdnote.deuteranomaly": "Cônes verts faibles",
+  "cvdnote.tritanopia": "Pas de cônes bleus",
+  "cvdnote.tritanomaly": "Cônes bleus faibles",
+  "cvdnote.achromatopsia": "Aucune vision des couleurs",
+  "cvdnote.achromatomaly": "Vision des couleurs faible",
+  "404.title": "Page introuvable",
+  "404.lead": "Cette adresse n'existe pas. Essayez l'un des outils.",
+  "theme.toDark": "Passer au thème sombre",
+  "theme.toLight": "Passer au thème clair",
+  "home.more": "Plus d'outils couleur gratuits",
+  "home.moreLead": "Tous fonctionnent dans le navigateur, sans inscription ni envoi de fichier.",
+  "tile.cp": "Choisissez une couleur avec le carré, les curseurs et une pipette pour tout l'écran.",
+  "tile.palette": "Espace pour des palettes harmonieuses, verrouillez vos favorites, export CSS.",
+  "tile.contrast": "Scores WCAG 2.2 et APCA avec correction en un clic.",
+  "tile.convert": "HEX, RGB, HSL, CMJN, LAB et OKLCH au même endroit.",
+  "tile.blind": "Voyez une image à travers huit types de daltonisme.",
+  "tile.names": "Plus de 5000 couleurs nommées avec codes, nuances et accords.",
+  "nav.names": "Noms de couleurs",
+  "footer.tagline": "Outils couleur gratuits pour designers et développeurs. Sans inscription, rien ne quitte votre appareil.",
+  "footer.tools": "Outils",
+  "footer.popular": "Couleurs populaires",
+  "footer.conversions": "Conversions",
+  "footer.language": "Langue",
+  "home.aboutTitle": "Pourquoi cette pipette",
+  "home.about1": "La plupart des pipettes envoient votre fichier à un serveur et affichent un aperçu flou. Celle-ci lit les pixels directement dans le fichier d'origine, dans votre navigateur : le HEX copié est exactement celui de l'image, et les captures de projets confidentiels ne quittent jamais votre ordinateur.",
+  "home.about2": "La couleur choisie n'est qu'un début. Depuis le même panneau, ouvrez sa page avec teintes et harmonies, testez-la comme texte sur blanc ou noir, ou envoyez toute la palette extraite au générateur pour la retravailler.",
+  "home.about3": "La palette est calculée par k-means dans OKLab, un espace calé sur la perception humaine : les pastilles correspondent aux zones que l'œil remarque d'abord, pas aux pixels les plus fréquents. Chaque pastille est une vraie couleur de la photo.",
+  "fam.h1": "Nuances de {family}",
+  "fam.title": "{h1} : {n} couleurs nommées avec code HEX",
+  "fam.meta": "{n} nuances de {family} nommées, du clair au foncé, avec code HEX. Ouvrez une couleur pour voir RGB, HSL, palettes et contraste.",
+  "fam.lead": "{n} nuances nommées, du clair au foncé. Ouvrez une couleur pour voir ses codes dans tous les formats, des palettes, le contraste avec le texte et son rendu pour les daltoniens.",
+  "fam.browse": "Couleurs par famille",
+  "fam.count": "{n} couleurs",
+  "fam.all": "Toutes les couleurs",
+  "fam.allTitle": "Toutes les couleurs nommées : {n} nuances par famille",
+  "fam.allMeta": "Toutes les couleurs nommées sur une page : {n} nuances en 12 familles, avec code HEX. Ouvrez-en une pour voir RGB, HSL, palettes et contraste.",
+  "fam.allLead": "{n} couleurs nommées, réparties en 12 familles et classées du clair au foncé. Choisissez une famille ci-dessus ou parcourez toute la liste.",
+  "common.camera": "Prendre une photo"
+ },
+ "content": {
+  "colorpicker": {
+   "stepsTitle": "Comment choisir une couleur",
+   "steps": [
+    [
+     "Choisissez la teinte",
+     "Déplacez le curseur arc-en-ciel vers la famille voulue : rouge, orange, vert, bleu, etc."
+    ],
+    [
+     "Réglez la nuance dans le carré",
+     "Vers la droite, plus saturé ; vers le haut, plus lumineux. Les flèches du clavier déplacent le point avec précision."
+    ],
+    [
+     "Réglez l'opacité",
+     "Le curseur du bas fixe la transparence. Le HEX passe à 8 chiffres, RGB et HSL reçoivent un canal alpha."
+    ],
+    [
+     "Copiez le code",
+     "Copiez n'importe quel format ou saisissez une valeur dans un champ pour partir d'une couleur existante."
+    ]
+   ],
+   "featuresTitle": "Plus qu'une roue chromatique",
+   "features": [
+    [
+     "Pipette pour tout l'écran",
+     "Dans Chrome, Edge et Opera sur ordinateur, prélevez une couleur dans n'importe quelle application ou fenêtre, pas seulement sur cette page."
+    ],
+    [
+     "Tous les champs sont modifiables",
+     "Collez une valeur HEX, RGB, HSL, HSV ou CMJN dans son champ et le sélecteur s'y place."
+    ],
+    [
+     "Avec opacité",
+     "Travaillez avec des couleurs transparentes en #RRGGBBAA, rgba() et hsla() pour les calques et les ombres."
+    ],
+    [
+     "Mémorise vos couleurs",
+     "Les 16 dernières couleurs restent dans l'historique de cet appareil pour la prochaine fois."
+    ]
+   ],
+   "faq": [
+    [
+     "Comment prélever une couleur sur mon écran ?",
+     "Cliquez sur « Prélever à l'écran », puis n'importe où sur le moniteur. Le navigateur renvoie la couleur exacte. Firefox et Safari ne le permettent pas encore : faites une capture et utilisez la pipette d'image."
+    ],
+    [
+     "Quelle différence entre HSL et HSV ?",
+     "Les deux utilisent teinte et saturation. En HSL, une luminosité de 100% donne toujours du blanc. En HSV, une valeur de 100% est la version la plus lumineuse de la couleur ; c'est ainsi que fonctionne le carré ici."
+    ],
+    [
+     "Comment écrire une couleur transparente en CSS ?",
+     "Utilisez #RRGGBBAA, par exemple #2596be80 pour 50% d'opacité, ou rgb(37 150 190 / 0.5). Les deux fonctionnent dans tous les navigateurs modernes."
+    ],
+    [
+     "Pourquoi une couleur paraît-elle différente sur un autre écran ?",
+     "Les écrans diffèrent en luminosité et en calibrage. Le code reste le même, donc sur des écrans calibrés les maquettes concordent."
+    ]
+   ]
+  },
+  "picker": {
+   "stepsTitle": "Comment trouver une couleur dans une image",
+   "steps": [
+    [
+     "Ajoutez votre image",
+     "Importez une photo ou une capture, déposez-la sur la page, collez-la avec Ctrl+V ou chargez-la par lien. JPG, PNG, WebP, GIF, SVG et AVIF sont acceptés."
+    ],
+    [
+     "Visez la couleur",
+     "Déplacez le curseur sur l'image. La loupe agrandit 11 × 11 pixels ; le carré central est le pixel exact que vous obtiendrez."
+    ],
+    [
+     "Cliquez pour la choisir",
+     "La couleur apparaît à droite en HEX, RGB, HSL et CMJN avec le nom le plus proche. Cliquez sur Copier à côté du format voulu."
+    ],
+    [
+     "Récupérez toute la palette",
+     "Sous l'image figurent ses couleurs principales. Choisissez de 5 à 12 pastilles et exportez en PNG, SVG, CSS ou JSON."
+    ]
+   ],
+   "featuresTitle": "Ce que vous obtenez",
+   "features": [
+    [
+     "Précision au pixel",
+     "Les couleurs sont lues dans les pixels d'origine, pas dans un aperçu flou, donc le HEX correspond au fichier."
+    ],
+    [
+     "Contrôle au clavier",
+     "Les flèches déplacent le curseur d'un pixel, avec Maj de dix, et Entrée valide. Pratique pour les traits fins et les petites icônes."
+    ],
+    [
+     "De vraies couleurs dans la palette",
+     "Chaque pastille est un pixel présent dans l'image, avec la part de l'image qu'il occupe."
+    ],
+    [
+     "Privé",
+     "L'image n'est jamais envoyée. Tout se passe dans votre navigateur, vos captures de travail restent sur votre ordinateur."
+    ]
+   ],
+   "faq": [
+    [
+     "Comment obtenir le code HEX d'une couleur d'une photo ?",
+     "Ouvrez la photo ici, placez le curseur sur l'endroit voulu et cliquez. Le code HEX apparaît dans le panneau de droite ; le bouton Copier le met dans le presse-papiers."
+    ],
+    [
+     "Est-ce sûr pour des captures confidentielles ?",
+     "Oui. Le fichier est dessiné sur un canvas dans votre navigateur et n'est jamais envoyé à un serveur. Vous pouvez le vérifier : une fois la page chargée, l'outil fonctionne hors ligne."
+    ],
+    [
+     "Pourquoi la couleur diffère-t-elle un peu d'une autre application ?",
+     "Certaines applications affichent les couleurs après la gestion des couleurs de l'écran ou la compression. Ici, on lit les valeurs sRGB enregistrées, celles qu'il vous faut pour le CSS et le design."
+    ],
+    [
+     "Comment la palette est-elle choisie ?",
+     "Les pixels sont regroupés par k-means dans OKLab, un espace qui reflète notre perception des écarts. Chaque groupe donne une pastille, triée par surface."
+    ],
+    [
+     "Puis-je prélever une couleur sur un site web ?",
+     "Faites une capture (Win+Maj+S sous Windows, Cmd+Maj+4 sur Mac) et collez-la ici avec Ctrl+V ou Cmd+V."
+    ]
+   ]
+  },
+  "palette": {
+   "stepsTitle": "Comment créer une palette",
+   "steps": [
+    [
+     "Générez",
+     "Appuyez sur Espace ou sur le bouton Générer. Chaque appui donne de nouvelles couleurs."
+    ],
+    [
+     "Verrouillez ce qui vous plaît",
+     "Survolez une couleur et cliquez sur le cadenas. Les couleurs verrouillées restent, et les harmonies partent de la première."
+    ],
+    [
+     "Affinez",
+     "Cliquez sur l'icône de palette pour fixer une couleur à la main, faites glisser les colonnes pour les réordonner et ajoutez jusqu'à 10 couleurs."
+    ],
+    [
+     "Exportez ou partagez",
+     "Téléchargez en PNG, SVG, variables CSS ou JSON, ou copiez le lien : la palette est enregistrée dans l'adresse."
+    ]
+   ],
+   "featuresTitle": "Pour décider vite",
+   "features": [
+    [
+     "Sept modes d'harmonie",
+     "Aléatoire, analogue, complémentaire, complémentaire adjacente, triadique, tétradique et monochrome."
+    ],
+    [
+     "Annuler sans crainte",
+     "Ctrl+Z et Ctrl+Y parcourent jusqu'à 100 étapes : une bonne palette ne se perd jamais sur une touche de trop."
+    ],
+    [
+     "Un nom pour chaque couleur",
+     "Chaque colonne affiche la plus proche parmi 5000 couleurs nommées, pour parler plus facilement de la palette."
+    ],
+    [
+     "Des liens qui gardent la palette",
+     "Les couleurs sont dans l'URL : ajoutez la palette aux favoris ou envoyez-la à un collègue."
+    ]
+   ],
+   "faq": [
+    [
+     "Comment garder une couleur pendant que j'en génère d'autres ?",
+     "Cliquez sur le cadenas de sa colonne. Espace ne changera que les couleurs déverrouillées."
+    ],
+    [
+     "Qu'est-ce qu'une palette complémentaire ?",
+     "Des couleurs opposées sur le cercle chromatique, à 180°. Elles donnent un contraste fort : utilisez l'une comme principale et l'autre comme accent."
+    ],
+    [
+     "Combien de couleurs dans une palette ?",
+     "La plupart des interfaces en utilisent 3 à 5 : principale, accent, un neutre pour le texte et un ou deux fonds. Les chartes de marque vont souvent jusqu'à 8 ou 10."
+    ],
+    [
+     "Puis-je utiliser la palette en CSS ?",
+     "Choisissez Exporter puis CSS. Vous obtenez un bloc :root avec --color-1, --color-2, etc., prêt à coller."
+    ],
+    [
+     "Est-ce gratuit pour un usage commercial ?",
+     "Oui. Les couleurs n'appartiennent à personne, et les palettes créées ici sont utilisables partout."
+    ]
+   ]
+  },
+  "contrast": {
+   "stepsTitle": "Comment vérifier le contraste",
+   "steps": [
+    [
+     "Indiquez la couleur du texte",
+     "Saisissez une valeur HEX, rgb() ou hsl(), ou utilisez le sélecteur."
+    ],
+    [
+     "Indiquez le fond",
+     "Même chose pour le fond. L'aperçu montre du vrai texte, un bouton et une icône dans vos couleurs."
+    ],
+    [
+     "Lisez le résultat",
+     "Le rapport et les marques réussi/échec suivent WCAG 2.2. La valeur APCA en dessous évalue la lisibilité selon la taille de police."
+    ],
+    [
+     "Corrigez en un clic",
+     "Si un niveau échoue, Corriger pour AA ou AAA trouve la nuance la plus proche de votre couleur de texte qui le respecte."
+    ]
+   ],
+   "featuresTitle": "Deux normes au même endroit",
+   "features": [
+    [
+     "WCAG 2.2",
+     "AA et AAA pour le texte normal et grand, plus 3:1 pour icônes, bordures et focus, comme l'exige la loi dans de nombreux pays."
+    ],
+    [
+     "APCA",
+     "La méthode de contraste conçue pour WCAG 3. Elle traite différemment le sombre sur clair et le clair sur sombre, comme nos yeux."
+    ],
+    [
+     "Corrections intelligentes",
+     "La correction conserve teinte et saturation et ne change que la luminosité, pour que la marque reste reconnaissable."
+    ],
+    [
+     "Liens partageables",
+     "L'adresse contient les deux couleurs : envoyez la paire exacte à un développeur ou un designer."
+    ]
+   ],
+   "faq": [
+    [
+     "Quel rapport de contraste me faut-il ?",
+     "WCAG 2.2 niveau AA exige 4,5:1 pour le texte normal et 3:1 pour le grand texte. Le niveau AAA exige 7:1 et 4,5:1. La plupart des lois et normes publiques renvoient à AA."
+    ],
+    [
+     "Qu'est-ce qu'un grand texte ?",
+     "À partir de 24 pixels CSS, ou de 18,66 pixels en gras. Environ 18 pt normal ou 14 pt gras."
+    ],
+    [
+     "Qu'est-ce qu'APCA et faut-il l'utiliser ?",
+     "APCA (Accessible Perceptual Contrast Algorithm) est la méthode prévue pour WCAG 3. Elle est plus précise pour les thèmes sombres et les polices fines. Utilisez WCAG 2.2 pour la conformité actuelle et APCA pour affiner."
+    ],
+    [
+     "Pourquoi le blanc sur orange échoue-t-il alors qu'il paraît lisible ?",
+     "WCAG mesure la luminance, et les orange et jaunes vifs sont très clairs. Les personnes malvoyantes ou au soleil avec leur téléphone perdent ce texte en premier."
+    ],
+    [
+     "Le contraste compte-t-il pour les icônes et bordures ?",
+     "Oui. Le critère WCAG 1.4.11 exige 3:1 pour les bordures de champs, les icônes porteuses de sens et les indicateurs de focus."
+    ]
+   ]
+  },
+  "convert": {
+   "stepsTitle": "Comment convertir une couleur",
+   "steps": [
+    [
+     "Saisissez une couleur",
+     "Dans n'importe quel format courant : #2596be, 2596be, rgb(37, 150, 190), hsl(196, 67%, 45%) ou cmyk(81%, 21%, 0%, 25%)."
+    ],
+    [
+     "Voyez tous les formats",
+     "HEX, RGB, HSL, HSV, HWB, CMJN, XYZ, LAB, LCH, LUV, OKLab et OKLCH se mettent à jour pendant la frappe."
+    ],
+    [
+     "Copiez celui qu'il vous faut",
+     "Chaque ligne a un bouton Copier avec la valeur prête pour le CSS ou un outil de design."
+    ]
+   ],
+   "featuresTitle": "Les formats expliqués",
+   "features": [
+    [
+     "HEX et RGB",
+     "Les formats d'écran. Le HEX est du RGB écrit en base 16 ; tous deux décrivent la quantité de lumière rouge, verte et bleue."
+    ],
+    [
+     "HSL et HSV",
+     "Teinte, saturation et luminosité ou valeur. Plus faciles à régler à la main : changez seulement L pour éclaircir ou foncer."
+    ],
+    [
+     "CMJN",
+     "Encres cyan, magenta, jaune et noire pour l'impression. Ces valeurs sont un point de départ ; les imprimeurs utilisent des profils ICC."
+    ],
+    [
+     "LAB et OKLCH",
+     "Espaces perceptuels où des pas égaux paraissent égaux. OKLCH fonctionne en CSS moderne et convient aux gammes de couleurs."
+    ]
+   ],
+   "faq": [
+    [
+     "Comment convertir HEX en RGB ?",
+     "Coupez le code en trois paires et convertissez chacune depuis la base 16 : #2596BE donne 25 = 37, 96 = 150, BE = 190, soit rgb(37, 150, 190)."
+    ],
+    [
+     "Pourquoi le CMJN varie-t-il selon les outils ?",
+     "Il n'existe pas un seul CMJN. Les valeurs exactes dépendent du papier et du profil de l'imprimeur. Les formules simples comme celle-ci servent aux brouillons."
+    ],
+    [
+     "Qu'est-ce qu'OKLCH et puis-je l'utiliser en CSS ?",
+     "OKLCH, c'est luminosité, chroma et teinte dans l'espace OKLab. Tous les navigateurs modernes acceptent color: oklch(0.63 0.11 227)."
+    ],
+    [
+     "Le HEX est-il la même chose qu'un code couleur HTML ?",
+     "Oui. Les codes couleur HTML et CSS sont des valeurs HEX précédées d'un dièse, comme #FF6347."
+    ]
+   ]
+  },
+  "blind": {
+   "stepsTitle": "Comment vérifier une image",
+   "steps": [
+    [
+     "Ajoutez une image",
+     "Importez une maquette, un graphique, une carte ou une photo, ou collez une capture."
+    ],
+    [
+     "Comparez les huit vues",
+     "Chaque type de daltonisme est affiché à côté de la vision normale."
+    ],
+    [
+     "Corrigez ce qui se perd",
+     "Si deux couleurs importantes se confondent, changez la luminosité ou ajoutez des étiquettes, motifs ou icônes."
+    ]
+   ],
+   "featuresTitle": "Pourquoi c'est important",
+   "features": [
+    [
+     "300 millions de personnes",
+     "Environ 1 homme sur 12 et 1 femme sur 200 voient les couleurs autrement. La plupart confondent rouges et verts."
+    ],
+    [
+     "Des images entières, pas une couleur",
+     "Graphiques et interfaces échouent là où les couleurs se côtoient. Voir l'image entière révèle ces problèmes d'un coup."
+    ],
+    [
+     "Base scientifique",
+     "La simulation utilise le modèle de Machado (2009), la référence de Chrome DevTools et de la plupart des études."
+    ],
+    [
+     "Privé",
+     "Votre image reste dans le navigateur et n'est jamais envoyée."
+    ]
+   ],
+   "faq": [
+    [
+     "Quel est le type de daltonisme le plus courant ?",
+     "La deutéranomalie, une réponse faible au vert. Elle touche environ 5% des hommes. Le rouge et le vert paraissent plus proches et plus ternes."
+    ],
+    [
+     "Quelle différence entre protanopie et protanomalie ?",
+     "Dans la protanopie, les cônes rouges manquent ; dans la protanomalie, ils fonctionnent mais décalés. Les formes en -anopie sont plus marquées."
+    ],
+    [
+     "Comment rendre un graphique lisible pour les daltoniens ?",
+     "Ne comptez pas que sur la teinte. Variez la luminosité entre les séries, étiquetez directement les courbes et ajoutez motifs ou formes aux couleurs."
+    ],
+    [
+     "Rouge et vert ensemble, jamais sûr ?",
+     "Ça peut marcher s'ils diffèrent fortement en luminosité, comme un rouge foncé et un vert clair. Vérifiez-les ici dans la vue deutéranopie."
+    ]
+   ]
+  }
+ },
+ "toRgb": {
+  "hex": "Un code HEX se compose de trois paires de chiffres hexadécimaux. Chaque paire est un canal de 00 à FF : #2596BE donne R = 0x25 = 37, G = 0x96 = 150, B = 0xBE = 190.",
+  "rgb": "RGB est le modèle de base : trois canaux de 0 à 255.",
+  "hsl": "Depuis HSL : C = (1 − |2L − 1|) × S, X = C × (1 − |(H / 60°) mod 2 − 1|), m = L − C / 2. Selon le secteur de 60° de H, on choisit (R′, G′, B′) parmi C, X et 0 ; puis R = (R′ + m) × 255, et de même pour les autres.",
+  "cmyk": "Depuis CMJN : R = 255 × (1 − C) × (1 − K), G = 255 × (1 − M) × (1 − K), B = 255 × (1 − Y) × (1 − K)."
+ },
+ "fromRgb": {
+  "hex": "Vers HEX : écrivez chaque canal en deux chiffres hexadécimaux et assemblez-les : 37 → 25, 150 → 96, 190 → BE, résultat #2596BE.",
+  "rgb": "La valeur RGB, ce sont les trois canaux tels quels.",
+  "hsl": "Vers HSL : ramenez les canaux à 0–1 et prenez le maximum et le minimum. L = (max + min) / 2, S = (max − min) / (1 − |2L − 1|), et H dépend du canal le plus grand, par pas de 60°.",
+  "cmyk": "Vers CMJN : ramenez les canaux à 0–1. K = 1 − max(R, G, B), puis C = (1 − R − K) / (1 − K), M = (1 − G − K) / (1 − K), Y = (1 − B − K) / (1 − K). C'est une conversion indépendante du périphérique ; les imprimeurs utilisent des profils ICC comme FOGRA39 pour un résultat exact."
+ }
+}

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import FamilyNav from '../components/FamilyNav.astro';
+import { familiesFor, famHeading, famText, type Fam } from '../lib/families';
+import { useT, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; family: Fam }
+const { lang, family } = Astro.props;
+const t = useT(lang) as any;
+const list = familiesFor(lang).get(family)!;
+const n = list.length;
+const h1 = famHeading(t, lang, family);
+const route = `colors/${family}/`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1,
+  url: new URL(href(lang, route), Astro.site).href,
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('fam.all'), item: new URL(href(lang, 'colors/'), Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: h1 },
+  ] },
+};
+---
+<Base lang={lang} title={`${famText(t, lang, 'fam.title', family, n)} — ${t('site.name')}`} description={famText(t, lang, 'fam.meta', family, n)} route={route} jsonLd={JSON.stringify(ld)}>
+  <div class="intro">
+    <p class="crumbs"><a href={href(lang, 'colors/')}>{t('fam.all')}</a></p>
+    <h1>{h1}</h1>
+    <p>{famText(t, lang, 'fam.lead', family, n)}</p>
+  </div>
+  <FamilyNav lang={lang} current={family} />
+  <div class="catalog">
+    {list.map(({ h, n: name }) => (
+      <a class="chip" href={href(lang, `color/${h}/`)} style={`--c:#${h}`}><span class="chip-c"></span><span class="chip-l">{name}</span><span class="chip-s">#{h.toUpperCase()}</span></a>
+    ))}
+  </div>
+</Base>

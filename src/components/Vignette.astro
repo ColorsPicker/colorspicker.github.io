@@ -1,0 +1,70 @@
+---
+// Small language-neutral illustrations for the long-form text blocks.
+// Each one is pure HTML/CSS, animates only while on screen (.in), and is decorative (aria-hidden).
+interface Props { v: string }
+const { v } = Astro.props;
+const hex = (r: number, g: number, b: number) => '#' + [r, g, b].map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('');
+// 7x7 pixel patch for the loupe.
+const px = Array.from({ length: 49 }, (_, i) => {
+  const x = i % 7, y = Math.floor(i / 7);
+  return hex(228 - y * 10 + x * 3, 87 + x * 14 - y * 6, 46 + y * 18);
+});
+// Seeded random dots that gather into five palette clusters.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const CL = [['#e4572e', 14], ['#f3a712', 32], ['#29335c', 50], ['#669bbc', 68], ['#a8c686', 86]] as const;
+const dots = Array.from({ length: 35 }, (_, i) => {
+  const [c, cx] = CL[i % 5];
+  return { c, x0: 6 + rnd() * 88, y0: 8 + rnd() * 70, x1: cx + (rnd() - 0.5) * 9, y1: 30 + (rnd() - 0.5) * 22, d: (rnd() * 0.6).toFixed(2) };
+});
+const people = Array.from({ length: 48 }, (_, i) => [5, 16, 27, 42].includes(i));
+const chips5 = ['#2a6fdb', '#12a37f', '#f5b400', '#ff5a36', '#8b5cf6'];
+---
+<div class={`vg vg--${v}`} aria-hidden="true">
+  {v === 'eyedrop' && <>
+    <div class="vg-screen"><i style="--c:#ff5a36"></i><i style="--c:#12a37f"></i><i style="--c:#2a6fdb"></i></div>
+    <span class="vg-aim"></span><span class="vg-got"></span>
+  </>}
+  {v === 'fields' && <div class="vg-fields">
+    <span><b>HEX</b><code>#2A6FDB<em></em></code></span>
+    <span><b>RGB</b><code>42 111 219</code></span>
+    <span><b>HSL</b><code>216° 71% 51%</code></span>
+  </div>}
+  {v === 'opacity' && <>
+    <div class="vg-alpha"><span></span></div>
+    <div class="vg-track"><span></span></div>
+  </>}
+  {v === 'history' && <div class="vg-hist">{['#ff5a36', '#f5b400', '#12a37f', '#2a6fdb', '#8b5cf6', '#1c2230'].map((c, i) => <i style={`--c:${c};--i:${i}`}></i>)}</div>}
+  {v === 'loupe' && <div class="vg-loupe"><div class="vg-px">{px.map((c, i) => <i style={`--c:${c}`} class={i === 24 ? 'on' : undefined}></i>)}</div><code>{px[24].toUpperCase()}</code></div>}
+  {v === 'keys' && <div class="vg-keys">
+    <kbd class="k1">↑</kbd><kbd class="k2">←</kbd><kbd class="k3">↓</kbd><kbd class="k4">→</kbd><kbd class="k5 wide">⇧</kbd><kbd class="k6 wide">⏎</kbd>
+  </div>}
+  {v === 'shares' && <div class="vg-shares">{[[34, '#29335c'], [24, '#669bbc'], [18, '#e4572e'], [14, '#f3a712'], [10, '#a8c686']].map(([w, c], i) => <span style={`--w:${w}%;--c:${c};--i:${i}`}><i></i><small>{w}%</small></span>)}</div>}
+  {v === 'private' && <div class="vg-browser"><div class="vg-bar"><i></i><i></i><i></i></div><div class="vg-photo"></div><span class="vg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" /></svg></span></div>}
+  {v === 'wheel' && <div class="vg-wheel"><span class="vg-dots"><i></i><i></i><i></i></span></div>}
+  {v === 'undo' && <div class="vg-undo"><div class="vg-row">{chips5.map((c, i) => <i style={`--c:${c}`} class={i === 2 ? 'sw' : undefined}></i>)}</div><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg></div>}
+  {v === 'names' && <div class="vg-name"><i></i><span class="vg-tag">Cerulean<small>#2A6FDB</small></span></div>}
+  {(v === 'link' || v === 'clink') && <div class="vg-link">
+    <div class="vg-url"><span>…/{v === 'link' ? 'palette-generator/#' : 'contrast-checker/#'}</span>{(v === 'link' ? chips5.slice(0, 3) : ['#1c2230', '#ffffff']).map((c) => <b style={`--c:${c}`}>{c.slice(1)}</b>)}</div>
+    <div class="vg-row">{(v === 'link' ? chips5.slice(0, 3) : ['#1c2230', '#ffffff']).map((c, i) => <i style={`--c:${c};--i:${i}`}></i>)}</div>
+  </div>}
+  {v === 'wcag' && <div class="vg-wcag"><span class="vg-aa">Aa</span><span class="vg-ratio">7.2:1</span><span class="vg-badges"><b>AA</b><b>AAA</b></span></div>}
+  {v === 'apca' && <div class="vg-apca"><span class="vg-lc">Lc <b>75</b></span><div class="vg-meter"><i></i><span></span></div><div class="vg-scale"><small>0</small><small>45</small><small>60</small><small>75</small><small>90</small></div></div>}
+  {v === 'fix' && <div class="vg-fix"><span class="vg-aa">Aa</span><span class="vg-st"><b class="bad">2.3:1 ✕</b><b class="ok">4.8:1 ✓</b></span></div>}
+  {v === 'hexrgb' && <div class="vg-morph"><i></i><span><code class="a">#FF5A36</code><code class="b">rgb(255 90 54)</code></span></div>}
+  {v === 'hsl' && <div class="vg-hsl"><div class="hue"><span></span></div><div class="sat"><span></span></div><div class="lit"><span></span></div></div>}
+  {v === 'cmyk' && <div class="vg-cmyk"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>}
+  {v === 'oklch' && <div class="vg-ok"><small>HSL</small><div class="hslg"></div><small>OKLCH</small><div class="okg"></div></div>}
+  {v === 'people' && <div class="vg-people">{people.map((on, i) => <i class={on ? 'on' : undefined} style={`--i:${i}`}></i>)}</div>}
+  {v === 'split' && <div class="vg-split"><div class="img"></div><div class="img sim"></div><span class="knob"></span></div>}
+  {v === 'cones' && <svg class="vg-cones" viewBox="0 0 200 90"><path class="s" d="M10 85 C40 85 45 12 62 12 S85 85 120 85" /><path class="m" d="M30 85 C70 85 85 10 105 10 S140 85 175 85" /><path class="l" d="M40 85 C80 85 100 14 122 14 S165 85 195 85" /><line x1="6" y1="86" x2="196" y2="86" /></svg>}
+  {v === 'exact' && <div class="vg-exact"><div class="blur"><div class="pic"></div><code>≈ #D9663C</code></div><div class="sharp"><div class="vg-px small">{px.slice(14, 35).map((c, i) => <i style={`--c:${c}`} class={i === 10 ? 'on' : undefined}></i>)}</div><code>{px[24].toUpperCase()}</code></div></div>}
+  {v === 'branch' && <div class="vg-branch">
+    <svg viewBox="0 0 220 110" preserveAspectRatio="none"><path d="M60 55 C95 55 100 18 135 18" /><path d="M60 55 H135" /><path d="M60 55 C95 55 100 92 135 92" /></svg>
+    <i class="src"></i>
+    <span class="o o1">{[0.85, 0.65, 0.45, 0.25].map((a) => <i style={`opacity:${a}`}></i>)}<i></i></span>
+    <span class="o o2"><b>Aa</b></span>
+    <span class="o o3">{chips5.map((c) => <i style={`--c:${c}`}></i>)}</span>
+  </div>}
+  {v === 'cluster' && <div class="vg-cluster">{dots.map((d) => <i style={`--c:${d.c};--x0:${d.x0}%;--y0:${d.y0}%;--x1:${d.x1}%;--y1:${d.y1}%;--d:${d.d}s`}></i>)}<div class="vg-pal">{CL.map(([c]) => <i style={`--c:${c}`}></i>)}</div></div>}
+</div>

@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:UB;src:url(ub.woff2)}@font-face{font-family:ON;src:url(on.woff2)}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#edeff3;font-family:ON;color:#1c2230;position:relative}
+.brand{display:flex;align-items:center;gap:12px;font:600 26px UB}
+.brand img{width:44px;height:44px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* color page */
+.c-slab{position:absolute;left:0;top:0;bottom:0;width:640px;background:var(--c);color:var(--on);padding:56px 60px;display:flex;flex-direction:column}
+.c-slab h1{font:600 72px/1.02 UB;letter-spacing:-.02em;margin:auto 0 18px;overflow-wrap:anywhere}
+.c-slab h1.s{font-size:56px}.c-slab h1.xs{font-size:44px}
+.c-slab .hex{font:600 40px UB;opacity:.92}
+.c-right{position:absolute;left:640px;right:0;top:0;bottom:0;padding:52px 52px 48px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.c-codes{display:grid;gap:10px}
+.c-codes div{display:flex;gap:14px;align-items:baseline;background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 0 0 1px #d3d8e0}
+.c-codes b{font:600 16px ON;color:#5a6375;width:44px}.c-codes code{font-size:24px;font-weight:600}
+.strip{display:flex;height:64px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.strip i{flex:1;background:var(--c)}
+.aa{display:flex;gap:12px}
+.aa div{flex:1;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font:700 34px UB}
+.aa small{font:600 18px ON}
+.harm{display:flex;gap:10px}.harm i{flex:1;height:58px;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+/* family + all */
+.f-left{position:absolute;left:64px;top:56px;width:470px;bottom:56px;display:flex;flex-direction:column}
+.f-left h1{font:600 64px/1.04 UB;letter-spacing:-.02em;margin:auto 0 18px}
+.f-left p{font-size:26px;line-height:1.35;color:#4a5366;margin:0}
+.mosaic{position:absolute;left:580px;top:40px;right:40px;bottom:40px;display:grid;gap:5px;border-radius:18px;overflow:hidden}
+.mosaic i{background:var(--c)}
+.cols{position:absolute;left:580px;top:40px;right:40px;bottom:40px;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.cols div{display:flex;flex-direction:column;gap:3px;border-radius:10px;overflow:hidden}
+.cols i{flex:1;background:var(--c)}
+/* pair */
+.p-ex{position:absolute;left:580px;top:120px;right:60px;display:grid;gap:18px}
+.p-ex .sw{height:150px;border-radius:18px;background:#2596be}
+.p-ex .row{display:flex;align-items:center;gap:16px}
+.p-ex code{flex:1;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 0 0 1px #d3d8e0;font-size:28px;font-weight:600}
+.p-ex .arr{font:600 34px UB;color:#5a6375}
+.p-ex b{display:block;font:600 16px ON;color:#5a6375;margin-bottom:4px}
+</style></head><body><div id="root"></div>
+<script>
+const hx=(r,g,b)=>'#'+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [Math.round(h),Math.round(s*100),Math.round(l*100)]};
+const mix=(c,t,k)=>hx(...c.map((v,i)=>v+(t[i]-v)*k));
+const brand=on=>`<div class="brand"><img src="${on==='#fff'?'out/icon-192.png':'out/icon-192.png'}">Colorpicker</div>`;
+window.color=(h,name)=>{const c=rgb(h);const W=[255,255,255],K=[0,0,0];const rw=ratio(c,W),rk=ratio(c,K);const on=rk>=rw?'#111':'#fff';
+ const [H,S,L]=hsl(c);const sz=name.length>22?'xs':name.length>13?'s':'';
+ const tints=[.85,.7,.55,.4,.25,.1].map(k=>mix(c,W,k)).concat(['#'+h]).concat([.2,.35,.5,.65,.8].map(k=>mix(c,K,k)));
+ document.getElementById('root').innerHTML=`<div class="c-slab" style="--c:#${h};--on:${on}">${brand(on)}<h1 class="${sz}"></h1><div class="hex">#${h.toUpperCase()}</div></div>
+ <div class="c-right"><div class="c-codes"><div><b>HEX</b><code>#${h.toUpperCase()}</code></div><div><b>RGB</b><code>rgb(${c.join(' ')})</code></div><div><b>HSL</b><code>hsl(${H} ${S}% ${L}%)</code></div></div>
+ <div class="strip">${tints.map(t=>`<i style="--c:${t}"></i>`).join('')}</div>
+ <div class="harm">${[180,150,210,30,-30].map(d=>{const [h2,s2,l2]=[(H+d+360)%360,S,L];return `<i style="--c:hsl(${h2} ${s2}% ${l2}%)"></i>`}).join('')}</div>
+ <div class="aa"><div style="background:#fff;color:#${h};box-shadow:0 0 0 1px #d3d8e0">Aa<small style="color:#1c2230">${rw.toFixed(1)}:1</small></div><div style="background:#000;color:#${h}">Aa<small style="color:#fff">${rk.toFixed(1)}:1</small></div></div></div>`;
+ document.querySelector('h1').textContent=name;};
+window.fam=(title,sub,list)=>{const n=Math.min(list.length,96);const cols=12,rows=Math.ceil(n/cols);
+ document.getElementById('root').innerHTML=`<div class="f-left">${brand()}<h1></h1><p></p></div><div class="mosaic" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${list.slice(0,n).map(c=>`<i style="--c:#${c}"></i>`).join('')}</div>`;
+ document.querySelector('h1').textContent=title;document.querySelector('p').textContent=sub;};
+window.all=(title,sub,fams)=>{document.getElementById('root').innerHTML=`<div class="f-left">${brand()}<h1></h1><p></p></div><div class="cols">${fams.map(l=>`<div>${l.map(c=>`<i style="--c:#${c}"></i>`).join('')}</div>`).join('')}</div>`;
+ document.querySelector('h1').textContent=title;document.querySelector('p').textContent=sub;};
+window.pair=(a,b,va,vb)=>{document.getElementById('root').innerHTML=`<div class="f-left">${brand()}<h1>${a.toUpperCase()} to ${b.toUpperCase()}</h1><p>Convert ${a.toUpperCase()} to ${b.toUpperCase()} instantly, with the formula explained.</p></div>
+ <div class="p-ex"><div class="sw"></div><div><b>${a.toUpperCase()}</b><div class="row"><code>${va}</code></div></div><div class="row"><span class="arr">↓</span></div><div><b>${b.toUpperCase()}</b><div class="row"><code>${vb}</code></div></div></div>`;};
+</script></body></html>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import FamilyNav from '../components/FamilyNav.astro';
+import { renderColorPage } from '../lib/colorpage';
+import { NAMES, NAME_MAP, pagesFor } from '../lib/names';
+import { useT, pick, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang) as any;
+// Pre-rendered with a default color so the page works before JS loads.
+const html = renderColorPage(t, lang, '2596be', NAMES, pagesFor(lang), NAME_MAP);
+const strings = JSON.stringify(pick(lang, ['color.', 'common.', 'h.', 'fam.', 'desc.', 'faq.', 'cvd.', 'blind.similarity']));
+---
+<Base lang={lang} title={`${t('color.anyTitle')} — ${t('site.name')}`} description={t('color.anyLead')} route="color/">
+  <script id="t" type="application/json" set:html={strings} />
+  <form class="lookup" data-lookup>
+    <input type="text" placeholder={t('color.search')} aria-label={t('color.search')} />
+    <button class="btn ghost" type="submit">{t('color.open')}</button>
+  </form>
+  <section class="fam-browse">
+    <div class="fam-browse-h"><h2>{t('fam.browse')}</h2><a href={href(lang, 'colors/')}>{t('fam.all')}</a></div>
+    <FamilyNav lang={lang} />
+  </section>
+  <div id="cp-body"><Fragment set:html={html} /></div>
+  <script>
+    import '../scripts/faq-panel.js';
+    import { initLookup, initAny } from '../scripts/colorpage';
+    initLookup();
+    initAny();
+  </script>
+</Base>

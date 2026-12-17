@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolContent from '../components/ToolContent.astro';
+import { faqLd } from '../lib/content';
+import { useT, pick, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const modes = ['random', 'analogous', 'complementary', 'split', 'triadic', 'tetradic', 'monochromatic'];
+const strings = JSON.stringify(pick(lang, ['common.', 'palette.']));
+---
+<Base lang={lang} title={`${t('palette.title')} — ${t('site.name')}`} description={t('palette.meta')} route="palette-generator/" jsonLd={faqLd(lang, 'palette')}>
+  <script id="t" type="application/json" set:html={strings} />
+  <div class="intro">
+    <h1>{t('palette.title')}</h1>
+    <p>{t('palette.lead')}</p>
+  </div>
+  <div class="pg-bar">
+    <button class="btn" type="button" id="pg-gen">{t('palette.generate')} <kbd style="background:transparent;color:inherit;border-color:#ffffff55">Space</kbd></button>
+    <label class="row" style="gap:.4rem">{t('palette.mode')}
+      <select id="pg-mode">{modes.map((m) => <option value={m}>{t(('h.' + m) as any)}</option>)}</select>
+    </label>
+    <span class="sp"></span>
+    <button class="btn ghost small" type="button" id="pg-undo" aria-label={t('palette.undo')} title={`${t('palette.undo')} (Ctrl+Z)`}>↶ {t('palette.undo')}</button>
+    <button class="btn ghost small" type="button" id="pg-redo" aria-label={t('palette.redo')} title={`${t('palette.redo')} (Ctrl+Y)`}>↷ {t('palette.redo')}</button>
+    <button class="btn ghost small" type="button" id="pg-add">+ {t('palette.add')}</button>
+    <button class="btn ghost small" type="button" id="pg-share">{t('palette.share')}</button>
+    <div class="menu" id="pg-export">
+      <button class="btn ghost small" type="button" aria-haspopup="true">{t('palette.export')}</button>
+      <div class="menu-list">
+        <button type="button" data-ex="png">PNG</button>
+        <button type="button" data-ex="svg">SVG</button>
+        <button type="button" data-ex="css">CSS</button>
+        <button type="button" data-ex="json">JSON</button>
+      </div>
+    </div>
+  </div>
+  <div class="pg" id="pg" aria-live="polite"></div>
+  <ToolContent lang={lang} tool="palette" />
+  <script>
+    import { initPalette } from '../scripts/palette';
+    initPalette();
+  </script>
+</Base>

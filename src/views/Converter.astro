@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolContent from '../components/ToolContent.astro';
+import { faqLd } from '../lib/content';
+import { useT, href, pick, type Lang } from '../lib/i18n';
+import { PAIRS, EXAMPLE, formula, type Conv } from '../lib/convert';
+import * as C from '../lib/color';
+interface Props { lang: Lang; from?: Conv; to?: Conv }
+const { lang, from, to } = Astro.props;
+const t = useT(lang);
+const F = (x: string) => x.toUpperCase();
+const pair = from && to;
+const title = pair ? t('convert.pairTitle', { from: F(from), to: F(to) }) : t('convert.title');
+const desc = pair ? t('convert.pairMeta', { from: F(from), to: F(to) }) : t('convert.meta');
+const lead = pair ? t('convert.pairLead', { from: F(from), to: F(to) }) : t('convert.lead');
+const start = EXAMPLE[from ?? 'hex'];
+const c = C.parseAny(start)!;
+const f = C.formats(c);
+const route = pair ? `convert/${from}-to-${to}/` : 'convert/';
+const strings = JSON.stringify(pick(lang, ['common.', 'convert.']));
+---
+<Base lang={lang} title={`${title} — ${t('site.name')}`} description={desc} route={route} jsonLd={faqLd(lang, 'convert')}>
+  <script id="t" type="application/json" set:html={strings} />
+  <div class="intro">
+    <h1>{title}</h1>
+    <p>{lead}</p>
+  </div>
+  <div class="conv" id="cv" data-from={from ?? 'hex'} data-to={to ?? ''}>
+    <section class="panel conv-in">
+      <label for="cv-in">{pair ? F(from) : t('convert.input')}</label>
+      <div class="row">
+        <input id="cv-in" type="text" value={start} autocomplete="off" spellcheck="false" />
+        <input id="cv-pick" type="color" value={f.hex} aria-label={t('convert.input')} />
+      </div>
+      <p class="err" id="cv-err" role="alert" style="margin:0"></p>
+      <div class="conv-swatch" id="cv-sw" style={`--c:${f.hex}`}></div>
+      {pair && (
+        <div class="conv-out">
+          <span class="muted">{F(to)}</span>
+          <code id="cv-main">{f[to]}</code>
+          <button class="btn small copy" type="button" data-copy={f[to]} id="cv-main-copy">{t('common.copy')}</button>
+        </div>
+      )}
+      <a class="btn ghost" id="cv-page" href={href(lang, 'color/#' + f.hex.slice(1))}>{t('common.colorPage')}</a>
+    </section>
+    <section class="panel">
+      <table class="formats" id="cv-out">
+        {(Object.keys(f) as C.FormatKey[]).map((k) => (
+          <tr><th scope="row">{k.toUpperCase()}</th><td><code data-k={k}>{f[k]}</code></td><td><button class="copy" type="button" data-copy={f[k]} data-kb={k}>{t('common.copy')}</button></td></tr>
+        ))}
+      </table>
+    </section>
+  </div>
+  {pair && (
+    <section class="panel">
+      <h2>{t('convert.formula')}</h2>
+      {formula(lang, from, to).map((p) => <p>{p}</p>)}
+    </section>
+  )}
+  <section class="panel">
+    <h2>{t('convert.other')}</h2>
+    <div class="pairs">
+      {PAIRS.map(([a, b]) => (
+        <a href={href(lang, `convert/${a}-to-${b}/`)} aria-current={a === from && b === to ? 'page' : undefined}>{F(a)} → {F(b)}</a>
+      ))}
+    </div>
+  </section>
+  <ToolContent lang={lang} tool="convert" />
+  <script>
+    import { initConverter } from '../scripts/converter';
+    initConverter();
+  </script>
+</Base>

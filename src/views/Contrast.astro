@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolContent from '../components/ToolContent.astro';
+import { faqLd } from '../lib/content';
+import { useT, pick, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const strings = JSON.stringify(pick(lang, ['common.', 'contrast.']));
+---
+<Base lang={lang} title={`${t('contrast.title')} — ${t('site.name')}`} description={t('contrast.meta')} route="contrast-checker/" jsonLd={faqLd(lang, 'contrast')}>
+  <script id="t" type="application/json" set:html={strings} />
+  <div class="intro">
+    <h1>{t('contrast.title')}</h1>
+    <p>{t('contrast.lead')}</p>
+  </div>
+  <div class="cc">
+    <div>
+      <section class="panel">
+        <div class="cc-inputs">
+          <label>{t('contrast.text')}
+            <span class="row"><input type="color" id="cc-fgp" value="#1c2230" aria-label={t('contrast.text')} /><input type="text" id="cc-fg" value="#1c2230" spellcheck="false" /></span>
+          </label>
+          <button class="btn ghost" type="button" id="cc-swap" title={t('contrast.swap')} aria-label={t('contrast.swap')}>⇄</button>
+          <label>{t('contrast.bg')}
+            <span class="row"><input type="color" id="cc-bgp" value="#ffd166" aria-label={t('contrast.bg')} /><input type="text" id="cc-bg" value="#ffd166" spellcheck="false" /></span>
+          </label>
+        </div>
+        <div class="cc-preview" id="cc-preview">
+          <p class="lg">{t('contrast.sampleLarge')}</p>
+          <p>{t('contrast.sample')}</p>
+          <div class="ui"><span>Button</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel">
+      <span class="muted">{t('contrast.ratio')}</span>
+      <div class="ratio" id="cc-ratio">—</div>
+      <table class="grades">
+        <thead><tr><th></th><th>AA</th><th>AAA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{t('contrast.normal')}</th><td data-g="4.5"></td><td data-g="7"></td></tr>
+          <tr><th scope="row">{t('contrast.large')}</th><td data-g="3"></td><td data-g="4.5"></td></tr>
+          <tr><th scope="row">{t('contrast.ui')}</th><td data-g="3"></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="row" id="cc-fix">
+        <button class="btn small" type="button" data-fix="4.5">{t('contrast.fixAA')}</button>
+        <button class="btn ghost small" type="button" data-fix="7">{t('contrast.fixAAA')}</button>
+      </div>
+      <p class="err" id="cc-err" style="margin:.5rem 0 0"></p>
+      <h2>{t('contrast.apcaTitle')}</h2>
+      <div class="apca"><strong id="cc-lc">—</strong><span id="cc-lc-note"></span></div>
+      <p class="muted" style="font-size:.88rem;margin-top:.5rem">{t('contrast.apcaNote')}</p>
+    </section>
+  </div>
+  <ToolContent lang={lang} tool="contrast" />
+  <script>
+    import { initContrast } from '../scripts/contrast';
+    initContrast();
+  </script>
+</Base>

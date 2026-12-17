@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT, href } from '../lib/i18n';
+const t = useT('en');
+const r = useT('ru');
+---
+<Base lang="en" title={`${t('404.title')} — ${t('site.name')}`} description={t('404.lead')} route="404" noindex>
+  <div class="notfound">
+    <h1>{t('404.title')}</h1>
+    <p>{t('404.lead')}</p>
+    <p lang="ru" class="muted">{r('404.title')}. {r('404.lead')}</p>
+    <div class="row">
+      <a class="btn" href={href('en')}>{t('nav.picker')}</a>
+      <a class="btn ghost" href={href('en', 'palette-generator/')}>{t('nav.palette')}</a>
+      <a class="btn ghost" href={href('en', 'contrast-checker/')}>{t('nav.contrast')}</a>
+    </div>
+  </div>
+  <script>
+    // Any /color/<hex> address that has no prebuilt page opens the dynamic color page.
+    import { BASE } from '../scripts/ui';
+    const m = location.pathname.slice(BASE.length - 1).match(/^\/([a-z]{2}\/)?color\/#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\/?$/);
+    if (m) location.replace(BASE + (m[1] || '') + 'color/#' + m[2].toLowerCase());
+  </script>
+</Base>
