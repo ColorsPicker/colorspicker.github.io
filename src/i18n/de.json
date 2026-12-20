@@ -212,7 +212,8 @@
   "fam.allTitle": "Alle benannten Farben: {n} Farbtöne nach Farbfamilie",
   "fam.allMeta": "Alle benannten Farben auf einer Seite: {n} Farbtöne in 12 Farbfamilien, mit HEX-Code. Jede Farbe mit RGB, HSL, Paletten und Kontrast.",
   "fam.allLead": "{n} benannte Farben in 12 Farbfamilien, jeweils von hell nach dunkel sortiert. Wähle oben eine Familie oder scrolle durch die ganze Liste.",
-  "common.camera": "Foto aufnehmen"
+  "common.camera": "Foto aufnehmen",
+  "footer.policy": "Datenschutz"
  },
  "content": {
   "colorpicker": {

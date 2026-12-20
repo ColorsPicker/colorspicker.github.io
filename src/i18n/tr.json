@@ -212,7 +212,8 @@
   "fam.allTitle": "Tüm adlandırılmış renkler: renk ailesine göre {n} ton",
   "fam.allMeta": "Tüm adlandırılmış renkler tek sayfada: 12 renk ailesinde {n} ton ve HEX kodları. Her rengin RGB, HSL, palet ve kontrast bilgileri.",
   "fam.allLead": "12 aileye ayrılmış ve her birinde açıktan koyuya sıralanmış {n} adlandırılmış renk. Yukarıdan bir aile seçin veya tüm listeye göz atın.",
-  "common.camera": "Fotoğraf çek"
+  "common.camera": "Fotoğraf çek",
+  "footer.policy": "Gizlilik politikası"
  },
  "content": {
   "colorpicker": {

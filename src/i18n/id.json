@@ -212,7 +212,8 @@
   "fam.allTitle": "Semua warna bernama: {n} nuansa per keluarga warna",
   "fam.allMeta": "Semua warna bernama dalam satu halaman: {n} nuansa dalam 12 keluarga, dengan kode HEX. Buka warna untuk RGB, HSL, palet, dan kontras.",
   "fam.allLead": "{n} warna bernama, dikelompokkan ke 12 keluarga dan diurutkan dari terang ke gelap. Pilih keluarga di atas atau telusuri seluruh daftar.",
-  "common.camera": "Ambil foto"
+  "common.camera": "Ambil foto",
+  "footer.policy": "Kebijakan privasi"
  },
  "content": {
   "colorpicker": {

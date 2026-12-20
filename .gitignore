@@ -24,3 +24,7 @@ pnpm-debug.log*
 
 # leftover archive from setup, safe to delete
 app/
+# temporary sync files
+.cp-sync.tgz
+.cp-part-*
+.app-fix.zip

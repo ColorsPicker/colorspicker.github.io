@@ -33,7 +33,7 @@ const ogPage =
 const ogImage = site + href('en', ogPage ?? `og/og-${ogKey}.jpg`);
 const ogW = ogPage ? 900 : 1200, ogH = ogPage ? 473 : 630;
 const ogVideo = route === '' ? site + href('en', 'og/og-video.mp4') : null;
-const switchHref = (l: Lang) => route === '404' ? href(l) : (langs.includes(l) ? href(l, route) : href(l, route.replace(/^color\/([0-9a-f]{6})\/$/, 'color/#$1')));
+const switchHref = (l: Lang) => route === '404' ? href(l) : (langs.includes(l) ? href(l, route) : /^color\/[0-9a-f]{6}\/$/.test(route) ? href(l, route.replace(/^color\/([0-9a-f]{6})\/$/, 'color/#$1')) : href(l));
 const capF = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const POPULAR: [string, string][] = [['ff6347', 'Tomato'], ['ffd700', 'Gold'], ['008080', 'Teal'], ['ff7f50', 'Coral'], ['000080', 'Navy'], ['dc143c', 'Crimson'], ['e6e6fa', 'Lavender'], ['808000', 'Olive']];
 const nav = [
@@ -163,7 +163,7 @@ const current = route.split('/')[0];
         </nav>
       </div>
       <div class="foot-base">
-        <p>{t('footer.privacy')}</p>
+        <p>{t('footer.privacy')} <a href={href(lang === 'ru' ? 'ru' : 'en', 'privacy/')}>{t('footer.policy')}</a></p>
         <p>{t('footer.names')} © {new Date().getFullYear()} {t('site.name')}</p>
       </div>
     </footer>

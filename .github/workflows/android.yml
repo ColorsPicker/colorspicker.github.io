@@ -9,6 +9,11 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      CP_KEYSTORE_BASE64: ${{ secrets.CP_KEYSTORE_BASE64 }}
+      CP_KEYSTORE_PASSWORD: ${{ secrets.CP_KEYSTORE_PASSWORD }}
+      CP_KEY_ALIAS: ${{ secrets.CP_KEY_ALIAS }}
+      CP_KEY_PASSWORD: ${{ secrets.CP_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,3 +36,17 @@ jobs:
         with:
           name: colorpicker-debug-apk
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
+      # Signed release bundle for Google Play. Runs only when the signing secrets are set:
+      # CP_KEYSTORE_BASE64 (the .jks file, base64), CP_KEYSTORE_PASSWORD, CP_KEY_ALIAS, CP_KEY_PASSWORD.
+      - name: Signed release bundle (AAB)
+        if: env.CP_KEYSTORE_BASE64 != ''
+        working-directory: app/android
+        run: |
+          echo "$CP_KEYSTORE_BASE64" | base64 -d > upload.jks
+          CP_KEYSTORE_FILE=upload.jks ./gradlew bundleRelease --no-daemon
+          rm upload.jks
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('app/android/app/build/outputs/bundle/release/app-release.aab') != ''
+        with:
+          name: colorpicker-release-aab
+          path: app/android/app/build/outputs/bundle/release/app-release.aab

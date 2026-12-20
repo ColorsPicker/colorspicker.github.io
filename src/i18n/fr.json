@@ -212,7 +212,8 @@
   "fam.allTitle": "Toutes les couleurs nommées : {n} nuances par famille",
   "fam.allMeta": "Toutes les couleurs nommées sur une page : {n} nuances en 12 familles, avec code HEX. Ouvrez-en une pour voir RGB, HSL, palettes et contraste.",
   "fam.allLead": "{n} couleurs nommées, réparties en 12 familles et classées du clair au foncé. Choisissez une famille ci-dessus ou parcourez toute la liste.",
-  "common.camera": "Prendre une photo"
+  "common.camera": "Prendre une photo",
+  "footer.policy": "Politique de confidentialité"
  },
  "content": {
   "colorpicker": {

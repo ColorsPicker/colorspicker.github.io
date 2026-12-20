@@ -212,7 +212,8 @@
   "fam.allTitle": "名前付きのすべての色：系統別{n}色",
   "fam.allMeta": "名前付きのすべての色を1ページに：12の系統に分けた{n}色とHEXコード。各色でRGB、HSL、配色、コントラストを確認できます。",
   "fam.allLead": "名前付きの{n}色を12の系統に分け、それぞれ明るい順に並べました。上の系統を選ぶか、一覧をスクロールしてください。",
-  "common.camera": "写真を撮る"
+  "common.camera": "写真を撮る",
+  "footer.policy": "プライバシーポリシー"
  },
  "content": {
   "colorpicker": {

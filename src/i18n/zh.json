@@ -212,7 +212,8 @@
   "fam.allTitle": "所有带名称的颜色：按色系分类的{n}种",
   "fam.allMeta": "一页查看所有带名称的颜色：按12个色系分类的{n}种颜色及HEX代码。每种颜色都有RGB、HSL、配色和对比度。",
   "fam.allLead": "{n}种带名称的颜色，分为12个色系，每个色系内从浅到深排列。在上方选择色系，或滚动浏览完整列表。",
-  "common.camera": "拍照"
+  "common.camera": "拍照",
+  "footer.policy": "隐私政策"
  },
  "content": {
   "colorpicker": {

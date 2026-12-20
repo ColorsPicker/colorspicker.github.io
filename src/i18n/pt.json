@@ -212,7 +212,8 @@
   "fam.allTitle": "Todas as cores com nome: {n} tons por família",
   "fam.allMeta": "Todas as cores com nome em uma página: {n} tons em 12 famílias, com código HEX. Abra qualquer uma para ver RGB, HSL, paletas e contraste.",
   "fam.allLead": "{n} cores com nome, agrupadas em 12 famílias e ordenadas do claro ao escuro. Escolha uma família acima ou percorra a lista completa.",
-  "common.camera": "Tirar foto"
+  "common.camera": "Tirar foto",
+  "footer.policy": "Política de privacidade"
  },
  "content": {
   "colorpicker": {

@@ -61,7 +61,7 @@ export function initPicker() {
     row.querySelector('b')!.textContent = C.toHex(c).toUpperCase();
   }
 
-  function drawLoupe(x: number, y: number, clientX: number, clientY: number) {
+  function drawLoupe(x: number, y: number, clientX: number, clientY: number, touch = false) {
     if (!data) return;
     const n = 11, cell = 12;
     lg.imageSmoothingEnabled = false;
@@ -74,7 +74,15 @@ export function initPicker() {
     const sr = stage.getBoundingClientRect();
     loupe.style.display = 'block';
     // The loupe is centred on the cursor; its centre square is the pixel that gets picked.
-    const lx = clientX - sr.left - 66, ly = clientY - sr.top - 66;
+    let lx = clientX - sr.left - 66, ly = clientY - sr.top - 66;
+    if (touch) {
+      // A finger hides what is under it: lift the loupe above the touch point
+      // and keep it fully inside the image area.
+      ly -= 90;
+      if (ly < 4) ly = clientY - sr.top + 40 > sr.height - 136 ? 4 : clientY - sr.top + 40;
+      lx = C.clamp(lx, 4, sr.width - 136);
+      ly = C.clamp(ly, 4, sr.height - 136);
+    }
     loupe.style.left = lx + 'px';
     loupe.style.top = ly + 'px';
   }
@@ -90,7 +98,7 @@ export function initPicker() {
     if (!data) return;
     cur = toPixel(e);
     showHover(at(cur.x, cur.y));
-    drawLoupe(cur.x, cur.y, e.clientX, e.clientY);
+    drawLoupe(cur.x, cur.y, e.clientX, e.clientY, e.pointerType !== 'mouse');
     if (e.pointerType !== 'mouse' && e.buttons) showPicked(at(cur.x, cur.y));
   });
   canvas.addEventListener('pointerleave', () => (loupe.style.display = 'none'));

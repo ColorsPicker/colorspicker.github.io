@@ -212,7 +212,8 @@
   "fam.allTitle": "Wszystkie nazwane kolory z kodami HEX według odcieni",
   "fam.allMeta": "Wszystkie nazwane kolory na jednej stronie (łącznie: {n}) w 12 grupach odcieni, z kodami HEX. Każdy kolor z RGB, HSL, paletami i kontrastem.",
   "fam.allLead": "Nazwane kolory (łącznie: {n}) w 12 grupach odcieni, w każdej od jasnych do ciemnych. Wybierz grupę powyżej lub przewiń całą listę.",
-  "common.camera": "Zrób zdjęcie"
+  "common.camera": "Zrób zdjęcie",
+  "footer.policy": "Polityka prywatności"
  },
  "content": {
   "colorpicker": {

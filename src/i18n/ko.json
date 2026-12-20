@@ -212,7 +212,8 @@
   "fam.allTitle": "이름이 있는 모든 색: 계열별 {n}가지",
   "fam.allMeta": "이름이 있는 모든 색을 한 페이지에: 12개 계열의 {n}가지 색과 HEX 코드. 각 색상에서 RGB, HSL, 팔레트, 대비를 확인하세요.",
   "fam.allLead": "이름이 있는 {n}가지 색을 12개 계열로 나누고 각 계열 안에서 밝은 순서로 정렬했습니다. 위에서 계열을 고르거나 전체 목록을 살펴보세요.",
-  "common.camera": "사진 찍기"
+  "common.camera": "사진 찍기",
+  "footer.policy": "개인정보 처리방침"
  },
  "content": {
   "colorpicker": {

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: 'en' | 'ru' }
+const { lang } = Astro.props;
+const UPDATED = '2026-12-18';
+const ISSUES = 'https://github.com/colorspicker/colorspicker.github.io/issues';
+const T = {
+  en: {
+    title: 'Privacy policy', meta: 'How the Colorpicker website and Android app handle your data: no accounts, no tracking, images stay on your device.',
+    updated: 'Last updated',
+    s: [
+      ['Short version', 'Colorpicker has no accounts, no ads and no analytics or tracking. Images you open are processed on your device and are never uploaded. We do not collect, sell or share personal data.'],
+      ['Images and photos', 'When you upload, paste, drop or share an image, or take a photo in the Android app, it is read and processed locally in the browser or app. It is never sent to us or to anyone else. If you load an image by link, your device downloads it directly from that address.'],
+      ['Camera', 'The Android app asks for camera access only when you tap “Take a photo”. The photo is used for picking colors on your device and is not stored or uploaded by the app.'],
+      ['Stored on your device', 'The tools keep a few settings in your browser or app storage: the light or dark theme (cp.theme), recently used colors (cp.history, cp.picks) and, in the app, whether the language was chosen on first launch. You can clear them by clearing site data or the app’s storage.'],
+      ['Hosting', 'The website and the color pages that the app opens online are hosted on GitHub Pages. GitHub may log technical data such as IP addresses to run and protect the service, as described in the GitHub Privacy Statement. Fonts and images are served from the same site; no third-party trackers are loaded.'],
+      ['Children', 'The service does not collect personal data from anyone, including children.'],
+      ['Changes and contact', 'If this policy changes, the new version will be posted on this page with a new date. Questions can be sent through the project’s GitHub issues.'],
+    ],
+    contact: 'Open an issue on GitHub',
+  },
+  ru: {
+    title: 'Политика конфиденциальности', meta: 'Как сайт и Android-приложение Colorpicker обращаются с данными: без аккаунтов и слежки, картинки остаются на устройстве.',
+    updated: 'Обновлено',
+    s: [
+      ['Коротко', 'В Colorpicker нет аккаунтов, рекламы, аналитики и отслеживания. Открытые картинки обрабатываются на вашем устройстве и никуда не загружаются. Мы не собираем, не продаём и не передаём персональные данные.'],
+      ['Картинки и фото', 'Когда вы загружаете, вставляете, перетаскиваете картинку, делитесь ею с приложением или делаете фото в Android-приложении, она читается и обрабатывается локально в браузере или приложении. Она не отправляется ни нам, ни кому-либо ещё. Если вы открываете картинку по ссылке, устройство скачивает её напрямую с этого адреса.'],
+      ['Камера', 'Android-приложение запрашивает доступ к камере только когда вы нажимаете «Сделать фото». Снимок используется для выбора цветов на устройстве, приложение его не сохраняет и не загружает.'],
+      ['Что хранится на устройстве', 'Инструменты сохраняют несколько настроек в хранилище браузера или приложения: светлую или тёмную тему (cp.theme), недавние цвета (cp.history, cp.picks) и, в приложении, отметку о выборе языка при первом запуске. Их можно удалить, очистив данные сайта или приложения.'],
+      ['Хостинг', 'Сайт и страницы цветов, которые приложение открывает онлайн, размещены на GitHub Pages. GitHub может записывать технические данные, например IP-адреса, для работы и защиты сервиса, как описано в GitHub Privacy Statement. Шрифты и картинки загружаются с того же сайта, сторонние трекеры не подключаются.'],
+      ['Дети', 'Сервис не собирает персональные данные ни у кого, в том числе у детей.'],
+      ['Изменения и связь', 'Если политика изменится, новая версия появится на этой странице с новой датой. Вопросы можно задать через issues проекта на GitHub.'],
+    ],
+    contact: 'Написать на GitHub',
+  },
+}[lang];
+---
+<Base lang={lang as Lang} title={`${T.title} — Colorpicker`} description={T.meta} route="privacy/" langs={['en', 'ru']}>
+  <article class="policy">
+    <h1>{T.title}</h1>
+    <p class="muted">{T.updated}: <time datetime={UPDATED}>{UPDATED}</time></p>
+    {T.s.map(([h, p]) => <section><h2>{h}</h2><p>{p}</p></section>)}
+    <p><a href={ISSUES} rel="noopener">{T.contact}</a></p>
+  </article>
+</Base>

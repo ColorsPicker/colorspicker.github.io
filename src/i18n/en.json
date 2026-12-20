@@ -222,7 +222,8 @@
   "fam.allTitle": "All named colors: {n} shades by color family",
   "fam.allMeta": "Every named color on one page: {n} shades grouped into 12 color families, with HEX codes. Open any one for RGB, HSL, palettes and contrast.",
   "fam.allLead": "Named colors: {n}, grouped into 12 families and sorted from light to dark inside each. Pick a family above or scroll the full list.",
-  "common.camera": "Take a photo"
+  "common.camera": "Take a photo",
+  "footer.policy": "Privacy policy"
  },
  "content": {
   "colorpicker": {
